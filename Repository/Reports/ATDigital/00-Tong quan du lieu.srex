@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>11099052-7757-9a0e-c12d-400f0b580e25</GUID>
+  <DisplayName>ATDigital — Toàn bộ dữ liệu PostgreSQL</DisplayName>
+  <ViewGUID>5e58d87a-5786-dde7-cd20-c38cbefff595</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>616e054f-9a73-022f-c674-48e19c9375fe</GUID>
+      <Name>Toan bo bang trong database</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>b6ad1860-f1d0-a60e-f3ef-24044ef126c5</GUID>
+          <Name>schema_name</Name>
+          <DisplayName>Schema</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>73b3c254-d838-6ac7-1242-aeebd436e735</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>568d95e7-8c53-3492-0d4b-49593e808346</GUID>
+          <Name>table_name</Name>
+          <DisplayName>Bảng dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>f0e9321f-17b0-f27b-e1ad-c49bded9d477</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>29d241e3-493f-7ca5-feb3-93d418de1205</GUID>
+          <Name>record_count</Name>
+          <DisplayName>Số bản ghi</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>c6cae0cd-59d5-1e68-e2f4-90a415ddf76c</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c3f8d5c2-1536-96f3-12cf-fa03e252fbe6</GUID>
+          <Name>column_count</Name>
+          <DisplayName>Số cột</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>fe84891c-edef-2e40-55f1-fbb739b49342</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>fe8952e7-2f20-cb71-c325-ac3248c74350</GUID>
+          <Name>open_data</Name>
+          <DisplayName>Mở dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>true</ContainsHtml>
+          <MetaColumnGUID>b2e0e8fa-570c-25ec-f824-0961bb4a9287</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>a7b6078b-0632-d476-af5b-10ad66ae400d</GUID>
+        <Sql>SELECT 'public'::text AS schema_name, 'accessory_testing_equipment'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.accessory_testing_equipment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."accessory_testing_equipment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'acl_entries'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.acl_entries.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."acl_entries"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'action_audit'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.action_audit.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."action_audit"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'action_detail'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.action_detail.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."action_detail"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'activity_record'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.activity_record.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."activity_record"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'activity_record_ticket'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.activity_record_ticket.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."activity_record_ticket"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'activity_record_ticket_component'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.activity_record_ticket_component.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."activity_record_ticket_component"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'address_detail'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.address_detail.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."address_detail"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'analog'::text AS table_name, COUNT(*)::bigint AS record_count, 1::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.analog.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."analog"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'analog_value'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.analog_value.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."analog_value"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'assessment'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.assessment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."assessment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'assessment_group'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.assessment_group.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."assessment_group"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'assessment_rule'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.assessment_rule.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."assessment_rule"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'asset_info'::text AS table_name, COUNT(*)::bigint AS record_count, 20::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.asset_info.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."asset_info"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'asset_media'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.asset_media.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."asset_media"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'attachment'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.attachment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."attachment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'audit_events'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.audit_events.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."audit_events"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'bay'::text AS table_name, COUNT(*)::bigint AS record_count, 12::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.bay.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."bay"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'bushing'::text AS table_name, COUNT(*)::bigint AS record_count, 29::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.bushing.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."bushing"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'calibration_record'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.calibration_record.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."calibration_record"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'cb_motor_current_point'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.cb_motor_current_point.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."cb_motor_current_point"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'cb_timing_trace'::text AS table_name, COUNT(*)::bigint AS record_count, 16::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.cb_timing_trace.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."cb_timing_trace"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'cb_timing_trace_point'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.cb_timing_trace_point.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."cb_timing_trace_point"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'cim_asset'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.cim_asset.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."cim_asset"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker'::text AS table_name, COUNT(*)::bigint AS record_count, 34::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_assessment_limit'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_assessment_limit.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_assessment_limit"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_assessment_limit_detail'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_assessment_limit_detail.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_assessment_limit_detail"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_operating'::text AS table_name, COUNT(*)::bigint AS record_count, 21::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_operating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_operating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_operating_component'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_operating_component.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_operating_component"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_other_info'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_other_info.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_other_info"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circuit_breaker_rating'::text AS table_name, COUNT(*)::bigint AS record_count, 29::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circuit_breaker_rating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circuit_breaker_rating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'circult_breaker_contact_system'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.circult_breaker_contact_system.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."circult_breaker_contact_system"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'contact'::text AS table_name, COUNT(*)::bigint AS record_count, 14::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.contact.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."contact"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'country'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.country.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."country"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'ct_excitation_knee_point'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.ct_excitation_knee_point.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."ct_excitation_knee_point"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'ct_excitation_point'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.ct_excitation_point.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."ct_excitation_point"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'current_transformer'::text AS table_name, COUNT(*)::bigint AS record_count, 37::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.current_transformer.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."current_transformer"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'current_transformer_tap'::text AS table_name, COUNT(*)::bigint AS record_count, 53::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.current_transformer_tap.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."current_transformer_tap"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'customers'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.customers.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."customers"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'customers_groups_rel'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.customers_groups_rel.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."customers_groups_rel"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'customers_organisation_rel'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.customers_organisation_rel.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."customers_organisation_rel"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'databasechangelog'::text AS table_name, COUNT(*)::bigint AS record_count, 14::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.databasechangelog.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."databasechangelog"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'databasechangeloglock'::text AS table_name, COUNT(*)::bigint AS record_count, 4::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.databasechangeloglock.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."databasechangeloglock"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'disconnector'::text AS table_name, COUNT(*)::bigint AS record_count, 22::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.disconnector.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."disconnector"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'discrete'::text AS table_name, COUNT(*)::bigint AS record_count, 2::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.discrete.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."discrete"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'discrete_value'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.discrete_value.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."discrete_value"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'groups'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.groups.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."groups"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'job_action_audit'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.job_action_audit.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."job_action_audit"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'job_action_detail'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.job_action_detail.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."job_action_detail"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'joint_cable'::text AS table_name, COUNT(*)::bigint AS record_count, 14::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.joint_cable.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."joint_cable"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'maintenance_procedure'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.maintenance_procedure.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."maintenance_procedure"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'maintenance_test_link'::text AS table_name, COUNT(*)::bigint AS record_count, 2::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.maintenance_test_link.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."maintenance_test_link"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'manufacturer'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.manufacturer.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."manufacturer"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'measurement'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.measurement.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."measurement"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'measurement_procedure'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.measurement_procedure.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."measurement_procedure"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_access_token'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_access_token.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_access_token"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_approvals'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_approvals.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_approvals"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_client_details'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_client_details.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_client_details"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_client_token'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_client_token.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_client_token"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_code'::text AS table_name, COUNT(*)::bigint AS record_count, 2::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_code.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_code"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'oauth_refresh_token'::text AS table_name, COUNT(*)::bigint AS record_count, 3::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.oauth_refresh_token.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."oauth_refresh_token"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'organisation'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.organisation.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."organisation"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'permissions'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.permissions.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."permissions"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'permissions_rel'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.permissions_rel.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."permissions_rel"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable'::text AS table_name, COUNT(*)::bigint AS record_count, 21::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_armour'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_armour.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_armour"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_armour_bedding'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_armour_bedding.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_armour_bedding"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_concentric_neutral'::text AS table_name, COUNT(*)::bigint AS record_count, 20::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_concentric_neutral.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_concentric_neutral"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_conductor'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_conductor.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_conductor"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_conductor_shield'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_conductor_shield.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_conductor_shield"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_insulation'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_insulation.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_insulation"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_insulation_screen'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_insulation_screen.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_insulation_screen"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_other_info'::text AS table_name, COUNT(*)::bigint AS record_count, 12::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_other_info.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_other_info"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_over_sheath_jacket_serving'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_over_sheath_jacket_serving.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_over_sheath_jacket_serving"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_rating'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_rating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_rating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_sheath'::text AS table_name, COUNT(*)::bigint AS record_count, 16::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_sheath.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_sheath"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_cable_sheath_reinforcing_tap'::text AS table_name, COUNT(*)::bigint AS record_count, 18::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_cable_sheath_reinforcing_tap.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_cable_sheath_reinforcing_tap"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'power_rating'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.power_rating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."power_rating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'procedure'::text AS table_name, COUNT(*)::bigint AS record_count, 12::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.procedure.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."procedure"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'procedure_dataset'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.procedure_dataset.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."procedure_dataset"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'role_capabilities'::text AS table_name, COUNT(*)::bigint AS record_count, 4::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.role_capabilities.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."role_capabilities"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'roles'::text AS table_name, COUNT(*)::bigint AS record_count, 3::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.roles.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."roles"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'sfra_trace'::text AS table_name, COUNT(*)::bigint AS record_count, 14::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.sfra_trace.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."sfra_trace"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'sfra_trace_point'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.sfra_trace_point.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."sfra_trace_point"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'sheath_voltage_limiter'::text AS table_name, COUNT(*)::bigint AS record_count, 19::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.sheath_voltage_limiter.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."sheath_voltage_limiter"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'short_circuit_impedance'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.short_circuit_impedance.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."short_circuit_impedance"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'software_license'::text AS table_name, COUNT(*)::bigint AS record_count, 13::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.software_license.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."software_license"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'software_license_testing_equipment'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.software_license_testing_equipment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."software_license_testing_equipment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'standard'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.standard.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."standard"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'string_measurement'::text AS table_name, COUNT(*)::bigint AS record_count, 1::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.string_measurement.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."string_measurement"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'string_measurement_value'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.string_measurement_value.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."string_measurement_value"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'substation'::text AS table_name, COUNT(*)::bigint AS record_count, 21::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.substation.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."substation"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'substation_generating_unit'::text AS table_name, COUNT(*)::bigint AS record_count, 11::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.substation_generating_unit.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."substation_generating_unit"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'surge_arrester'::text AS table_name, COUNT(*)::bigint AS record_count, 12::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.surge_arrester.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."surge_arrester"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'surge_arrester_rating'::text AS table_name, COUNT(*)::bigint AS record_count, 25::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.surge_arrester_rating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."surge_arrester_rating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'tap_changer'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.tap_changer.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."tap_changer"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'tap_changer_voltage'::text AS table_name, COUNT(*)::bigint AS record_count, 10::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.tap_changer_voltage.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."tap_changer_voltage"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'tenants'::text AS table_name, COUNT(*)::bigint AS record_count, 3::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.tenants.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."tenants"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'terminal_cable'::text AS table_name, COUNT(*)::bigint AS record_count, 17::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.terminal_cable.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."terminal_cable"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'test'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.test.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."test"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'test_attachment'::text AS table_name, COUNT(*)::bigint AS record_count, 5::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.test_attachment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."test_attachment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'test_standard'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.test_standard.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."test_standard"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'testing_equipment'::text AS table_name, COUNT(*)::bigint AS record_count, 20::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.testing_equipment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."testing_equipment"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'testing_equipment_test_type'::text AS table_name, COUNT(*)::bigint AS record_count, 8::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.testing_equipment_test_type.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."testing_equipment_test_type"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'transformer'::text AS table_name, COUNT(*)::bigint AS record_count, 36::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.transformer.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."transformer"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'transformer_other_info'::text AS table_name, COUNT(*)::bigint AS record_count, 19::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.transformer_other_info.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."transformer_other_info"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'user_tenant_roles'::text AS table_name, COUNT(*)::bigint AS record_count, 4::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.user_tenant_roles.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."user_tenant_roles"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'user_tenants'::text AS table_name, COUNT(*)::bigint AS record_count, 3::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.user_tenants.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."user_tenants"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'user_tree_scope'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.user_tree_scope.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."user_tree_scope"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'users'::text AS table_name, COUNT(*)::bigint AS record_count, 4::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.users.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."users"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'value_alias_set'::text AS table_name, COUNT(*)::bigint AS record_count, 6::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.value_alias_set.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."value_alias_set"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'value_to_alias'::text AS table_name, COUNT(*)::bigint AS record_count, 9::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.value_to_alias.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."value_to_alias"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'voltage_level'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.voltage_level.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."voltage_level"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'voltage_rating'::text AS table_name, COUNT(*)::bigint AS record_count, 16::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.voltage_rating.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."voltage_rating"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'voltage_transformer'::text AS table_name, COUNT(*)::bigint AS record_count, 22::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.voltage_transformer.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."voltage_transformer"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'voltage_transformer_configuration'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.voltage_transformer_configuration.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."voltage_transformer_configuration"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'vt_testing'::text AS table_name, COUNT(*)::bigint AS record_count, 15::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.vt_testing.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."vt_testing"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'work'::text AS table_name, COUNT(*)::bigint AS record_count, 20::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.work.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."work"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'work_task'::text AS table_name, COUNT(*)::bigint AS record_count, 20::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.work_task.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."work_task"
+UNION ALL
+SELECT 'public'::text AS schema_name, 'work_testing_equipment'::text AS table_name, COUNT(*)::bigint AS record_count, 7::bigint AS column_count, '&lt;a target="_blank" rel="noopener" href="SWExecuteReport?path=%2FATDigital%2FDu%20lieu%20PostgreSQL%2Fpublic.work_testing_equipment.srex"&gt;Xem dữ liệu&lt;/a&gt;'::text AS open_data FROM "public"."work_testing_equipment"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>73b3c254-d838-6ac7-1242-aeebd436e735</GUID>
+            <Name>schema_name</Name>
+            <Type>Text</Type>
+            <Category>Toan bo bang trong database</Category>
+            <DisplayName>Schema</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f0e9321f-17b0-f27b-e1ad-c49bded9d477</GUID>
+            <Name>table_name</Name>
+            <Type>Text</Type>
+            <Category>Toan bo bang trong database</Category>
+            <DisplayName>Bảng dữ liệu</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c6cae0cd-59d5-1e68-e2f4-90a415ddf76c</GUID>
+            <Name>record_count</Name>
+            <Type>Numeric</Type>
+            <Category>Toan bo bang trong database</Category>
+            <DisplayName>Số bản ghi</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>fe84891c-edef-2e40-55f1-fbb739b49342</GUID>
+            <Name>column_count</Name>
+            <Type>Numeric</Type>
+            <Category>Toan bo bang trong database</Category>
+            <DisplayName>Số cột</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>b2e0e8fa-570c-25ec-f824-0961bb4a9287</GUID>
+            <Name>open_data</Name>
+            <Type>Text</Type>
+            <Category>Toan bo bang trong database</Category>
+            <DisplayName>Mở dữ liệu</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>5e58d87a-5786-dde7-cd20-c38cbefff595</GUID>
+      <Name>ATDigital — Toàn bộ dữ liệu PostgreSQL</Name>
+      <Views>
+        <ReportView>
+          <GUID>9fae215a-b214-247d-220a-fe24e55ee3d8</GUID>
+          <Name>Toan bo bang trong database</Name>
+          <Views>
+            <ReportView>
+              <GUID>1e8830bf-4101-e8b8-30a5-c2ffa7f3745a</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>616e054f-9a73-022f-c674-48e19c9375fe</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Mỗi lần Execute, báo cáo đếm trực tiếp số bản ghi của tất cả bảng/view được tài khoản DB cho phép đọc. Bấm Xem dữ liệu để mở báo cáo của từng bảng; dùng ô tìm kiếm và Trang dữ liệu để xem tiếp. Số bản ghi bao gồm mọi giá trị status, chưa áp dụng quy tắc xóa mềm của ứng dụng nghiệp vụ.</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Mỗi lần Execute, báo cáo đếm trực tiếp số bản ghi của tất cả bảng/view được tài khoản DB cho phép đọc. Bấm Xem dữ liệu để mở báo cáo của từng bảng; dùng ô tìm kiếm và Trang dữ liệu để xem tiếp. Số bản ghi bao gồm mọi giá trị status, chưa áp dụng quy tắc xóa mềm của ứng dụng nghiệp vụ.</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

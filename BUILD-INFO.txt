@@ -1,0 +1,16 @@
+ATDigital Report 1.1.0
+Windows x64, self-contained .NET 10
+
+Validation: 2026-11-17
+- Clean source solution build: 0 errors, 0 warnings.
+- Unit/integration suite: 170 passed, 0 failed.
+- Desktop MEAS report verification: 32 passed.
+- Embedded native viewer: six bays; five charts for 132, four for other bays.
+- Installer archive integrity: passed.
+
+Installer: ATDigital-Report-Setup.exe
+SHA256: 8D92111A743727C963F5FA7B66614235C6C12DA8558C93EC977271CADECE680D
+
+The distribution excludes coding-assistant documents, default AI prompt files,
+credentials, real database dumps and generated build trees. Markdown files are
+retained only for license notices.

@@ -1,0 +1,192 @@
+﻿@using Seal.Model
+@using Seal.Helpers
+@{
+    Report report = Model;
+    ReportView view = report.CurrentView;
+    ReportView modelView = view.ModelView;
+    ReportModel reportModel = modelView.Model;
+    ResultPage page = report.CurrentPage;
+    if (page == null) { return; }
+    var series = page.Series.Where(i => i.Element.PlotlySerie != PlotlySerieDefinition.None).OrderBy(i => i, new ResultSerieComparer());
+}
+
+@if (reportModel.HasPlotlySerie && series.Count() > 0 && modelView.GetBoolValue("show_charts"))
+{
+    <!--Chart Plotly-->
+    bool chartOk = false;
+    var axisCount = view.GetNumericValue("plotly_xaxis_count");
+    string chartId = "cpl" + Guid.NewGuid().ToString().Replace("-", "");
+    if (modelView.InitPageChart(page))
+    {
+        page.SetIdentifier(ResultPageIdentifierType.ChartPlotlyCanvas, chartId);
+        var xLabels = string.Join(",", axisCount > 0 ? page.ChartXLabels.Take(axisCount) : page.ChartXLabels);
+        <div id="@chartId" style="page-break-inside:avoid; @Helper.AddIfNotEmpty("width:", view.GetValue("plotly_width"), ";")@Helper.AddIfNotEmpty("height:", view.GetValue("plotly_height"), ";")"></div>
+
+        <script>
+            $(document).ready(function () {
+                var colorsDef = "@view.GetValue("plotly_colors")";
+                var colors = null;
+                if (colorsDef == "d3") colors = d3Palettes.category@((reportModel.ExecPlotlyChartType == "pie" ? page.PrimaryXDimensions.Count : series.Count()) <= 10 ? "1" : "2")0.slice();
+                else if (colorsDef == "d3b") colors = d3Palettes.category20b.slice();
+                else if (colorsDef == "d3c") colors = d3Palettes.category20c.slice();
+                else colors = @Raw(view.GetValue("plotly_colors"));
+
+                var colorMappings = {@Raw(view.GetValue("plotly_color_mappings"))};
+                if (@(!string.IsNullOrEmpty(view.GetValue("plotly_color_mappings")) ? "true" : "false") && '@reportModel.ExecPlotlyChartType' == 'pie') {
+                    colors = [@Raw(xLabels)].map(function (i) { return colorMappings[i] });
+                }
+
+                var @chartId = $("#@chartId")[0];
+                var data = [
+                    @foreach (ResultSerie serie in series)
+                    {
+                        var color = "colors[" + page.Series.IndexOf(serie) + "]";
+                        var xSerieValues = axisCount > 0 ? string.Join(",", serie.ChartXSerieValues.Split(',').Take(axisCount)) : serie.ChartXSerieValues;
+                        var ySerieValues = axisCount > 0 ? string.Join(",", serie.ChartYSerieValues.Split(',').Take(axisCount)) : serie.ChartYSerieValues;
+                        var yDateSerieValues = axisCount > 0 ? string.Join(",", serie.ChartYDateSerieValues.Split(',').Take(axisCount)) : serie.ChartYDateSerieValues;
+                        var xDateTimeSerieValues = axisCount > 0 ? string.Join(",", serie.ChartXDateTimeSerieValues.Split(',').Take(axisCount)) : serie.ChartXDateTimeSerieValues;
+                        if (reportModel.ExecPlotlyChartType != "pie" && !string.IsNullOrEmpty(view.GetValue("plotly_color_mappings")))
+                        {
+                            color = "colorMappings['" + serie.SerieDisplayName + "']";
+                        }
+                        <text>
+                        {
+                            type: '@serie.Element.PlotlySerie.ToString().ToLower()',
+                            name: '@Raw(Helper.ToJS(serie.SerieDisplayName))',
+                            @if (reportModel.ExecPlotlyChartType == "bar" && @view.GetValue("plotly_bar_orientation") == "h")
+                            {
+                            <text>
+                            x: [@Raw(ySerieValues)],
+                            y: [@Raw(reportModel.ExecChartIsDateTimeAxis ? xSerieValues : xLabels)],
+                            orientation: 'h',
+                            </text>
+                            }
+                            else if (reportModel.ExecPlotlyChartType == "pie")
+                            {
+                            <text>
+                            separators: decimalSeparator + thousandSeparator,
+                            labels: [@Raw(xLabels)],
+                            values: [@Raw(ySerieValues)],
+                            hoverinfo: 'text',
+                            textinfo: '@view.GetValue("plotly_pie_textinfo")',
+                            </text>
+                            }
+                            else
+                            {
+                            <text>
+                            x: [@Raw(reportModel.ExecChartIsDateTimeAxis ? xDateTimeSerieValues : xLabels)],
+                            y: [@Raw(Helper.FirstNotEmpty(yDateSerieValues, ySerieValues))],
+                            @Raw(serie.Element.YAxisType == AxisType.Secondary ? "yaxis: 'y2'," : "")
+                            </text>
+                            }
+                            mode: '@view.GetValue("plotly_scatter_mode")',
+                            hole: @view.GetValue("plotly_pie_hole"),
+                            marker: { color: @Raw(color) },
+                        },
+                        </text>
+                    }
+                ];
+
+                if ('@reportModel.ExecPlotlyChartType' == "pie") {
+                    var total = data[0].values.reduce(function (a, b) { return a + b; });
+                    var text = data[0].values.map(function (v, i) {
+                        var valStr = "";
+                        if (@Helper.ToJS(reportModel.ExecAxisPrimaryYIsDateTime)) valStr = d3.timeFormat('@Raw(Helper.ToJS(reportModel.ExecD3PrimaryYAxisFormat))')(new Date(v));
+                        else valStr = d3.format('@Raw(Helper.ToJS(reportModel.ExecD3PrimaryYAxisFormat))')(v).valueFormat() + '<br>' + d3.format(',.2f')(v / total * 100).valueFormat() + '%';
+                        return data[0].labels[i] + '<br>' + valStr;
+                    });
+                    data[0].text = text;
+                }
+
+                var layout =
+                {
+                    autosize: true,
+                    colorway: colors,
+                    separators: decimalSeparator + thousandSeparator,
+                    title: {
+                        text: '@Raw(Helper.ToJS(modelView.GetTranslatedMappedLabel(view.GetValue("plotly_title"))))',
+                        x: 0.5,       
+                        y: 1,       
+                    },
+                    xaxis: {
+                        @Raw(view.GetValueIfNotEmpty("range:[", "plotly_xaxis_range", "],"))
+                        title: '@Raw(Helper.ToJS(modelView.GetTranslatedMappedLabel(view.GetValue("plotly_xaxis_title"))))',
+                        tickformat: '@Raw(Helper.ToJS((reportModel.ExecPlotlyChartType == "bar" && @view.GetValue("plotly_bar_orientation") == "h" ? reportModel.ExecD3PrimaryYAxisFormat : reportModel.ExecD3XAxisFormat)))',
+                        @Raw(!reportModel.ExecChartIsNumericAxis && !reportModel.ExecChartIsDateTimeAxis ? "type: 'category'," : "")
+                    },
+                    yaxis: {
+                        @Raw(view.GetValueIfNotEmpty("range:[", "plotly_yaxis_range", "],"))
+                        title: '@Raw(Helper.ToJS(modelView.GetTranslatedMappedLabel(view.GetValue("plotly_yaxis_title"))))',
+                        tickformat: '@Raw(Helper.ToJS((reportModel.ExecPlotlyChartType == "bar" && @view.GetValue("plotly_bar_orientation") == "h" ? reportModel.ExecD3XAxisFormat : reportModel.ExecD3PrimaryYAxisFormat)))',
+                    },
+                    yaxis2: {
+                        @Raw(view.GetValueIfNotEmpty("range:[", "plotly_yaxis2_range", "],"))
+                        title: '@Raw(Helper.ToJS(modelView.GetTranslatedMappedLabel(view.GetValue("plotly_yaxis2_title"))))',
+                        tickformat: '@Raw(Helper.ToJS(reportModel.ExecD3SecondaryYAxisFormat))',
+                        overlaying: 'y',
+                        //Plotly 4 syncs the ticks of an overlaying axis with the primary axis by default: keep independent ticks
+                        tickmode: 'auto',
+                        side:'right',
+                    },
+                    showlegend: @view.GetBoolValueJS("plotly_show_legend"),
+                    legend: {
+                        @Raw(Helper.AddIfNotEmpty("",view.GetValue("plotly_legend_position"),","))
+                        orientation: "@view.GetValue("plotly_legend_orientation")"
+                    },
+                    navigations: [@Raw(string.Join(",",page.ChartNavigations))],
+                    @Raw(view.GetBoolValue("plotly_bar_stacked") ? "barmode: 'stack'," : "")
+                }
+
+                //Margins
+                var margins = { l:10, r:10, b:10, t:20, pad:2 };
+                @if (reportModel.ExecPlotlyChartType == "bar" && @view.GetValue("plotly_bar_orientation") == "h")
+                {
+                <text>
+                    margins = { l:25 + 5*@page.AxisXLabelMaxLen, r:12, b:20 + 6*@page.AxisYPrimaryMaxLen, t:30, pad:2 };
+                </text>
+                }
+                else if (reportModel.ExecPlotlyChartType != "pie")
+                {
+                <text>
+                    margins = { l:20 + 6*@page.AxisYPrimaryMaxLen, r:20 + 6*@page.AxisYSecondaryMaxLen, b:20 + 5*@page.AxisXLabelMaxLen, t:30, pad:2 };
+                </text>
+                }
+                margins = @Raw(view.GetValue("plotly_margins") != "auto" ? view.GetValue("plotly_margins") : "margins");
+                if (margins) layout.margin = margins;
+
+                Plotly.newPlot(@chartId,
+                    data,
+                    layout,
+                    //showSendToCloud: Plotly 4 adds a modebar button sending the chart data to cloud.plotly.com, never expose report data to it
+                    { locale: '@(view.CultureInfo.TwoLetterISOLanguageName == "pt" ? "pt-BR" : view.CultureInfo.TwoLetterISOLanguageName)', showSendToCloud: false }
+                    );
+
+                if (@Helper.ToJS(report.GenerateHTMLDisplay)) {
+                    (@chartId).on('plotly_click', function (data) {
+                        if (data.points.length > 0) {
+                            var idx = data.points[0].i;
+                            if (!idx) idx = (@chartId).data[0].x.indexOf(data.points[0].x);
+                            if (idx && idx != -1) {
+                                var nav = @(chartId).layout.navigations[idx];
+                                if (nav) showPopupNavMenu(data.event, nav, true, '@report.ExecutionGUID');
+                            }
+                        }
+                    });
+                }
+
+                $(window).on('resize', function () {
+                    Plotly.Plots.resize(@chartId);
+                });
+            });//document.ready
+
+        </script>
+        chartOk = true;
+    }
+    if (!chartOk)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Raw(Helper.ToHtml(view.Error))
+        </div>
+        view.Error = "";
+    }
+}

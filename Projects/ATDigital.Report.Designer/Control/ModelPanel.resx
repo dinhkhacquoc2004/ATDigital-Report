@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <metadata name="mainImageList.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <data name="mainImageList.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
+        LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
+        SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAsCgAAAJNU0Z0AUkBTAIBAQgB
+        AAHIAQAByAEAARABAAEQAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABQAMAATADAAEBAQABIAYAATD/
+        AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AKYAAbABoAGQAf8BUwE7ASMB/wFTATsBIwH/AVMB
+        OwEjAf8BUwE7ASMB/wFTATsBIwH/AVMBOwEjAf8BUwE7ASMB/wFTATsBIwH/AVMBOwEjAf8BUwE7ASMB
+        /wFTATsBIwH/AVMBOwEjAf8BUwE7ASMB/wFTATsBIwH/GAABYgGeAbIB/wEwAVIBbgH/ATABUgFuAf+E
+        AAG6AaUBlgH/AVYBPAEoAf8BVgE8ASgB/wFWATwBKAH/AVYBPAEoAf8BVgE8ASgB/wQAAcABoAGQAf8B
+        0ALAAf8D8AH/AdACwAH/A/AB/wHQAcgBwAH/A/AB/wGQAUMBIwL/AvAB/wHQAcgBwAH/AvAB4AH/AdAB
+        yAHAAf8C8AHgAf8B0AHIAcAB/wFTATsBIwH/EAABYgGeAbIB/wFiAZ4BsgH/AQoBtAHpAf8BAAGVAcQB
+        /wEAAYwBuQH/ATABUgFuAf8BMAFSAW4B/xgAAcACoAH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/AYAC
+        MwH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/AYACMwH/LAABvwGpAZoF
+        /wH+Af0B/AH/AfwB9gHzAf8B+gHvAekB/wFWATwBKAH/BAABsAGgAZAB/wHQAcgBwAH/AdAByAGwAf8B
+        0AHIAcAB/wHQAcgBsAH/AdAByAGwAf8B0AHIAbAB/wGQAUsBMwH/AdAByAGwAf8B0AHIAcAB/wHQAcgB
+        wAH/AdAByAHAAf8B0AHIAcAB/wHQAcgBwAH/AVMBOwEjAf8IAAFiAZ4BsgH/AWIBngGyAf8BJAG+AewB
+        /wEVAbgB6gH/AQwBtQHqAf8BAAGeAdAB/wEAAZUBxAH/AQABjAG5Af8BAAGEAa8B/wEwAVIBbgH/ATAB
+        UgFuAf8QAAHAAqAB/wPAAf8DwAH/AsABoAH/AsABoAH/AsABoAH/AcACoAH/AcACoAH/AcACoAH/AcAC
+        oAH/AcACoAH/AcACoAH/AcACoAH/AYACMwH/LAABxAGvAZ8J/wH+AfsB+QH/AfwB9gHyAf8BVgE8ASgB
+        /wQAAbABoAGQAf8B0AHIAbAC/wH4AfAB/wHQAcgBsAL/AfgB8AH/AdAByAHAAv8B+AHwAf8BkAFLATMC
+        /wH4AfAB/wHQAcgBwAL/AvAB/wHQAcgBwAL/AvAB/wHQAcgBwAH/AVMBOwEjAf8BYgGeAbIB/wFiAZ4B
+        sgH/AU8B0AHvAf8BQQHKAe4B/wExAcMB7QH/ASEBvQHsAf8BFQG4AeoB/wEAAaMB2QH/AQABngHQAf8B
+        AAGVAcQB/wEAAYwBuQH/AQABhAGvAf8BAAFwAaUB/wEwAVIBbgH/AQABcgGoAf8IAAHAAqAN/wLAAaAF
+        /wHwAfsC/wHwAfsC/wHAAqAB/wHwAcoBpgH/AfABygGmAf8B8AHKAaYB/wHAAqAB/wGAAjMB/xAAAV0B
+        RAEzAf8BWwFDATIB/wFYAUABLwH/AVQBPAEqAf8BTgE2ASQB/wFIATABHQH/AUMBKgEXAf8ByQGzAaQN
+        /wH+Af0B/AH/AVYBPAEoAf8EAAHAAaABkAH/AdAByAHAAf8B0AHIAbAB/wHQAcgBwAH/AdAByAGwAf8B
+        0AHIAcAB/wHQAcgBsAH/AaABWwEzAf8B4AHIAcAB/wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wHQAcgB
+        wAH/AdAByAHAAf8BUwE7ASMB/wFiAZ4BsgH/AWwB3AHzAf8BXAHVAfEB/wFMAc4B7wH/AT0ByAHuAf8B
+        LAHCAewB/wEeAbwB6wH/AQABqgHfAf8BAAGjAdkB/wEAAZ0BzwH/AQABlQHEAf8BAAGMAbkB/wEAAYQB
+        rwH/AQABcAGlAf8BAAFLAWcB/wgAAcACoA3/A8AJ/wHwAfsC/wHAAqAB/wHwAfsC/wHwAcoBpgH/AfAB
+        ygGmAf8BwAKgAf8BgAIzAf8QAAFpAVIBQAH/GAABzAG2AacR/wFWATwBKAH/BAABsAGgAZAB/wHQAcgB
+        wAL/AfgC/wHQAcgBwAL/AfgC/wHQAcgBwAL/AfgC/wGgAVsBQwL/AfgC/wHQAcgBwAH/A/AB/wHQAcgB
+        wAH/A/AB/wHQAcgBwAH/AVMBOwEjAf8BYgGeAbIB/wGHAeEB9AH/AWgB2gHyAf8BWgHUAfEB/wFMAc4B
+        7wH/AT0ByAHuAf8BLAHCAewB/wEFAa8B5AH/AQABqgHfAf8BAAGjAdkB/wEAAZ4B0AH/AQABlQHEAf8B
+        AAGMAbkB/wEAAYQBrwH/AQABSwFnAf8IAAHAAqAB/wHAAdwBwAH/A8AB/wPAAf8DwAH/A8AB/wLAAaAB
+        /wLAAaAB/wLAAaAB/wHAAqAB/wHAAqAB/wHAAqAB/wHAAqAB/wGAAjMB/xAAAYMBXwFOAf8YAAHlAaAB
+        cQH/AeIBmgFpAf8B3AGMAVcB/wHUAW8BQgH/Ac0BYAEvAf8ByAFVASIB/wQAAbABoAGQAf8B0AHIAcAB
+        /wHQAsAB/wHQAcgBwAH/AdACwAH/AdAByAHAAf8B0ALAAf8BoAFrAVMB/wHQAcgBwAH/AdAByAHAAf8B
+        0AHIAbAB/wHQAcgBwAH/AdAByAGwAf8B0AHIAcAB/wFTATsBIwH/AWIBngGyAf8BkgHlAfUB/wGEAd8B
+        8wH/AWgB2gHyAf8BVwHTAfEB/wFIAc0B7wH/ATgBxwHtAf8BCgG0AekB/wEGAbAB5QH/AQABqgHfAf8B
+        AAGjAdkB/wEAAZ4B0AH/AQABlQHEAf8BAAGMAbkB/wEAAUsBZwH/CAABwAKgDf8DwA3/AsABoAH/AfAB
+        +wL/AfAB+wL/AfAB+wL/AcACoAH/AYACMwH/BAABbQGsAb8B/wE1AVgBgAH/ATUBWAGAAf8BNQFYAYAB
+        /wE1AVgBgAH/ATUBWAGAAf8QAAHqAaoBiwH/AeUBnwFwAf8B3gGPAVwB/wHVAXEBRgH/Ac4BYQEyAf8B
+        yAFWASMB/wQAAbABoAGQAf8B0ALABf8B0ALABf8B0AHIAcAF/wGwAYABUwX/AdAByAHAAv8B+AHwAf8B
+        0AHIAcAC/wH4AfAB/wHQAcgBwAH/AVMBOwEjAf8BYgGeAbIB/wGdAekB9gH/AZIB5QH1Af8BggHfAfQB
+        /wFkAdgB8QH/AVMB0QHwAf8BRgHMAe8B/wEKAbQB6QH/AQoBtAHpAf8BBgGwAeUB/wEBAasB4AH/AQAB
+        owHZAf8BAAGeAdAB/wEAAZUBxAH/AQABSwFnAf8IAAHAAqAN/wPADf8CwAGgBf8B8AH7Av8B8AH7Av8B
+        wAKgAf8BgAIzAf8EAAFtAawBvwH/Af4B/wH+Af8B7QH8Af0B/wHYAfgB+wH/AcMB9QH5Af8BNQFYAYAB
+        /ywAAcABoAGQAf8B0AHIAcAB/wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wHQAcgBwAH/AdAByAHAAf8B
+        sAGAAVMB/wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wFTATsB
+        IwH/AWIBngGyAf8BpQHtAfcB/wGdAekB9gH/AY4B5AH1Af8BcgHeAfMB/wFhAdgB8gH/AVMB0QHwAf8B
+        AAGMAbkB/wEKAbQB6QH/AQoBtAHpAf8BBQGvAeQB/wEAAaoB3wH/AQABowHZAf8BAAGeAdAB/wEAAUsB
+        ZwH/CAABwAKgAf8BwAHcAcAB/wPAAf8DwAH/AfABygGmAf8DwAH/A8AB/wPAAf8DwAH/AsABoAH/AsAB
+        oAH/AsABoAH/AcACoAH/AYACMwH/BAABbQGsAb8F/wH2Af0B/gH/AeYB+wH9Af8B2AH4AfwB/wE1AVgB
+        gAH/EAABtwGiAZMB/wFWATwBKAH/AVYBPAEoAf8BVgE8ASgB/wFWATwBKAH/AVYBPAEoAf8EAAHAAagB
+        kAH/AdAByAHABf8B0AHIAcAF/wHQAcgBwAX/AbABgAFTBf8B0AHIAcAC/wH4AfAB/wHQAcgBwAL/AfgB
+        8AH/AdAByAHAAf8BUwE7ASMB/wFiAZ4BsgH/AaUB7QH3Af8BowHsAfcB/wGZAegB9QH/AYsB4wH0Af8B
+        IgG7AekB/wEIAbIB5wH/AbAB6gH1Af8BAAGMAbkB/wEAAYwBuQH/AQoBtAHpAf8BBgGwAeUB/wEBAasB
+        4AH/AQABowHZAf8BAAFLAWcB/wgAAsABoA3/A8AN/wPADf8CwAGgAf8BgAIzAf8EAAFtAawBvwn/AfYC
+        /gH/Ae4B/AH9Af8BNQFYAYAB/xAAAbsBpgGXBv8B/QH8Af8B/AH2AfIB/wH6Ae4B6QH/AVYBPAEoAf8E
+        AAHAAagBoAH/AdACwAH/AdAByAHAAf8B0ALAAf8B0AHIAcAB/wHQAcgBwAH/AdAByAHAAf8BsAGAAVMB
+        /wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wHQAcgBwAH/AdAByAHAAf8B0AHIAcAB/wFTATsBIwH/AWIB
+        ngGyAf8BpQHtAfcB/wGlAe0B9wH/ASIBuwHpAf8BIgG7AekB/wG+AfQB+gH/AbcB7wH4Af8BsAHqAfUB
+        /wGpAeUB8gH/AaUB4gHxAf8BAAGMAbkB/wEAAYwBuQH/AQYBsAHlAf8BAAGqAd8B/wEAAUsBZwH/CAAC
+        wAGgDf8DwA3/A8AN/wLAAaAB/wGAAjMB/wQAAW0BrAG/Df8C/gL/ATUBWAGAAf8BjgFqAVkB/wGBAV4B
+        TAH/AWcBUQE/Af8BWwFDATEB/wHBAawBnQn/Af4B+wH5Af8B/AH2AfIB/wFWATwBKAH/BAABwAGwAaAB
+        /wHQAcgBwAX/AdAByAHABf8B0AHIAcAF/wGwAYABUwX/AdAByAHABf8B0AHIAcAF/wHQAcgBwAH/AVMB
+        OwEjAf8BYgGeAbIB/wEiAbsB6QH/ASIBuwHpAf8BxAH4AfwB/wHEAfgB/AH/Ab4B9AH6Af8BuQHxAfkB
+        /wGyAewB9gH/Aa0B6AH0Af8BpQHiAfEB/wGhAd4B7wH/AZoB2gHsAf8BAAGMAbkB/wEAAYwBuQH/AQAB
+        SwFnAf8IAAHwAcoBpgH/AfABygGmAf8B8AHKAaYB/wHAAaABgAH/AcABoAGAAf8BwAGgAVMB/wHAAYAB
+        UwH/AcABgAFTAf8BwAGAATMB/wHAAYABMwH/AcABgAEzAf8BwAGAATMB/wHAAYABMwH/AcABUwETAf8E
+        AAFSAdAB8QH/AUcByQHuAf8BNwHAAeoB/wEkAbUB5QH/AREBqgHgAf8BAQGgAdwB/xAAAcgBsgGjDf8B
+        /gH9AfwB/wFWATwBKAH/BAABwAGwAaAB/wHAAbABoAH/AcABsAGgAf8BwAGwAaAB/wHAAbABoAH/AcAB
+        sAGgAf8BwAGwAaAB/wHAAbABoAH/AcABsAGgAf8BwAGwAaAB/wHAAbABoAH/AcABsAGgAf8BwAGwAaAB
+        /wHAAbABoAH/AVMBOwEjAf8BYgGeAbIB/wEAAXIBqAH/AcQB+AH8Af8BxAH4AfwB/wHEAfgB/AH/AcAB
+        9QH7Af8BuQHxAfkB/wG1Ae4B9gH/Aa0B6AH0Af8BqQHlAfIB/wGhAd4B7wH/AZoB2gHsAf8BlQHXAesB
+        /wEAAXIBqAH/AQABSwFnAf8IAAHwAcoBpgH/AfABygGmAf8B8AHKAaYB/wHwAcoBpgH/AfABygGmAf8B
+        8AHKAaYB/wHwAcoBpgH/AfABygGmAf8B8AHKAaYB/wHAAaABgAH/AcABoAGAAf8BwAGgAVMB/wHAAaAB
+        UwH/AcABUwEzAf8EAAFHAcoB7gH/AUEBxgHsAf8BMwG+AekB/wEhAbMB5AH/AQ8BqAHfAf8BAAGfAdwB
+        /xAAAcwBtgGnEf8BVgE8ASgB/wQAAdABsAGgNf8BUwE7ASMB/wkAAXIBqAH/AQABcgGoAf8BxAH4AfwB
+        /wHBAfYB/AH/AbwB8wH6Af8BtQHuAfYB/wGtAegB9AH/AakB5QHyAf8BowHgAfAB/wEAAXIBqAH/AQAB
+        cgGoAf8QAAHwAcoBpgH/AfABygGmAf8B8AHKAaYB/wHwAcoBpgH/AcABoAGAAf8BwAGgAYAB/wHAAaAB
+        gAH/AcABoAFTAf8BwAGAAVMB/wHAAYABUwH/AcABgAEzAf8BwAGAATMB/wHAAYABMwH/AcABgAEzAf8s
+        AAHlAaABcQH/AeIBmgFpAf8B3AGMAVcB/wHUAW8BQgH/Ac0BYAEvAf8ByAFVASIB/wQAAdABsAGgNf8B
+        UwE7ASMB/xEAAXIBqAH/AQABcgGoAf8BvAHzAfoB/wG1Ae4B9gH/AbAB6gH1Af8BAAFyAagB/wEAAXIB
+        qAH/fAAB6gGqAYsB/wHlAZ8BcAH/Ad4BjwFcAf8B1QFxAUYB/wHOAWEBMgH/AcgBVgEjAf8EAAHAAbAB
+        oAH/AdABsAGgAf8B0AG4AbAB/wHQAbgBoAH/AdABuAGgAf8B0AGwAaAB/wHQAbABoAH/AcABsAGgAf8B
+        wAGwAaAB/wHAAbABoAH/AcABqAGgAf8BwAGoAaAB/wHAAagBoAH/AcABqAGgAf8BwAGgAZAB/xkAAXIB
+        qAH/AQABcgGoAf8BAAFyAagB/4wAAT4BMwErAf+QAAGjAcwB2gH/AWcBqAG5Af8BVAGLAaMB/wE/AWYB
+        jAH/ATYBWgFyAf8BLwFiAZMB/wE2AYIBogH/AWYBpQHFAf8B3QHrAfIB/0wAAT8BMwEqAf8BMQEoASAB
+        /0wAAbABoAGQAf8BUwE7ASMB/wFTATsBIwH/AVMBOwEjAf8BUwE7ASMB/wFTATsBIwH/AVMBOwEjAf8B
+        UwE7ASMB/wFTATsBIwH/AVMBOwEjAf8BUwE7ASMB/wwAAYYBuAHQAf8BOgGEAaUB/wFWAawByAH/AZEB
+        0QHgAf8BkQHiAfAB/wFIAcsB8gH/AQ4BqAHbAf8BBAGLAcQB/wEXAWMBmQH/ATABZgGVAf8B2gHoAfAB
+        /zwAAXEBXQFPAf8EAAFZAUoBPgH/AUwBPgE0Af8BPwEzASsB/wQAAWgBhAGPAf8BXwFtAYUB/wFTAWAB
+        agH/AUQBUAFZAf8BNQE/AUcB/wEkAS0BNAH/ARYBHQEjAf8BCQEPARQB/wEBAQYBCwH/AQEBBgELAf8B
+        AQEGAQsB/wEBAQYBCwH/AQEBBgELAf8BAQEGAQsB/wEBAQYBCwH/DAABsAGgAZAF/wHgAtAB/wHQAcgB
+        wAH/AdAByAHAAf8B0AHAAbAB/wHQAcABsAH/AdABuAGwAf8B0AG4AbAB/wHQAbgBsAH/AVMBOwEjAf8M
+        AAFMAW0BlAH/ATYBzAH4Af8BagHbAfEB/wGhAeoB9QH/AZYB5AH0Af8BTQHNAfMB/wEGAbIB7QH/AQAB
+        ogHmAf8BAAGlAeEB/wEAAVIBjQH/AcwBxQHOAf9AAAFxAV4BUAH/AWUBVAFHAf8BWQFJAT4B/wFMAT4B
+        NQH/BAABagGHAZIB/wGiAd8B8AH/AWMBzQHqAf8BPAG4AeIB/wEqAa4B2wH/ASABqQHZAf8BGQGhAdIB
+        /wEUAZgBxwH/ARMBjgG8Af8BEQGDAa4B/wEMAXIBqwH/AQgBbwGpAf8BDgFqAZ8B/wESAWUBlgH/AQkB
+        DwEUAf8MAAGwAaABkAX/AfABuAGAAf8B8AGwAYAB/wHgAaABYwH/AdABiAFTAf8BwAFrAUMB/wGwAVMB
+        MwH/AaABSwEzAf8B0AG4AbAB/wFTATsBIwH/DAABTQGCAZYB/wEzAc8C/wFrAdsB8QH/AaAB6wH0Af8B
+        mQHmAfMB/wFPAc8B7gH/AVEBSwFFAf8BBAGLAcQB/wEAAaMB5wH/AQABVgGVAf8ByQHGAc0B/yAAAdIB
+        3QHhAf8BbwGmAbcB/wFWAY8BoAH/AVABgwGWAf8BPQFpAY0B/wEnAWABjAH/ASUBZAGTAf8BVQGNAaQB
+        /wGIAWcBVwH/AXEBXgFPAf8BZgFUAUcB/wFZAUkBPgH/BAABbQGKAZUB/wGqAegB9gH/AZUB5QH8Af8B
+        hAHfAfsB/wFoAdYB+gH/AV0B0AH3Af8BUAHGAfQB/wFDAb4B8AH/ATQBtAHsAf8BKAGqAegB/wEeAaQB
+        5gH/ARMBmgHfAf8BCQGQAdcB/wEOAWoBnwH/ARMBGgEgAf8MAAGwAaABkAX/AfABuAGAAf8B8AHIAaAB
+        /wHwAcABkAH/AeABqAGAAf8B0AGYAWMB/wHQAYABUwH/AbABSwEzAf8B0AG4AbAB/wFTATsBIwH/DAAB
+        TgGDAZkB/wEzAc8C/wFrAdsB8gH/AaIB6wH1Af8BkgHnAfIB/wFOAc0B7wH/AYgBlwGbAf8BUQFLAUUB
+        /wMAAf8BAAFWAZUB/wHNAcgBywH/IAABVwGTAakB/wFEAbAB0QH/AYQB1QHoAf8BoQHrAfYB/wFmAeQC
+        /wEXAb4B8wH/AQABnwHeAf8BBwGLAb4B/wE7AWcBkQH/DAABWQFKAT4B/wFwAY4BmAH/AbAB6gH2Af8B
+        nwHpAfsB/wGSAeQB/AH/AYEB3QH7Af8BaAHWAfoB/wFbAc4B9wH/AVABxgH0Af8BQAG8AfAB/wE0AbQB
+        7AH/ASgBqgHoAf8BHQGjAeYB/wEQAZYB3AH/AQgBbwGpAf8BIAEnAS4B/wwAAcABqAGQBf8B8AG4AYAB
+        /wHwAbgBgAH/AfABsAGAAf8B4AGgAWMB/wHQAYgBUwH/AcABYwFDAf8BsAFTATMB/wHQAcABsAH/AVMB
+        OwEjAf8MAAFTAYYBmgH/ATMB0QL/AWwB2gHvAf8BoAHrAfgB/wGSAeUB9QH/AU4BzgHuAf8BiAGXAZsB
+        /wHbAc8ByAH/AZ4B2AHsAf8DAAH/Ac0ByAHLAf8gAAFGAY8BqgH/AUAB1wL/AZAB6gH6Af8BoQHrAfYB
+        /wFkAdkB9AH/ARcBvAHyAf8BAAGnAegB/wEAAZwB2gH/AR0BVgGEAf8MAAFmAVQBRwH/AYABkQGcAf8B
+        tgHtAfgB/wGqAewB+wH/AZsB6AH7Af8BjwHjAfwB/wGBAd0B+wH/AWQB1QH5Af8BWwHOAfcB/wFOAcUB
+        9AH/AUABvAHwAf8BMAGyAewB/wElAakB6AH/ARcBngHiAf8BAwGCAbQB/wEuATYBPgH/DAABwAGoAaAK
+        /wH4A/8B+AHwAf8D8AH/AfAB6AHgAf8B8ALgAf8B8AHgAdAB/wHQAcABsAH/AVMBOwEjAf8MAAFUAYkB
+        oAH/ATYB0QL/AW0B2QHxAf8BowHrAfQB/wGYAeYB9QH/AU0BzgHwAf8BCQGyAe0B/wGIAZcBmwH/AW0B
+        0wHqAf8BTAHAAdsB/wMAAf8gAAFKAZUBsAH/AUEB0gH6Af8BjQHkAfQB/wGhAesB9gH/AWMB1wHyAf8B
+        FwG5Ae4B/wEAAacB6AH/AQABnAHaAf8BIgFbAYgB/wGXAYABYgH/AZEBbQFdAf8BiAFnAVcB/wQAAYMB
+        lQGfAf8BvgHwAfkB/wGrAfAB9wH/AaUB7AH7Af8BmAHnAfsB/wGJAeEB/AH/AXIB3QH7Af8BZAHVAfkB
+        /wFYAc0B9wH/AUsBxAHzAf8BPgG7AfAB/wEwAbIB7AH/AR8BpAHjAf8BAAGKAb8B/wE8AUYBTwH/DAAB
+        wAGwAaAF/wHQAbgBsAH/AdABuAGgAf8B0AGwAaAC/wH4AfAB/wHQAbABoAH/AcABqAGQAf8BwAGYAZAB
+        /wHQAsAB/wFTATsBIwH/DAABVgGOAaEB/wE1Ac4C/wFtAdsB8QH/AaEB6wHzAf8BlQHkAfUB/wFLAc0B
+        7wH/AQkBsgHtAf8BhgGyAcEB/wFhAccB1wH/AWMB0AHlAf8BQQGwAc4B/wMAAf8cAAFMAZkBtQH/AUIB
+        0QH7Af8BjgHkAfUB/wGhAesB9gH/AWMB1wHyAf8BFwG5Ae4B/wEAAacB6AH/AQABnAHaAf8BIwFeAYoB
+        /xAAAYYBmQGjAf8BvgHwAfkB/wG2Ae0B+AH/AbAB7gH6Af8BpAHrAfoB/wGVAeYB+wH/AYkB4QH8Af8B
+        cAHcAfwB/wFkAdUB+QH/AVgBzQH3Af8BSwHEAfMB/wE8AbkB7wH/ASgBqQHnAf8BAAGPAccB/wFKAVYB
+        XgH/DAAB0AG4AbAS/wH4Av8B4AHAAbAB/wHQAbABoAH/AdABqAGQAf8B0AHIAcAB/wFTATsBIwH/DAAB
+        WwGQAaYB/wE0Ac8C/wFtAdoB9AH/AaEB7AHzAf8BlAHlAfUB/wFRAc8B7wH/AQcBrwHtAf8BAAGjAecB
+        /wFjAaUBuAH/AYEB2AHnAf8BXQHOAeMB/wEtAY0BpQH/AQgCAAH/FAABNgGFAT4B/wEzAXABOgH/AS4B
+        aQE2Af8BjQHjAfUB/wGhAesB9gH/AWUB2QHyAf8BFwG5Ae4B/wEAAacB6AH/AQABnAHaAf8BJQFgAY0B
+        /xAAAYkBnAGmAf8BvgHwAfkB/wG2Ae0B+AH/AbYB7QH4Af8BqwHwAfcB/wGiAewB+gH/AZUB5gH7Af8B
+        iQHhAfwB/wFwAdwB/AH/AWIB0wH6Af8BVgHMAfcB/wFIAcMB8wH/ATwBuQHvAf8BDAGZAc8B/wFWAWMB
+        bQH/DAAB0AHAAbAF/wHQAbgBsAH/AdABuAGgAf8B0AGwAaAF/wHgAdABwAH/AeABwAGwAf8B0AG4AaAB
+        /wHgAdABwAH/AVMBOwEjAf8MAAFcAZMBpQH/ATMBzQL/AW0B2gHxAf8BpAHrAfYB/wGWAeUB9AH/AU8B
+        zgHwAf8BBgGyAe0B/wEAAaMB6AH/AQABowHoAf8BWQGdAa8B/wGNAecB9wH/AU8BwgHcAf8BHAFfAYMB
+        /wEuASgBJwH/EAABOwGOAUMB/wGJAdEBlwH/ATIBcAE6Af8BjQHjAfQB/wGhAesB9gH/AWIB1wHyAf8B
+        EgG3Ae4B/wEAAacB6AH/AQABnAHaAf8BJwFiAY8B/xAAAYsBoAGoAf8BvgHwAfkB/wG+AfAB+QH/Ab4B
+        8AH5Af8BvgHwAfkB/wG0AfIB+AH/AaoB7AH7Af8BoAHpAfsB/wGVAeUB/AH/AYoB3wH8Af8BcgHYAfsB
+        /wFnAdIB+AH/AVsBygH0Af8BUAHAAfEB/wFWAWMBbQH/DAAB0AHAAbAa/wH4AfAC/wH4AfAB/wHgAtAB
+        /wFTATsBIwH/DAABYAGVAasB/wE0Ac8B/QH/AW4B3AHyAf8BoQHpAfUB/wGWAeUB+AH/AU8B0AHtAf8B
+        BgGzAeoB/wEAAaMB5wH/AQABogHnAf8BAAFiAaAB/wFZAZoBqAH/AY4B8AL/AWMBvAHGAf8BSAFBAWIB
+        /wJWAbAB/wQAAUgBpgFPAf8BRAGeAUsB/wFAAZUBRwH/AZAB1gGeAf8BNgGFAT4B/wEzAXEBOgH/AS8B
+        aQE2Af8BYQHWAfIB/wESAbcB7gH/AQABpwHoAf8BAAGcAdoB/wEkAWMBkgH/EAABjQGhAaoB/wGNAaEB
+        qgH/AY0BoQGqAf8BjQGhAaoB/wGNAaEBqgH/AYsBnwGoAf8BiQGcAaYB/wGJAZsBpgH/AYcBmgGkAf8B
+        hgGZAaMB/wGEAZYBoAH/AYQBlgGgAf8BgwGVAaAB/wGDAZUBoAH/AWgBhAGPAf8MAAHQAcABsAX/AUMB
+        uAL/ATMBsAL/ASMBoAL/ARMBmAL/AQMBiAL/AQABgAL/AQABgAL/AeAB2AHQAf8BUwE7ASMB/wwAAWIB
+        mAGvAf8BLwHNAfsB/wFtAdoB8AH/AaIB7AH3Af8BkgHmAfUB/wFQAc0B8AH/AQYBsgHuAf8BAAGjAeUB
+        /wEAAaEB4wH/AQIBZAGkAf8B1AHSAdQB/wFVAaEBrgH/AdMBtAGwAf8BUQFuAc8B/wEZAR4BhwH/AboB
+        twHZAf8BTAGuAVMB/wGUAdgBoAH/AYsB0wGZAf8BlAHYAaAB/wGUAdgBoAH/AYsB0wGZAf8BMwFxAToB
+        /wGmAe0B+AH/AZQB5wH4Af8BZAHZAfYB/wEvAb0B6QH/ATYBbwGXAf8QAAGPAaQBrAH/AbIB5AHsAf8B
+        tgHtAfgB/wG2Ae0B+AH/AakB7AH2Af8BkgHhAfMB/wGNAaEBqgH/AdUB3AHgAf8oAAHgAcABsAX/AUMB
+        uAL/ATMBsAL/ASMBoAL/ARMBmAL/AQMBiAL/AQABgAL/AQABgAL/AeAB2AHQAf8BUwE7ASMB/wwAAWAB
+        mwGzAf8B2AP/AcMB+AH8Af8BwwH5AfoB/wHEAfkB+wH/AcYB+QH9Af8BwAH3Af0B/wHHAfkB+gH/AdED
+        /wFnAaYBuQH/Ab8BxwHRAf8EAAE5AUkBqAH/AV8BjgHnAf8BOAFJAawB/wHIAdAB3wH/AU8BtAFWAf8B
+        TAGuAVMB/wFIAaYBTwH/AYkB0QGXAf8BPwGWAUYB/wE6AY0BQgH/ATcBhQE+Af8BxQH5Af0B/wHFAfkB
+        /QH/AcUB+QH9Af8BoAHfAeoB/wFZAZEBogH/EAAB2gHeAeEB/wGPAaQBrAH/AY8BpAGsAf8BjwGkAawB
+        /wGPAaQBrAH/AY8BpAGsAf8B1QHcAeAB/ywAAeABwAGwJf8BUwE7ASMB/wwAAacBzQHWAf8BhwG6AcsB
+        /wGjAdUB4QH/AbUB5gHxAf8BxAHyAfgB/wHEAfcC/wG5AesB8AH/AaMB1QHgAf8BgwG1AcQB/wFlAZ8B
+        sAH/AeEB6wHvAf8EAAGaAaQBzQH/ASoBOQGYAf8BmgGkAc0B/wwAAUwBrgFTAf8BkAHWAZ4B/wFDAZ4B
+        SwH/AWkBqwG6Af8BYwGjAbMB/wFfAZ0BrwH/AV4BmwGuAf8BYgGiAbQB/wGEAa8BvwH/AbkB0AHYAf9Y
+        AAHgAcABsAH/AeABwAGwAf8B4AHAAbAB/wHgAcABsAH/AeABwAGwAf8B0AHAAbAB/wHQAcABsAH/AdAB
+        uAGgAf8BwAGwAaAB/wHAAagBoAH/AbABoAGQAf8QAAG4AdoB4wH/AZYBwwHPAf8BcgGtAb8B/wFhAZ0B
+        sAH/AVgBlAGsAf8BYQGdAbAB/wGEAaoBvwH/AaQBxgHRAf8B3AHrAewB/yAAAVABtAFXAf8BTAGuAVMB
+        /wFIAacBTwH/rAABQgFNAT4HAAE+AwABKAMAAUADAAEwAwABAQEAAQEFAAGAAQEWAAP/gQAE/wGAAQAB
+        /AF/A/8BwAGAAQAB8AEfAYABAQH/AcABgAEAAcABBwGAAQEB/wHAAYACAAEBAYABAQHgAQABgAIAAQEB
+        gAEBAe8BwAGAAgABAQGAAQEB7wHAAYACAAEBAYABAQEDAcABgAIAAQEBgAEBAQMB/wGAAgABAQGAAQEB
+        AwHAAYACAAEBAYABAQEDAcABgAIAAQEBgAEBAgABgAIAAQEBgAEBAQMBwAGAAgABAQGAAQEBAwHAAYAB
+        AAHAAQcBgAEBAf8BwAGAAQAB8AEfA/8BwAGAAQAB/AF/A/8B9wT/AYABPwH/AfkC/wHAAQcBAAEfAf8B
+        0QEAAQEBwAEHAQABHwH/AeEBAAEBAcABBwEAAR8B4AEBAQABAQHAAQcBAAEfAeABDgEAAQEBwAEHAQAB
+        HwHgAQ4BAAEBAcABBwEAAR8B4AEBAQABAQHAAQcBAAEPAeABDwEAAQEBwAEHAQABBwHAAQ8BAAEBAcAB
+        BwEAAQMBwAEPAQABAQHAAQcBAAEBAQABDwEAAQEBwAEHAwABDwEAAf8BwAEHAQABEAEAAQ8BAQH/AcAB
+        BwEAAREBwAEPAv8BwAEHAYABPwHHBf8L
+</value>
+  </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>25</value>
+  </metadata>
+</root>

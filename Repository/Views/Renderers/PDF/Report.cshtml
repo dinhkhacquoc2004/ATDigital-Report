@@ -1,0 +1,343 @@
+﻿@using System.IO
+@using System.Threading
+@using QuestPDF.Infrastructure
+@using QuestPDF.Fluent
+@using QuestPDF.Helpers
+@using QuestPDF.Companion
+@using Colors = QuestPDF.Helpers.Colors
+@using PuppeteerSharp
+@using Seal.Model
+@using Seal.Helpers
+@using Seal.Renderer
+@{
+    Report report = Model;
+    ReportView view = report.CurrentView;
+
+    //Community License, please check https://www.questpdf.com/
+    QuestPDF.Settings.License = LicenseType.Community;
+
+    PDFRenderer renderer = view.PDFRenderer;
+    PDFResult result = new PDFResult(report);
+    var document = new PDFReportDocument() { Renderer = renderer };
+    result.Document = document;
+
+    try
+    {
+        bool forceCharts = renderer.GetBoolValue("force_charts");
+        if (forceCharts)
+        {
+            //Convert charts to ScottPlot
+            convertToScottPlotCharts(report);
+            //The JavaScript charts of the HTML result are not used
+            foreach (var resultPage in report.Models.SelectMany(i => i.Pages))
+            {
+                resultPage.ClearIdentifiers(ResultPageIdentifierType.ChartJSCanvas);
+                resultPage.ClearIdentifiers(ResultPageIdentifierType.ChartEChartsCanvas);
+                resultPage.ClearIdentifiers(ResultPageIdentifierType.ChartPlotlyCanvas);
+            }
+        }
+
+        //Gauges and maps are always got from the HTML result, JavaScript charts only if they are not converted to ScottPlot
+        if ((!forceCharts || report.HasGauge || report.HasMap) && !string.IsNullOrEmpty(report.HTMLResultFilePath) && File.Exists(report.HTMLResultFilePath))
+        {
+            //Get charts, gauges and maps from JS in html result: the print HTML has been generated and is shown in the headless browser
+            //(Chromium, refer to Seal.Renderer.HeadlessBrowser for the revision and its installation)
+            var browser = await HeadlessBrowser.Open(report.Repository, report.HTMLResultFilePath);
+            result.Browser = browser.Browser;
+            result.Page = browser.Page;
+        }
+
+        if (renderer.GetBoolValue("show_in_companion") && report.ExecutionContext == ReportExecutionContext.DesignerReport)
+        {
+            // Send to companion — no PDF generated, so designer won't launch viewer
+            int port = renderer.GetNumericValue("companion_port");
+            var cts = new CancellationTokenSource();
+            cts.CancelAfter(TimeSpan.FromSeconds(3));
+            try
+            {
+                document.ShowInCompanionAsync(port, cts.Token).GetAwaiter().GetResult();
+                report.SkipExternalViewer = true;
+            }
+            catch (OperationCanceledException) { }
+        }
+        else
+        {
+            document.GeneratePdf(report.ResultFilePath);
+        }
+    }
+    catch (Exception ex)
+    {
+        var exceptionDocument = new PDFExceptionDocument() { Exception = ex };
+        exceptionDocument.GeneratePdf(report.ResultFilePath);
+        throw ex;
+    }
+    finally
+    {
+        if (result.Page != null) await result.Page.CloseAsync();
+        if (result.Browser != null) await result.Browser.CloseAsync();
+    }
+
+}
+
+@functions {
+    public class PDFReportDocument : IDocument
+    {
+        public PDFRenderer Renderer;
+        public Report Report { get { return Renderer.Report; } }
+        public ReportView View { get { return Renderer.View; } }
+
+        public void Compose(IDocumentContainer container)
+        {
+            container
+                .Page(page =>
+                {
+                    page.Margin(30);
+
+                    var pageSize = Helper.GetStaticPropertyValue(typeof(PageSizes), Renderer.GetValue("page_size")) as PageSize;
+                    if (pageSize != null)
+                    {
+                        if (Renderer.GetValue("page_orientation") == "landscape") page.Size(pageSize.Landscape());
+                        else page.Size(pageSize.Portrait());
+                    }
+
+                    page.Header().Element(ComposeHeader);
+
+                    page.Content().Column(column =>
+                    {
+                        //Summary
+                        if (Report.ExecutionView.HasValue("report_summary"))
+                        {
+                            column.Item().PaddingTop(10);
+                            column.Item().Element(c =>
+                                HtmlToQuestPdf.Render(c, Report.ExecutionView.GetValue("report_summary")));
+                        }
+                    
+                        //Content
+                        column.Item().Element(ComposeContent);
+
+                        //Information and messages
+                        bool showInformation = Renderer.GetBoolValue("show_information");
+                        bool showMessages = Renderer.GetBoolValue("show_messages");
+                        if (showInformation || showMessages) column.Item().PageBreak();
+                        if (showInformation) ComposeInformation(column.Item());
+                        if (showMessages) ComposeMessages(column.Item());
+                    });
+
+                    page.Footer().Element(ComposeFooter);
+                });
+        }
+
+        void ComposeHeader(IContainer container)
+        {
+            container.Row(row =>
+            {
+                //Title
+                row.RelativeItem().Column(column =>
+                {
+                    column.Item()
+                    .DefaultTextStyle(x => x.FontSize(Renderer.GetNumericValue("title_font_size")).SemiBold().FontColor(Renderer.GetValue("title_font_color")))
+                    .Text($"{Report.DisplayNameEx}");
+                });
+
+                //Logo
+                var configuration = Report.Repository.Configuration;
+                if (configuration.HasLogo)
+                {
+                    var logoContainer = row.ConstantItem(80).Height(40);
+                    if (configuration.LogoFilePath.EndsWith("svg"))
+                    {
+                        logoContainer.Svg(SvgImage.FromFile(configuration.LogoFilePath)).FitArea();
+                    }
+                    else
+                    {
+                        logoContainer.Image(configuration.LogoFilePath).FitArea();
+                    }
+                }
+            });
+        }
+        
+        void ComposeContent(IContainer container)
+        {
+            container
+            .Column(column =>
+            {
+                foreach (ReportView childView in View.Views.OrderBy(i => i.SortOrder))
+                {
+                    Renderer.Result.Container = column.Item();
+                    childView.Parse();
+                }
+            });
+        }
+
+        void ComposeFooter(IContainer container)
+        {
+            //Page numbers and execution date
+            container
+                .DefaultTextStyle(x => x.FontSize(Renderer.GetNumericValue("footer_font_size")).FontColor(Colors.Grey.Darken4))
+                .Row(row =>
+                {
+                    row.RelativeItem().Text(x =>
+                    {
+                        x.Span(Report.Translate("Page") + " ");
+                        x.CurrentPageNumber();
+                        x.Span(" / ");
+                        x.TotalPages();
+                    });
+                    row.RelativeItem().AlignRight().Text($"{Report.ExecutionStartDate}");
+                });
+
+        }
+
+        void ComposeInformation(IContainer container)
+        {
+            container.Column(column =>
+            {
+                //Execution date and duration
+                column.Item().Row(row =>
+                {
+                    row.AutoItem().Text($"{Report.Translate("Execution date")}: {Report.ExecutionStartDate}");
+                    row.RelativeItem().AlignRight().Text(string.Format("{0}: {1} {2}", Report.Translate("Duration"), Math.Floor(Report.ExecutionFullDuration.TotalSeconds), Report.Translate("seconds")));
+                });
+                
+                //Description
+                if (Report.ExecutionView.HasValue("report_description"))
+                {
+                    column.Item().PaddingTop(10);
+                    column.Item().Row(row =>
+                    {
+                        row.AutoItem().Text(Report.ExecutionView.GetValue("report_description"));
+                    });
+                }
+                
+                column.Item().PaddingTop(10);
+                column.Item().Table(table =>
+                {
+                    //Column definition
+                    table.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(4);
+                        columns.RelativeColumn(1);
+                        columns.RelativeColumn(1);
+                        columns.RelativeColumn(2);
+                        columns.RelativeColumn(8);
+                    });
+
+                    //Header
+                    table.Header(header =>
+                    {
+                        header.Cell().Element(CellStyle).Text(Report.Translate("Model"));
+                        header.Cell().Element(CellStyle).AlignCenter().Text(Report.Translate("#"));
+                        header.Cell().Element(CellStyle).AlignCenter().Text(Report.Translate("Pages"));
+                        header.Cell().Element(CellStyle).AlignCenter().Text(Report.Translate("Duration"));
+                        header.Cell().Element(CellStyle).Text(Report.Translate("Restrictions"));
+                        static IContainer CellStyle(IContainer container)
+                        {
+                            return container.BorderBottom(1).BorderTop(1).BorderColor(Colors.Grey.Lighten1).Background(Colors.Grey.Lighten4).PaddingVertical(5).DefaultTextStyle(x => x.SemiBold().FontSize(10));
+                        }
+                    });
+
+                    //Body
+                    foreach (ReportModel item in Report.Models.Where(i => i.ResultTable != null && i.Pages != null))
+                    {
+
+                        table.Cell().Element(CellStyle).Text($"{item.Name} ({item.Connection.Name}");
+                        table.Cell().Element(CellStyle).AlignCenter().Text($"{item.ResultTable.Rows.Count}");
+                        table.Cell().Element(CellStyle).AlignCenter().Text($"{item.Pages.Count}");
+                        table.Cell().Element(CellStyle).AlignCenter().Text($"{item.ExecutionDuration}");
+                        table.Cell().Element(CellStyle).Text($"{item.RestrictionText}");
+                        if (item.IsLINQ)
+                        {
+                            foreach (var subModel in item.LINQSubModels)
+                            {
+                                table.Cell().Element(CellStyle).Text($"{item.Name} ({subModel.Connection.Name})");
+                                table.Cell().Element(CellStyle).Text($"{subModel.ResultTable.Rows.Count})");
+                                table.Cell().Element(CellStyle).Text($"{subModel.Pages.Count})");
+                                table.Cell().Element(CellStyle).Text($"{subModel.ExecutionDuration})");
+                                table.Cell().Element(CellStyle).Text($"{subModel.RestrictionText})");
+                            }
+                        }
+                    }
+                    static IContainer CellStyle(IContainer container)
+                    {
+                        return container.BorderBottom(1).BorderColor(Colors.Grey.Lighten2).PaddingVertical(5).DefaultTextStyle(x => x.FontSize(10));
+                    }
+
+                });
+            });
+        }
+
+        void ComposeMessages(IContainer container)
+        {
+            container.Column(column =>
+            {
+                var fontSize = Renderer.GetNumericValue("messages_font_size");
+                column.Item().PaddingTop(10);
+
+                column.Item()
+                .Border(0)
+                .BorderColor(Colors.Grey.Lighten1).Background(Colors.Grey.Lighten4).PaddingVertical(5)
+                .DefaultTextStyle(x => x.FontSize(fontSize))
+                .Text(Report.ExecutionMessages.Trim());
+            });
+        }
+    }
+
+    public class PDFExceptionDocument : IDocument
+    {
+        public Exception Exception;
+
+        public void Compose(IDocumentContainer container)
+        {
+            container
+                .Page(page =>
+                {
+                    page.Margin(30);
+                    page.Content().Text(Exception.Message);
+                });
+        }
+    }
+
+    void convertToScottPlotCharts(Report report)
+    {
+        foreach (var model in report.Models)
+        {
+            foreach (var element in model.Elements)
+            {
+                if (element.ChartJSSerie == ChartJSSerieDefinition.Bar ||
+                    element.EChartsSerie == EChartsSerieDefinition.Bar ||
+                    element.PlotlySerie == PlotlySerieDefinition.Bar)
+                {
+                    element.ScottPlotSerie = ScottPlotSerieDefinition.Bar;
+                }
+                else if (element.ChartJSSerie == ChartJSSerieDefinition.Line ||
+                    element.EChartsSerie == EChartsSerieDefinition.Line || element.EChartsSerie == EChartsSerieDefinition.Area || element.EChartsSerie == EChartsSerieDefinition.Scatter || element.EChartsSerie == EChartsSerieDefinition.Radar ||
+                    element.PlotlySerie == PlotlySerieDefinition.Scatter)
+                {
+                    element.ScottPlotSerie = ScottPlotSerieDefinition.Scatter;
+                }
+                else if (element.ChartJSSerie == ChartJSSerieDefinition.Pie ||
+                    element.EChartsSerie == EChartsSerieDefinition.Pie ||
+                    element.PlotlySerie == PlotlySerieDefinition.Pie)
+                {
+                    element.ScottPlotSerie = ScottPlotSerieDefinition.Pie;
+                }
+                element.ChartJSSerie = ChartJSSerieDefinition.None;
+                element.EChartsSerie = EChartsSerieDefinition.None;
+                element.PlotlySerie = PlotlySerieDefinition.None;
+            }
+        }
+
+        //Add missing scottplot views
+        foreach (var parentView in report.AllViews.Where(i =>
+            i.Views.Exists(j => j.TemplateName == ReportViewTemplate.ChartJSName) ||
+            i.Views.Exists(j => j.TemplateName == ReportViewTemplate.ChartEChartsName) ||
+            i.Views.Exists(j => j.TemplateName == ReportViewTemplate.ChartPlotlyName)
+        ))
+        {
+            if (!parentView.Views.Exists(i => i.TemplateName == ReportViewTemplate.ChartScottplotName))
+            {
+                report.AddChildView(parentView, ReportViewTemplate.ChartScottplotName);
+            }
+        }
+    }
+}

@@ -1,0 +1,493 @@
+﻿Context;Reference;nb
+Report;!=;!=
+Report;# of % selected;# av % valgt
+Report;(filtered from _MAX_);(filtrert fra _MAX_)
+Report;<;<
+Report;<=;<=
+Report;=;=
+Report;>;>
+Report;>=;>=
+Report;A value is required for;En verdi er påkrevet for
+Report;All;Alle
+Report;All selected;Alle valgt
+Report;and;og
+Report;Auto Fit columns;Tilpass kolonner automatisk
+Report;Auto Scroll enabled;Automatisk rulling aktivert
+Report;Average of;Gjennomsnitt av
+Report;Back to top;Tilbake til toppen
+Report;Between;Mellom
+Report;Cancel;Avbryt
+Report;Cancelling report...;Avbryter rapport
+Report;Charts;Grafer
+Report;Clear selection;Tøm utvalg
+Report;Close;Lukk
+Report;Contains;Inneholder
+Report;Contains all;Inneholder alle
+Report;Contains any;Inneholder noen
+Report;Count Distinct of;Antall unike av
+Report;Count of;Telling av
+Report;Decrement;Reduser
+Report;Description;Beskrivelse
+Report;Display header footer;Vis topp- og bunntekst
+Report;Display: Execution messages;Vis: Kjøringsmeldinger
+Report;Display: Execution messages;Vis: Kjøringsmeldinger
+Report;Display: Information messages;Vis: Informasjonsmeldinger
+Report;Display: Information messages;Vis: Informasjonsmeldinger
+Report;Does not contain;Inneholder ikke
+Report;Does not contain all;Inneholder ikke alle
+Report;Does not contain any;Inneholder ikke noen
+Report;Drill <;Nivå ut <
+Report;Drill >;Nivå inn >
+Report;Duration;Varighet
+Report;Duration (seconds);Brukt tid
+Report;Email sent to '{0}';E-post sendt til '{0}'
+Report;Ends with;Ender med
+Report;Equals;Tilsvarer
+Report;Execute;Utfør
+Report;Executing report...;Utfører rapport…
+Report;Execution date;Utført dato
+Report;Execution duration;Tidsforbruk
+Report;execution messages;Utførte meldinger
+Report;Export messages...;Eksporter meldinger...
+Report;Filter:;Filter:
+Report;Go to today;Gå til i dag
+Report;Goal;Mål
+Report;Hide;Skjul
+Report;HTML Print: Show messages;HTML-utskrift: Vis meldinger
+Report;HTML Print: Show messages;HTML-utskrift: Vis meldinger
+Report;HTML Print: Show report information;HTML-utskrift: Vis rapportinformasjon
+Report;HTML Print: Show report information;HTML-utskrift: Vis rapportinformasjon
+Report;HTML to PDF;HTML til PDF
+Report;Increment;Øk
+Report;Information;Informasjon
+Report;Information panel enabled;Informasjonspanel aktivert
+Report;Information panel enabled and shown;Informasjonspanel aktivert og vist
+Report;Information panel hidden;Informasjonspanel skjult
+Report;Invalid date;Feil dato
+Report;Invalid numeric value;Feil nummerisk verdi
+Report;Is between;Er mellom
+Report;Is Blank;Er tom
+Report;Is different from;Er forskjellig fra
+Report;Is empty;Er tom
+Report;Is greater or equal than;Er større eller lik
+Report;Is greater than;Er større enn
+Report;Is not between;Er ikke mellom
+Report;Is Not Blank;Er ikke tom
+Report;Is not empty;Er ikke tom
+Report;Is not Null;Er ikke Null
+Report;Is Null;Er Null
+Report;Is smaller or equal than;Er mindre eller lik enn
+Report;Is smaller than;Er mindre enn
+Report;Landscape;Liggende
+Report;Logs;Logger
+Report;Maximum of;Maksimum av
+Report;Messages;Meldinger
+Report;Messages panel enabled;Meldingspanel aktivert
+Report;Messages panel enabled and shown;Meldingspanel aktivert og vist
+Report;Messages panel enabled and shown only during execution;Meldingspanel aktivert og vist kun under kjøring
+Report;Messages panel hidden;Meldingspanel skjult
+Report;Minimum of;Minimum
+Report;Model;Modell
+Report;Model loaded...;Modell lastet...
+Report;Models loaded...;Modeller lastet...
+Report;New report;Ny rapport
+Report;Next Century;Neste århundre
+Report;Next Decade;Neste tiår
+Report;Next Month;Neste måned
+Report;Next Year;Neste år
+Report;No;Nei
+Report;No records;Ingen poster
+Report;No records. The report output generation has been cancelled.;Ingen rader tilgjengelig. Rapporten er avbrutt.
+Report;No reports;Ingen rapporter
+Report;No rows;Ingen rad
+Report;Not Between;Ikke mellom
+Report;Not Contains;Inneholder ikke
+Report;Now;Nå
+Report;Options;Alternativer
+Report;or;eller
+Report;Page;Side
+Report;"Page &p; of &P;";"Side &p; av &P;"
+Report;Page orientation;Sideorientering
+Report;Page size;Sidestørrelse
+Report;Pages;Sider
+Report;Pick Hour;Velg time
+Report;Pick Minute;Velg minutt
+Report;Pick Second;Velg sekund
+Report;Please enter a value;Skriv inn en verdi
+Report;Please enter at least a value;Skriv inn minst én verdi
+Report;Please find the report '{0}' in attachment.;Du finner rapporten '{0}' som vedlegg.
+Report;Please find your authentication code;Her er autentiseringskoden din
+Report;Please wait, the report result is being generated in another window;Vennligst vent, rapportresultatet genereres i et annet vindu
+Report;Previous Century;Forrige århundre
+Report;Previous Decade;Forrige tiår
+Report;Previous Month;Forrige måned
+Report;Previous Year;Forrige år
+Report;Print: Page orientation;Utskrift: Sideorientering
+Report;Print: Show logo;Utskrift: Vis logo
+Report;Processing;Utfører
+Report;Processing...;Utfører…
+Report;Records;Rader
+Report;Refresh;Oppdater
+Report;Report;Rapport
+Report;Report description;Rapportbeskrivelse
+Report;Report has been cancelled;Rapport er blitt avbrutt
+Report;report information;rapportinformasjon
+Report;report restrictions;rapportbegrensninger
+Report;Report result generated in '{0}';Rapport generert på '{0}'
+Report;Report result options;Alternativer for rapportresultat
+Report;report result panel;rapportresultatpanel
+Report;Report summary;Rapportsammendrag
+Report;Restrictions;Restriksjoner
+Report;Results;Resultater
+Report;Scale;Skala
+Report;second;sekund
+Report;seconds;sekunder
+Report;Select all;Velg alle
+Report;Select Decade;Velg tiår
+Report;Select Month;Velg måned
+Report;Select Time;Velg tid
+Report;Select Year;Velg år
+Report;Show;Vis
+Report;Show _MENU_ reports;Vis _MENU_ rapporter
+Report;Show _MENU_ rows;Vis _MENU_ rader
+Report;Show messages;Vis meldinger
+Report;Show messages;Vis meldinger
+Report;Show report information;Vis rapportinformasjon
+Report;Show report information;Vis rapportinformasjon
+Report;Show/Hide Restrictions;Vis/skjul begrensninger
+Report;Showing _START_ to _END_ of _TOTAL_;Viser _START_ til _END_ av _TOTAL_
+Report;Showing 0 to 0 of 0;Viser 0 to 0 av 0
+Report;Starting execution...;Starter utføring…
+Report;Starts with;Starter med
+Report;Subtotal;Delsum
+Report;Sum of;Sum av
+Report;Summary;Sammendrag
+Report;Table of Contents;Innholdsfortegnelse
+Report;Tabs to show;Faner som skal vises
+Report;Task executed...;Oppgave utført...
+Report;Tasks executed...;Oppgaver utført...
+Report;The report has been generated.;Rapporten er ferdig.
+Report;This report has execution errors. Please check details in the Logs Files...;Denne rapporten har kjøringsfeil. Sjekk detaljene i loggfilene...
+Report;ThisHour;DenneTimen
+Report;ThisMinute;DetteMinuttet
+Report;ThisMonth;DenneMåned
+Report;ThisQuarter;DetteKvartalet
+Report;ThisSemester;DetteHalvåret
+Report;ThisWeek;DenneUken
+Report;ThisYear;DetteÅret
+Report;Today;I dag
+Report;Toggle Period;Veksle periode
+Report;Total;Totalt
+Report;Use the date format '{0}' or one of the following keywords:;Bruk datoformat '{0}' eller en av følgende nøkkelord:
+Report;View;Vis
+Report;View CSV Result;Vis i CSV
+Report;View Excel Converter Result;Vis Excel-konverteringsresultat
+Report;View Excel Result;Vis i Excel
+Report;View HTML Print Result;Vis HTML-utskriftsresultat
+Report;View HTML Result;Vis i HTML
+Report;View HTML to PDF Result;Vis HTML-til-PDF-resultat
+Report;View Json Result;Vis JSON-resultat
+Report;View PDF Converter Result;Vis PDF-konverteringsresultat
+Report;View PDF Result;Vis i PDF
+Report;View report result file;Vis oppsummering av rapport
+Report;View Text Result;Vis tekstresultat
+Report;View XML Result;Vis XML-resultat
+Report;Warning: The maximum number of records is reached;Advarsel: Maksimalt antall poster er nådd
+Report;Yes;Ja
+Web;Add;Legg til
+Web;All;Alle
+Web;Auto-Refresh (seconds);Automatisk oppdatering (sekunder)
+Web;Back to login with user name and password;Tilbake til innlogging med brukernavn og passord
+Web;BIN;Papirkurv
+Web;Cancel;Avbryt
+Web;Change password;Endre passord
+Web;Change password;Endre passord
+Web;Change your password;Endre passordet ditt
+Web;Chart sort;Sorter på graf
+Web;Close;Avslutt
+Web;Color;Farge
+Web;Confirm your new password;Bekreft det nye passordet ditt
+Web;Copy;Kopier
+Web;Create in folder;Opprett i mappe
+Web;Create new folder;Opprett ny mappe
+Web;CSS Format;CSS-format
+Web;Culture;Kultur
+Web;Current password;Nåværende passord
+Web;Cut;Klipp
+Web;Data source connections;Datakildetilkoblinger
+Web;Default view;Standardvisning
+Web;Delete;Slett
+Web;Delete folder;Slett mappe
+Web;Description;Beskrivelse
+Web;Device;Enhet
+Web;Disconnect;Logg ut
+Web;Display options;Vis valg
+Web;Edit;Rediger
+Web;Edit entry;Rediger oppføring
+Web;Edition;Versjon
+Web;Email;E-post
+Web;Enter password;Skriv inn ditt passord
+Web;Enter user name;Skriv inn ditt brukernavn
+Web;Enter your current password;Skriv inn ditt nåværende passord
+Web;Enter your new file name;Skriv inn ditt nye filnavn
+Web;Enter your new password;Skriv inn det nye passordet ditt
+Web;Enter your security code;Skriv inn sikkerhetskoden din
+Web;Enter your user identifier or email;Skriv inn brukeridentifikatoren eller e-posten din
+Web;Error;Feil
+Web;Error: only files (and not reports) can be copied to this folder.;Feil: Kun filer (og ikke rapporter) kan kopieres til denne folderen.
+Web;Error: the destination file name contains invalid characters.;Feil: målfilnavnet inneholder ugyldige tegn.
+Web;Error: the destination folder name contains invalid characters.;Feil: målmappenavnet inneholder ugyldige tegn.
+Web;Export;Eksporter
+Web;Folders;Mapper
+Web;Forget your password ?;Glemt passordet ditt?
+Web;Groups;Grupper
+Web;Groups;Grupper
+Web;Height;Høyde
+Web;Icon;Ikon
+Web;Information;Informasjon
+Web;Invalid security code;Ugyldig sikkerhetskode
+Web;Invalid user name or password;Feil brukernavn eller passord
+Web;Is dynamic;Er dynamisk
+Web;Last execution at;Siste kjøring
+Web;Licensed to;Registrert til
+Web;Login;Logg inn
+Web;Logins;Innlogginger
+Web;Logout;Logg ut
+Web;Logout the user;Logg ut bruker
+Web;Manage Folders;Administrer mapper
+Web;Name;Navn
+Web;New;Ny
+Web;New folder name;Nytt mappenavn
+Web;New folder path;Ny mappebane
+Web;New password;Nytt passord
+Web;None;Ingen
+Web;OK;OK
+Web;On startup;Ved oppstart
+Web;Optional chart title;Valgfri diagramtittel
+Web;Optional menu name;Valgfritt menynavn
+Web;Output;Output av
+Web;Password;Passord
+Web;Paste;Lim inn
+Web;PDF Conversion delay;Forsinkelse for PDF-konvertering
+Web;Personal;Personlig
+Web;Phone;Telefon
+Web;Please wait;Vennligst vent
+Web;Profile;Profil
+Web;Profile information;Beskrivelse av profil
+Web;Refresh;Oppdater
+Web;Re-init your password;Tilbakestill passordet ditt
+Web;Reload and execute;Last inn på nytt og kjør
+Web;Rename;Endre navn
+Web;Rename or move folder;Gi nytt navn til eller flytt mappe
+Web;Rename, move or copy;Gi nytt navn, flytt eller kopier
+Web;Report;Rapport
+Web;Report execution mode;Kjøringsmodus for rapport
+Web;Report name;Navn på rapport
+Web;Report title;Tittel på rapport
+Web;Report title if different from report name;Tittel på rapport hvis forskjellig fra navn på rapport
+Web;Reports;Rapporter
+Web;Reports menu;Rapportmeny
+Web;Repository connection;Repositorytilkobling
+Web;Reset password;Tilbakestill passord
+Web;Reset your password;Tilbakestill passordet ditt
+Web;Save;Lagre
+Web;Search;Søk
+Web;Security code;Sikkerhetskode
+Web;Startup report name;Navn på oppstartsrapport
+Web;The favorite has been updated;Favoritten er oppdatert
+Web;Two-Factor Authentication;Tofaktorautentisering
+Web;Type;Type
+Web;Type a new password;Skriv inn et nytt passord
+Web;Upload;Last opp
+Web;User groups;Brukergrupper
+Web;User identifier or email;Brukeridentifikator eller e-post
+Web;User name;Brukernavn
+Web;Users;Brukere
+Web;Width;Bredde
+WebJS;# of % selected;# av % valgt
+WebJS;Actions;Handlinger
+WebJS;All selected;Alle valgt
+WebJS;Allow only execution in a new window;Tillat kun kjøring i et nytt vindu
+WebJS;Cancel;Avbryt
+WebJS;Contains;Inneholder
+WebJS;Contains all;Inneholder alle
+WebJS;Contains any;Inneholder noen
+WebJS;Copy;Kopier
+WebJS;Copy of;Kopi av
+WebJS;Copy to;Kopier til
+WebJS;Default;Standard
+WebJS;Default culture;Standardkultur
+WebJS;Default mode;Standardmodus
+WebJS;Default report connection;Standard kopling for rapport
+WebJS;Default repository connection;Standard kopling for datasenter
+WebJS;Default startup;Standard oppstart
+WebJS;Do not execute report;Ikke kjør rapport
+WebJS;Do you really want to delete the reports or files selected ?;Ønsker du virkelig å slette rapportene eller filene valgt?
+WebJS;Does not contain;Inneholder ikke
+WebJS;Does not contain all;Inneholder ikke alle
+WebJS;Does not contain any;Inneholder ikke noen
+WebJS;Download report;Last ned rapport
+WebJS;Edit report;Endre rapport
+WebJS;Edit reports / Manage files;Rediger rapporter / Administrer filer
+WebJS;Edit schedules / View files;Rediger tidsplaner / Vis filer
+WebJS;Ends with;Ender med
+WebJS;Equals;Tilsvarer
+WebJS;Error;Feil
+WebJS;Execute report in a new window;Kjør rapport i et nytt vindu
+WebJS;Execute report in the current window;Kjør rapport i det gjeldende vinduet
+WebJS;Execute reports / View files;Kjør rapporter / Vis filer
+WebJS;Execute reports and outputs / View files;Kjør rapporter og utdata / Vis filer
+WebJS;Execute the last report;Kjør den siste rapporten
+WebJS;Execute the report;Kjør rapporten
+WebJS;Favorites;Favoritter
+WebJS;Folder;Mappe
+WebJS;Is between;Er mellom
+WebJS;Is different from;Er forskjellig fra
+WebJS;Is empty;Er tom
+WebJS;Is greater or equal than;Er større eller lik
+WebJS;Is greater than;Er større enn
+WebJS;Is not between;Er ikke mellom
+WebJS;Is not empty;Er ikke tom
+WebJS;Is not Null;Er ikke Null
+WebJS;Is Null;Er Null
+WebJS;Is smaller or equal than;Er mindre eller lik enn
+WebJS;Is smaller than;Er mindre enn
+WebJS;Last modification;Siste endring
+WebJS;Mark as favorite;Merk som favoritt
+WebJS;Model;Modell
+WebJS;No;Nei
+WebJS;No personal folder;Ingen personlig mappe
+WebJS;No right;Ingen rettighet
+WebJS;None;Ingen
+WebJS;Not sorted;Ikke sortert
+WebJS;OK;OK
+WebJS;Options;Alternativer
+WebJS;Output;Produksjon
+WebJS;Personal folder for files only;Personlig mappe kun for filer
+WebJS;Personal folder for reports and files;Personlig mappe for rapporter og filer
+WebJS;Please wait;Vennligst vent
+WebJS;Processing;Behandler
+WebJS;Profile;Profil
+WebJS;Recents;Nylige
+WebJS;Report;Rapport
+WebJS;report(s) or file(s) cut in the clipboard;rapport(er) eller fil(er) klippet til minne
+WebJS;report(s) or file(s) have been deleted;rapport(er) eller fil(er) er blitt slettet
+WebJS;report(s) or file(s) processed;rapport(er) eller fil(er) utført
+WebJS;report(s) or files(s) copied in the clipboard;rapport(er) eller fil(er) kopiert til minne
+WebJS;Reports;Rapporter
+WebJS;Schedule;Planlegg
+WebJS;Server Version;Server versjon
+WebJS;Show _MENU_ reports;Vis _MENU_ rapporter
+WebJS;Starts with;Starter med
+WebJS;The folder has been created;Mappen er blitt opprettet
+WebJS;The folder has been deleted;Mappen er blitt slettet
+WebJS;The folder has been renamed;Mappen har fått nytt navn
+WebJS;The folder has been updated;Mappen er blitt oppdatert
+WebJS;The report or file has been renamed;Rapporten eller filen har fått nytt navn
+WebJS;Toggle Report or Folders view;Veksle mellom rapport- og mappevisning
+WebJS;Unexpected error on server;Uventet feil på serveren
+WebJS;View;Vis
+WebJS;View Folders;Vis mapper
+WebJS;View Report;Vis rapport
+WebJS;View reports;Vis rapporter
+WebJS;Views and outputs;Visning og Produksjoner
+WebJS;Warning;Advarsel
+WebJS;Web Interface Version;Web versjon
+WebJS;Yes;Ja
+Web;Select agent;Velg assistent
+Web;Mark as favorite;Merk som favoritt
+Web;Favorites;Favoritter
+Web;No favorites yet;Ingen favoritter ennå
+Web;Recent;Nylig
+Web;No recent items;Ingen nylige elementer
+Web;New conversation;Ny samtale
+Web;Sample prompts;Eksempelforespørsler
+Web;Sample Prompts;Eksempelforespørsler
+Web;No sample prompts defined;Ingen eksempelforespørsler definert
+Web;AI Agent;AI-assistent
+Web;Favorites & Recent;Favoritter og nylige
+Web;Hide panel;Skjul panel
+Web;Ask the AI agent…;Spør AI-assistenten…
+Web;Confirm Deletion;Bekreft sletting
+Web;This action is irreversible. Are you sure you want to delete this item?;Denne handlingen kan ikke angres. Er du sikker på at du vil slette dette elementet?
+Web;Data Source;Datakilde
+Web;Report Agents;Rapportassistenter
+Web;Select Tables or Views;Velg tabeller eller visninger
+Web;Filter tables...;Filtrer tabeller...
+Web;Select All;Velg alle
+Web;Deselect All;Fjern alle
+Web;tables selected;tabeller valgt
+Web;Prompt Shortcuts;Snarveier for forespørsler
+Web;How can Seal AI help you today ?;Hvordan kan Seal AI hjelpe deg i dag?
+Web;No current items available;Ingen gjeldende elementer tilgjengelig
+Web;Current items will appear here when saved;Gjeldende elementer vises her når de er lagret
+Web;Drafts;Utkast
+Web;No draft items available;Ingen utkastelementer tilgjengelig
+Web;Upload files or create new items with the agent to see them here;Last opp filer eller opprett nye elementer med assistenten for å se dem her
+Web;Item Details;Elementdetaljer
+Web;Loading detail. Please wait...;Laster detalj. Vennligst vent...
+Web;Select a row from the table to view its details;Velg en rad fra tabellen for å se detaljene
+Web;Check;Sjekk
+Web;Download;Last ned
+Web;Reports Agent;Rapportassistent
+Web;Connection type;Tilkoblingstype
+Web;Connection string;Tilkoblingsstreng
+Web;Tables or views;Tabeller eller visninger
+Web;Report Agent;Rapportassistent
+Web;AI Provider;AI-leverandør
+Web;AI model;AI-modell
+Web;AI model name (overrides default));Navn på AI-modell (overstyrer standard))
+Web;Temperature;Temperatur
+Web;Model temperature;Modelltemperatur
+Web;System prompt;Systemforespørsel
+Web;Optional sytem prompt for the agent;Valgfri systemforespørsel for assistenten
+Web;User prompt;Brukerforespørsel
+Web;Default user prompts (if empty default values configured are taken);Standard brukerforespørsler (hvis tom brukes konfigurerte standardverdier)
+Web;User Groups allowed (No selection means no restriction);Tillatte brukergrupper (Ingen valg betyr ingen begrensning)
+Web;Scan options;Skannealternativer
+Web;When to scan;Når skal det skannes
+Web;Cache duration (days);Hurtigbufferens varighet (dager)
+Web;Cache duration (days) for scanned data;Hurtigbufferens varighet (dager) for skannede data
+Web;Tables to scan (no selection means all tables);Tabeller som skal skannes (ingen valg betyr alle tabeller)
+Web;Records to scan;Poster som skal skannes
+Web;Number of records used for scan;Antall poster brukt til skanning
+Web;Scan Data Now;Skann data nå
+Web;Execute;Utfør
+Web;Elements:;Elementer:
+Web;Restrictions:;Begrensninger:
+WebJS;Hide AI Agent;Skjul AI-assistent
+WebJS;AI Agent;AI-assistent
+WebJS;Running;Kjører
+WebJS;Request cancelled.;Forespørsel avbrutt.
+WebJS;Remove from favorites;Fjern fra favoritter
+WebJS;No sample prompts defined;Ingen eksempelforespørsler definert
+WebJS;Rename;Gi nytt navn
+WebJS;Delete;Slett
+WebJS;No favorites yet;Ingen favoritter ennå
+WebJS;No recent items;Ingen nylige elementer
+Web;Configuration;Konfigurasjon
+Web;Rights;Rettigheter
+Web;Agents;Assistenter
+Web;Folder;Mappe
+Web;Drag to resize;Dra for å endre størrelse
+WebJS;Copy and paste;Kopier og lim inn
+WebJS;Copy, paste and send;Kopier, lim inn og send
+Web;Empty recycle bin;Tøm papirkurven
+WebJS;Do you really want to permanently delete all items in the recycle bin ?;Vil du virkelig slette alle elementene i papirkurven permanent?
+WebJS;The recycle bin has been emptied;Papirkurven er tømt
+WebJS;Task: only the tasks are executed;Oppgave: bare oppgavene kjøres
+WebJS;This report has a schedule;Denne rapporten har en tidsplan
+Report;Show/Hide Guide;Vis/skjul veiledning
+Report;Show Restrictions;Vis begrensninger
+Report;Hide Restrictions;Skjul begrensninger
+Report;Show Guide;Vis veiledning
+Report;Hide Guide;Skjul veiledning
+Report;{0} point(s) displayed;{0} punkt(er) vist
+Report;{0} row(s) without coordinates;{0} rad(er) uten koordinater
+WebJS;Copy for Excel;Kopier til Excel
+WebJS;Download CSV;Last ned CSV
+Report;Reset restrictions;Tilbakestill begrensninger
+Web;You have been signed out.;Du er logget ut.
+Web;Show password;Vis passord
+Web;or;eller
+Report;LastExecution;SisteKjøring

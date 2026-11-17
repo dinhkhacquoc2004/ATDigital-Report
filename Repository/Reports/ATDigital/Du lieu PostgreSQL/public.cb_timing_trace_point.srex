@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>4c9872e8-9041-fecc-3b1c-1b279c9da6bd</GUID>
+  <DisplayName>public.cb_timing_trace_point</DisplayName>
+  <ViewGUID>a0df77d7-b33e-0654-9948-6808f54d01d1</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>3c707edd-74b7-3397-fe07-2f8c488e3a3e</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>651bc8c1-fd8a-267c-75bb-8a18134fc4c7</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>dcd0ef67-f31f-7beb-afaf-4b46cadf8d6c</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c9f92451-34dd-5d5f-98cc-909dd5ba846a</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>5fb38a12-47c7-c847-e980-197212a5fc73</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>ea013b9a-dfe7-8248-49a3-013fd8ffe23b</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."cb_timing_trace_point"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>dcd0ef67-f31f-7beb-afaf-4b46cadf8d6c</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>5fb38a12-47c7-c847-e980-197212a5fc73</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>3aa0237b-628b-6176-4133-611157d76596</GUID>
+      <Name>cb_timing_trace_point</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>72c123b0-a8c7-dae7-23f6-c65348b2b92e</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>aa2b50f6-7154-b2fb-ba76-3bee67793fd4</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c1651682-ffd7-13b8-d2a2-a8e6a8160952</GUID>
+          <Name>mrid</Name>
+          <DisplayName>mrid</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3cba2f05-d9b9-7551-5f8e-f31c046cc3ce</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>298e6d61-f5cd-4c7c-8207-e636a3398f7c</GUID>
+          <Name>trace_id</Name>
+          <DisplayName>trace_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>2f3cc935-7491-f850-5221-7cbd4ef3a89e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>248252ad-d207-e925-a885-133f3d9381fc</GUID>
+          <Name>sequence_number</Name>
+          <DisplayName>sequence_number</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>18053564-a36b-8bb6-8c45-e3b42a33b38a</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c99bd4b9-a2ff-4728-deb0-b1d9436464ef</GUID>
+          <Name>time</Name>
+          <DisplayName>time</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>1bea9129-3639-f6d9-6713-c1b7149f7f87</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>3723ffa8-1c4d-8bf8-c919-1908bd189152</GUID>
+          <Name>value</Name>
+          <DisplayName>value</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>e7cc4f7c-75a1-2e51-6d3b-5590e478f732</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>ca610c8f-2c17-fcd4-6408-262d7fac760a</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."mrid"::text AS "mrid",
+  t."trace_id"::text AS "trace_id",
+  t."sequence_number"::text AS "sequence_number",
+  t."time"::text AS "time",
+  t."value"::text AS "value"
+FROM "public"."cb_timing_trace_point" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."mrid"::text, t."trace_id"::text, t."sequence_number"::text, t."time"::text, t."value"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>aa2b50f6-7154-b2fb-ba76-3bee67793fd4</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3cba2f05-d9b9-7551-5f8e-f31c046cc3ce</GUID>
+            <Name>mrid</Name>
+            <Type>Text</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>mrid</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>2f3cc935-7491-f850-5221-7cbd4ef3a89e</GUID>
+            <Name>trace_id</Name>
+            <Type>Text</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>trace_id</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>18053564-a36b-8bb6-8c45-e3b42a33b38a</GUID>
+            <Name>sequence_number</Name>
+            <Type>Text</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>sequence_number</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>1bea9129-3639-f6d9-6713-c1b7149f7f87</GUID>
+            <Name>time</Name>
+            <Type>Text</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>time</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>e7cc4f7c-75a1-2e51-6d3b-5590e478f732</GUID>
+            <Name>value</Name>
+            <Type>Text</Type>
+            <Category>cb_timing_trace_point</Category>
+            <DisplayName>value</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>3a9b16ee-ebee-ef8d-f8f2-e1ad995f4674</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>fbf3c9ec-0c91-2a3b-54eb-dfc5adaaa271</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>0a80e079-7366-b1da-6764-d0729dd0845f</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>a0df77d7-b33e-0654-9948-6808f54d01d1</GUID>
+      <Name>public.cb_timing_trace_point</Name>
+      <Views>
+        <ReportView>
+          <GUID>5152266e-de97-ee4c-f542-3947da22ed74</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>47177363-7149-c567-fd06-4c8ce25f0178</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>3c707edd-74b7-3397-fe07-2f8c488e3a3e</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>84ea55e1-2c86-8cdc-f008-5913e63bcd2e</GUID>
+          <Name>cb_timing_trace_point</Name>
+          <Views>
+            <ReportView>
+              <GUID>d71ef47d-e40d-af31-94ea-db7ac23038a8</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>3aa0237b-628b-6176-4133-611157d76596</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

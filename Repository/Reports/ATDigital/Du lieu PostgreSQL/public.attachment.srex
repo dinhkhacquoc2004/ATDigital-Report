@@ -1,0 +1,383 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>15fc5ee9-4164-1089-9b67-f80d5367d89e</GUID>
+  <DisplayName>public.attachment</DisplayName>
+  <ViewGUID>c391d834-8406-4002-9d5e-48020842973e</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>ac4a81e7-3032-f5e2-5fa6-001a88a7bfd0</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>a3dad166-6838-7953-5f1b-e31fa5c9885a</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>31ad96bf-68ea-7de0-e5fd-8a1fb2dcd5ee</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>70dca37e-883a-d994-7a3d-5eff53fefa51</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3b6a8e47-f5d3-faab-5056-b338a2f2f007</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>7fc38e9d-2cd5-eef4-4e7c-012bae0ffe35</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."attachment"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>31ad96bf-68ea-7de0-e5fd-8a1fb2dcd5ee</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3b6a8e47-f5d3-faab-5056-b338a2f2f007</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>392e3c17-16fb-853b-a87b-14957a2c14c7</GUID>
+      <Name>attachment</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>2a495e02-3dfb-9264-9280-3157841854fb</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3d4eab65-95af-794d-4fc6-609bab143ba7</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ad378fb9-47f9-7ecb-b8fc-063cfab568e7</GUID>
+          <Name>id</Name>
+          <DisplayName>id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>acc58680-cb44-50de-6bf9-bfdc29ec24a5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>6a2f77bf-c0a1-8c3b-6ea9-1eeccad71cfc</GUID>
+          <Name>owner_id</Name>
+          <DisplayName>owner_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>a4695f4a-545c-e640-e321-311580a32839</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a6f5f264-4a50-0599-ad76-b04f851dc7a9</GUID>
+          <Name>owner_type</Name>
+          <DisplayName>owner_type</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>17dfb31d-db98-43be-3fdc-8a176b7dce7e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>8a4497b3-26e2-0763-bed2-7efaaa41bb01</GUID>
+          <Name>file_path</Name>
+          <DisplayName>file_path</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>da1903b6-5c58-7432-70f2-a38a15b2e5be</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a4bed1ee-7349-f9c6-1ab9-17d175926d2b</GUID>
+          <Name>created_datetime</Name>
+          <DisplayName>created_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>39789c74-fa43-76aa-209c-3e7697ac6610</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>333dfc8e-552e-43ad-c616-a57fdd5a552f</GUID>
+          <Name>updated_datetime</Name>
+          <DisplayName>updated_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>0b392d1d-fbb4-790d-c35c-50849f58100f</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>66aa7a25-af41-8650-6827-a8fe8180d369</GUID>
+          <Name>created_user</Name>
+          <DisplayName>created_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3cb79a0e-38e7-3aa6-0465-d7629e4c1a13</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>7caf83fb-1864-10b2-0f96-761ceea03c2d</GUID>
+          <Name>updated_user</Name>
+          <DisplayName>updated_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ee827d16-a9c8-7f13-bbc4-b4ab8c87089e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>6b0ac41c-d0f2-2e8f-48b5-5bb1f523a890</GUID>
+          <Name>status</Name>
+          <DisplayName>status</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>2925223c-2342-83c4-1e68-6ca0d1d6f908</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>e57ebec3-ef98-735e-97c4-c03462b93ed6</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."id"::text AS "id",
+  t."owner_id"::text AS "owner_id",
+  t."owner_type"::text AS "owner_type",
+  t."file_path"::text AS "file_path",
+  t."created_datetime"::text AS "created_datetime",
+  t."updated_datetime"::text AS "updated_datetime",
+  t."created_user"::text AS "created_user",
+  t."updated_user"::text AS "updated_user",
+  t."status"::text AS "status"
+FROM "public"."attachment" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."id"::text, t."owner_id"::text, t."owner_type"::text, t."file_path"::text, t."created_datetime"::text, t."updated_datetime"::text, t."created_user"::text, t."updated_user"::text, t."status"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>3d4eab65-95af-794d-4fc6-609bab143ba7</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>attachment</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>acc58680-cb44-50de-6bf9-bfdc29ec24a5</GUID>
+            <Name>id</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>id</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a4695f4a-545c-e640-e321-311580a32839</GUID>
+            <Name>owner_id</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>owner_id</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>17dfb31d-db98-43be-3fdc-8a176b7dce7e</GUID>
+            <Name>owner_type</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>owner_type</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>da1903b6-5c58-7432-70f2-a38a15b2e5be</GUID>
+            <Name>file_path</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>file_path</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>39789c74-fa43-76aa-209c-3e7697ac6610</GUID>
+            <Name>created_datetime</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>created_datetime</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>0b392d1d-fbb4-790d-c35c-50849f58100f</GUID>
+            <Name>updated_datetime</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>updated_datetime</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3cb79a0e-38e7-3aa6-0465-d7629e4c1a13</GUID>
+            <Name>created_user</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>created_user</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ee827d16-a9c8-7f13-bbc4-b4ab8c87089e</GUID>
+            <Name>updated_user</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>updated_user</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>2925223c-2342-83c4-1e68-6ca0d1d6f908</GUID>
+            <Name>status</Name>
+            <Type>Text</Type>
+            <Category>attachment</Category>
+            <DisplayName>status</DisplayName>
+            <DisplayOrder>10</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>ce78b8c5-a652-54db-394a-d1f9ecbd7657</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>02ceafe9-58a3-5e93-ad92-df33030be392</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>5a03378b-2fd1-1a58-d0d2-ba68b320e379</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>c391d834-8406-4002-9d5e-48020842973e</GUID>
+      <Name>public.attachment</Name>
+      <Views>
+        <ReportView>
+          <GUID>3e26e20b-a52f-8951-238e-478dda9fbe0b</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>3ada9d3b-ba00-930f-3acc-88bdf7d46f4d</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>ac4a81e7-3032-f5e2-5fa6-001a88a7bfd0</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>92c62694-f038-6ec4-aead-32223f15e335</GUID>
+          <Name>attachment</Name>
+          <Views>
+            <ReportView>
+              <GUID>d04af7fb-d134-fb8e-cfca-5a5f5394d5ab</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>392e3c17-16fb-853b-a87b-14957a2c14c7</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

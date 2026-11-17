@@ -1,0 +1,1665 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Report>
+  <GUID>5e0ed7ec-2f14-5702-8f55-cb30929eda37</GUID>
+  <DisplayName>Vận hành ngăn lộ VPL</DisplayName>
+  <ViewGUID>88a8242e-869c-5245-ad81-2b4b74826582</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>fc14d73b-c411-51f9-9011-727fbb7c53e3</GUID>
+      <Name>VPL MEAS (Repository)</Name>
+      <MetaSourceGUID>a947b919-999e-52d1-9637-caa9482612fd</MetaSourceGUID>
+      <ConnectionGUID>1</ConnectionGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>d4985d54-dba9-5b5b-b94f-7a42529ea214</GUID>
+      <Name>Bảng 30 phút</Name>
+      <SourceGUID>fc14d73b-c411-51f9-9011-727fbb7c53e3</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>92d95a07-12a3-5981-879d-6f2b3d0205d1</GUID>
+          <Name>slot</Name>
+          <DisplayName>Thời gian</DisplayName>
+          <Type>DateTime</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>78affc52-1603-59d4-9800-3c347af81d1a</MetaColumnGUID>
+          <DateTimeStandardFormat>Custom</DateTimeStandardFormat>
+          <Format>dd/MM/yyyy HH:mm</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>50f2aacf-e7c5-52c8-b26c-0b151236f269</GUID>
+          <Name>uab</Name>
+          <DisplayName>U-Dây AB</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>d9467046-6400-5660-a5ed-df3e7b9137b1</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a471959d-7001-5f9b-985c-c1b553671480</GUID>
+          <Name>ubc</Name>
+          <DisplayName>U-Dây BC</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>ede0b004-0b37-5fb7-956b-342471a946b4</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4dae1842-930d-5368-9755-c851ba9921b1</GUID>
+          <Name>uca</Name>
+          <DisplayName>U-Dây CA</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>8f4b6d68-385d-591c-b04a-dc1e3b59c8f7</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>52ea21f0-a8df-5284-bd0e-68ca587ff8b3</GUID>
+          <Name>ua</Name>
+          <DisplayName>U-Pha A</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>66860134-9215-560c-8818-33123c791b06</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>89bb3636-3c8d-59db-aaa7-46400c72e0d2</GUID>
+          <Name>ub</Name>
+          <DisplayName>U-Pha B</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>32f0b1ff-8f13-5ebb-89f9-3a41a6313361</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>87298339-d2ef-55c9-afe4-02015e9444bb</GUID>
+          <Name>uc</Name>
+          <DisplayName>U-Pha C</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>c7a001be-4bdc-534d-aa34-e7104c995215</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>82f7870e-fac8-5927-bbdc-715c287a4b88</GUID>
+          <Name>ia</Name>
+          <DisplayName>I PHASE A</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>6a1ba6ed-a950-503c-a8ee-7322e5d2917c</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.0</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ea3099c0-5048-5585-815e-4e3648806ce0</GUID>
+          <Name>ib</Name>
+          <DisplayName>I PHASE B</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>1fd56b1e-8d0a-5e31-8714-24b46d1ac750</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.0</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>21a07d00-9a40-5ac7-bd34-1b0414b728a5</GUID>
+          <Name>ic</Name>
+          <DisplayName>I PHASE C</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>aca93949-6ea6-5d17-9546-1d0a37dd46e5</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.0</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c8c70808-402a-50fd-9dae-749905739caf</GUID>
+          <Name>i_n</Name>
+          <DisplayName>I PHASE N</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>78fb4372-8365-5693-96db-eec9c6e5d58d</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.0</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>50426ebd-fca9-5856-a1d6-f29c61754a47</GUID>
+          <Name>f</Name>
+          <DisplayName>F</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>8154c4c1-df5d-598b-9115-af156e4aa810</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>99144e65-dd1e-5e7d-b567-9d903a710199</GUID>
+          <Name>p</Name>
+          <DisplayName>P</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>5328db14-9b87-5c2e-bfb2-f5d3d34bc814</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>394406c7-3e97-5c93-93cc-a50815a4a5a4</GUID>
+          <Name>q</Name>
+          <DisplayName>Q</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>6642417d-67fb-5f8c-9666-2c2cea877b4b</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>7ecefbb1-c99c-5291-a3c6-b39c41099e3c</GUID>
+          <Name>pf</Name>
+          <DisplayName>PF</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>dbd11e91-29de-5bfd-901d-40e7f89308c0</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.000</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>70bc02f7-62b7-52b7-81c9-d5f7e61e3532</GUID>
+          <Name>oil_temp</Name>
+          <DisplayName>MBA Oil Temp</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>fbba3eb9-42de-5a82-8496-ca885ecb4e7c</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ebf476bc-a0ba-5387-982a-32c7f6b3a432</GUID>
+          <Name>wind_temp</Name>
+          <DisplayName>MBA Wind Temp</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>c3d86afa-44d9-56e2-a49b-af8350317758</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.00</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ee413017-524b-55e7-bb53-96f7e292d8e1</GUID>
+          <Name>real_ts</Name>
+          <DisplayName>RealTS</DisplayName>
+          <Type>DateTime</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>520f2399-b3c9-52db-ba66-7307faa7735d</MetaColumnGUID>
+          <DateTimeStandardFormat>Custom</DateTimeStandardFormat>
+          <Format>dd/MM/yyyy HH:mm:ss</Format>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>b8094048-8c84-5a15-9d94-7f776b972e80</GUID>
+        <Name>Master</Name>
+        <Alias>Master</Alias>
+        <Sql>WITH vpl_meas AS (
+SELECT '132'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_110kV_Bay132_Meas_Ua" AS ua,
+       "Substation_Level_110kV_Bay132_Meas_Ub" AS ub,
+       "Substation_Level_110kV_Bay132_Meas_Uc" AS uc,
+       "Substation_Level_110kV_Bay132_Meas_Uab" AS uab,
+       "Substation_Level_110kV_Bay132_Meas_Ubc" AS ubc,
+       "Substation_Level_110kV_Bay132_Meas_Uca" AS uca,
+       "Substation_Level_110kV_Bay132_Meas_Ia" AS ia,
+       "Substation_Level_110kV_Bay132_Meas_Ib" AS ib,
+       "Substation_Level_110kV_Bay132_Meas_Ic" AS ic,
+       "Substation_Level_110kV_Bay132_Meas_In" AS i_n,
+       "Substation_Level_110kV_Bay132_Meas_F" AS f,
+       "Substation_Level_110kV_Bay132_Meas_P" AS p,
+       "Substation_Level_110kV_Bay132_Meas_Q" AS q,
+       "Substation_Level_110kV_Bay132_Meas_PF" AS pf,
+       "Substation_Level_110kV_Bay132_Meas_S" AS s,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature" AS oil_temp,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature" AS wind_temp
+FROM public."Meas_132"
+WHERE '132' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_110kV_Bay132_Meas_Ua", "Substation_Level_110kV_Bay132_Meas_Ub", "Substation_Level_110kV_Bay132_Meas_Uc", "Substation_Level_110kV_Bay132_Meas_Uab", "Substation_Level_110kV_Bay132_Meas_Ubc", "Substation_Level_110kV_Bay132_Meas_Uca", "Substation_Level_110kV_Bay132_Meas_Ia", "Substation_Level_110kV_Bay132_Meas_Ib", "Substation_Level_110kV_Bay132_Meas_Ic", "Substation_Level_110kV_Bay132_Meas_In", "Substation_Level_110kV_Bay132_Meas_F", "Substation_Level_110kV_Bay132_Meas_P", "Substation_Level_110kV_Bay132_Meas_Q", "Substation_Level_110kV_Bay132_Meas_PF", "Substation_Level_110kV_Bay132_Meas_S", "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature", "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature") &gt; 0
+UNION ALL
+SELECT '402'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay402_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay402_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay402_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay402_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay402_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay402_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay402_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay402_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay402_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay402_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay402_Meas_F" AS f,
+       "Substation_Level_22kV_Bay402_Meas_P" AS p,
+       "Substation_Level_22kV_Bay402_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay402_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_402"
+WHERE '402' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay402_Meas_Ua", "Substation_Level_22kV_Bay402_Meas_Ub", "Substation_Level_22kV_Bay402_Meas_Uc", "Substation_Level_22kV_Bay402_Meas_Uab", "Substation_Level_22kV_Bay402_Meas_Ubc", "Substation_Level_22kV_Bay402_Meas_Uca", "Substation_Level_22kV_Bay402_Meas_Ia", "Substation_Level_22kV_Bay402_Meas_Ib", "Substation_Level_22kV_Bay402_Meas_Ic", "Substation_Level_22kV_Bay402_Meas_In", "Substation_Level_22kV_Bay402_Meas_F", "Substation_Level_22kV_Bay402_Meas_P", "Substation_Level_22kV_Bay402_Meas_Q", "Substation_Level_22kV_Bay402_Meas_PF") &gt; 0
+UNION ALL
+SELECT '432'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay432_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay432_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay432_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay432_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay432_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay432_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay432_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay432_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay432_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay432_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay432_Meas_F" AS f,
+       "Substation_Level_22kV_Bay432_Meas_P" AS p,
+       "Substation_Level_22kV_Bay432_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay432_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_432"
+WHERE '432' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay432_Meas_Ua", "Substation_Level_22kV_Bay432_Meas_Ub", "Substation_Level_22kV_Bay432_Meas_Uc", "Substation_Level_22kV_Bay432_Meas_Uab", "Substation_Level_22kV_Bay432_Meas_Ubc", "Substation_Level_22kV_Bay432_Meas_Uca", "Substation_Level_22kV_Bay432_Meas_Ia", "Substation_Level_22kV_Bay432_Meas_Ib", "Substation_Level_22kV_Bay432_Meas_Ic", "Substation_Level_22kV_Bay432_Meas_In", "Substation_Level_22kV_Bay432_Meas_F", "Substation_Level_22kV_Bay432_Meas_P", "Substation_Level_22kV_Bay432_Meas_Q", "Substation_Level_22kV_Bay432_Meas_PF") &gt; 0
+UNION ALL
+SELECT '472'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay472_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay472_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay472_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay472_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay472_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay472_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay472_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay472_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay472_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay472_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay472_Meas_F" AS f,
+       "Substation_Level_22kV_Bay472_Meas_P" AS p,
+       "Substation_Level_22kV_Bay472_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay472_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_472"
+WHERE '472' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay472_Meas_Ua", "Substation_Level_22kV_Bay472_Meas_Ub", "Substation_Level_22kV_Bay472_Meas_Uc", "Substation_Level_22kV_Bay472_Meas_Uab", "Substation_Level_22kV_Bay472_Meas_Ubc", "Substation_Level_22kV_Bay472_Meas_Uca", "Substation_Level_22kV_Bay472_Meas_Ia", "Substation_Level_22kV_Bay472_Meas_Ib", "Substation_Level_22kV_Bay472_Meas_Ic", "Substation_Level_22kV_Bay472_Meas_In", "Substation_Level_22kV_Bay472_Meas_F", "Substation_Level_22kV_Bay472_Meas_P", "Substation_Level_22kV_Bay472_Meas_Q", "Substation_Level_22kV_Bay472_Meas_PF") &gt; 0
+UNION ALL
+SELECT '474'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay474_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay474_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay474_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay474_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay474_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay474_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay474_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay474_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay474_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay474_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay474_Meas_F" AS f,
+       "Substation_Level_22kV_Bay474_Meas_P" AS p,
+       "Substation_Level_22kV_Bay474_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay474_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_474"
+WHERE '474' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay474_Meas_Ua", "Substation_Level_22kV_Bay474_Meas_Ub", "Substation_Level_22kV_Bay474_Meas_Uc", "Substation_Level_22kV_Bay474_Meas_Uab", "Substation_Level_22kV_Bay474_Meas_Ubc", "Substation_Level_22kV_Bay474_Meas_Uca", "Substation_Level_22kV_Bay474_Meas_Ia", "Substation_Level_22kV_Bay474_Meas_Ib", "Substation_Level_22kV_Bay474_Meas_Ic", "Substation_Level_22kV_Bay474_Meas_In", "Substation_Level_22kV_Bay474_Meas_F", "Substation_Level_22kV_Bay474_Meas_P", "Substation_Level_22kV_Bay474_Meas_Q", "Substation_Level_22kV_Bay474_Meas_PF") &gt; 0
+UNION ALL
+SELECT 'TUC42'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_BayTUC42_Meas_Ua" AS ua,
+       "Substation_Level_22kV_BayTUC42_Meas_Ub" AS ub,
+       "Substation_Level_22kV_BayTUC42_Meas_Uc" AS uc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uab" AS uab,
+       "Substation_Level_22kV_BayTUC42_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uca" AS uca,
+       "Substation_Level_22kV_BayTUC42_Meas_Ia" AS ia,
+       "Substation_Level_22kV_BayTUC42_Meas_Ib" AS ib,
+       "Substation_Level_22kV_BayTUC42_Meas_Ic" AS ic,
+       "Substation_Level_22kV_BayTUC42_Meas_In" AS i_n,
+       "Substation_Level_22kV_BayTUC42_Meas_F" AS f,
+       "Substation_Level_22kV_BayTUC42_Meas_P" AS p,
+       "Substation_Level_22kV_BayTUC42_Meas_Q" AS q,
+       "Substation_Level_22kV_BayTUC42_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_TUC42"
+WHERE 'TUC42' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_BayTUC42_Meas_Ua", "Substation_Level_22kV_BayTUC42_Meas_Ub", "Substation_Level_22kV_BayTUC42_Meas_Uc", "Substation_Level_22kV_BayTUC42_Meas_Uab", "Substation_Level_22kV_BayTUC42_Meas_Ubc", "Substation_Level_22kV_BayTUC42_Meas_Uca", "Substation_Level_22kV_BayTUC42_Meas_Ia", "Substation_Level_22kV_BayTUC42_Meas_Ib", "Substation_Level_22kV_BayTUC42_Meas_Ic", "Substation_Level_22kV_BayTUC42_Meas_In", "Substation_Level_22kV_BayTUC42_Meas_F", "Substation_Level_22kV_BayTUC42_Meas_P", "Substation_Level_22kV_BayTUC42_Meas_Q", "Substation_Level_22kV_BayTUC42_Meas_PF") &gt; 0
+), first_samples AS (
+SELECT DISTINCT ON (slot) date_bin(interval '30 minutes', ts_local, CAST({CommonRestriction_From} AS timestamp)) AS slot, ts_local AS real_ts, ua, ub, uc, uab, ubc, uca, ia, ib, ic, i_n, f, p, q, pf, s, oil_temp, wind_temp
+FROM vpl_meas ORDER BY slot, ticks
+)
+SELECT slots.slot, sample.uab, sample.ubc, sample.uca, sample.ua, sample.ub, sample.uc, sample.ia, sample.ib, sample.ic, sample.i_n, sample.f, sample.p, sample.q, sample.pf, sample.oil_temp, sample.wind_temp, sample.real_ts
+FROM generate_series(CAST({CommonRestriction_From} AS timestamp), CAST({CommonRestriction_To} AS timestamp) - interval '1 microsecond', interval '30 minutes') AS slots(slot)
+LEFT JOIN first_samples sample USING (slot) ORDER BY slots.slot</Sql>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>78affc52-1603-59d4-9800-3c347af81d1a</GUID>
+            <Name>slot</Name>
+            <Type>DateTime</Type>
+            <DisplayName>slot</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d9467046-6400-5660-a5ed-df3e7b9137b1</GUID>
+            <Name>uab</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uab</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ede0b004-0b37-5fb7-956b-342471a946b4</GUID>
+            <Name>ubc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ubc</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>8f4b6d68-385d-591c-b04a-dc1e3b59c8f7</GUID>
+            <Name>uca</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uca</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>66860134-9215-560c-8818-33123c791b06</GUID>
+            <Name>ua</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ua</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>32f0b1ff-8f13-5ebb-89f9-3a41a6313361</GUID>
+            <Name>ub</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ub</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c7a001be-4bdc-534d-aa34-e7104c995215</GUID>
+            <Name>uc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uc</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6a1ba6ed-a950-503c-a8ee-7322e5d2917c</GUID>
+            <Name>ia</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ia</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>1fd56b1e-8d0a-5e31-8714-24b46d1ac750</GUID>
+            <Name>ib</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ib</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>aca93949-6ea6-5d17-9546-1d0a37dd46e5</GUID>
+            <Name>ic</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ic</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>78fb4372-8365-5693-96db-eec9c6e5d58d</GUID>
+            <Name>i_n</Name>
+            <Type>Numeric</Type>
+            <DisplayName>i_n</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>8154c4c1-df5d-598b-9115-af156e4aa810</GUID>
+            <Name>f</Name>
+            <Type>Numeric</Type>
+            <DisplayName>f</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>5328db14-9b87-5c2e-bfb2-f5d3d34bc814</GUID>
+            <Name>p</Name>
+            <Type>Numeric</Type>
+            <DisplayName>p</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6642417d-67fb-5f8c-9666-2c2cea877b4b</GUID>
+            <Name>q</Name>
+            <Type>Numeric</Type>
+            <DisplayName>q</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>dbd11e91-29de-5bfd-901d-40e7f89308c0</GUID>
+            <Name>pf</Name>
+            <Type>Numeric</Type>
+            <DisplayName>pf</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>fbba3eb9-42de-5a82-8496-ca885ecb4e7c</GUID>
+            <Name>oil_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>oil_temp</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c3d86afa-44d9-56e2-a49b-af8350317758</GUID>
+            <Name>wind_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>wind_temp</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>520f2399-b3c9-52db-ba66-7307faa7735d</GUID>
+            <Name>real_ts</Name>
+            <Type>DateTime</Type>
+            <DisplayName>real_ts</DisplayName>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>d306a3bb-ae5f-53ce-889a-8cf8c3b164f8</GUID>
+          <Name>Bay</Name>
+          <DisplayName>Ngăn lộ</DisplayName>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <EnumGUID>6d5a2b31-5356-58b8-b9b9-e52e3e8e1b92</EnumGUID>
+          <EnumValues>
+            <string>132</string>
+          </EnumValues>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>4ac75ee8-e193-5cd6-9343-b26b02b6e493</GUID>
+          <Name>From</Name>
+          <DisplayName>Từ (giờ Việt Nam)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>ThisMonth</Date1Keyword>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>bd26a138-9377-5277-894c-a9a6c1691ab1</GUID>
+          <Name>To</Name>
+          <DisplayName>Đến (không bao gồm)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>Now</Date1Keyword>
+        </ReportRestriction>
+      </CommonRestrictions>
+      <FinalScript>@using Seal.Model
+@using System.Linq
+@{
+    ReportModel model = Model;
+    var bay = model.ExecutionCommonRestrictions.First(r =&gt; r.Name == "Bay").EnumValues.FirstOrDefault();
+    foreach (var v in model.Report.AllViews.Where(v =&gt; v.TemplateName == "Data Table"))
+        v.SetParameter(Parameter.ColumnsHiddenParameter, bay == "132" ? "" : "16;17");
+}</FinalScript>
+    </ReportModel>
+    <ReportModel>
+      <GUID>b9845fd3-b999-5c1d-9422-708d36cac432</GUID>
+      <Name>Biểu đồ</Name>
+      <SourceGUID>fc14d73b-c411-51f9-9011-727fbb7c53e3</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>28406b32-c811-59fb-8705-9adfbe38ee44</GUID>
+          <Name>slot</Name>
+          <DisplayName>slot</DisplayName>
+          <Type>DateTime</Type>
+          <PivotPosition>Row</PivotPosition>
+          <SerieDefinition>Axis</SerieDefinition>
+          <MetaColumnGUID>0c75348d-1b40-55dc-a4c0-c6480a306fca</MetaColumnGUID>
+          <DateTimeStandardFormat>Custom</DateTimeStandardFormat>
+          <Format>dd/MM/yyyy HH:mm</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>7c7c3acd-cc81-56d3-95f0-e9ea04a0993f</GUID>
+          <Name>ua</Name>
+          <DisplayName>ua</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>3aac6378-a9e7-56fb-a76c-296b39b877f8</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ac8b673e-aad9-537a-89b5-77367b851a3c</GUID>
+          <Name>ub</Name>
+          <DisplayName>ub</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>1e185347-da11-5ccc-93e3-7d349493f300</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>cbf333ef-0389-59ca-88f0-397a6aa9bb50</GUID>
+          <Name>uc</Name>
+          <DisplayName>uc</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>ce8b6725-c9d9-5b30-b28e-a2e3bffa6989</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>18be28a7-93e6-5ac8-977a-3510f0df562d</GUID>
+          <Name>uab</Name>
+          <DisplayName>uab</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>0033fcc8-3f75-58d8-8871-744b3f606077</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e1a045c1-6bb8-5af3-96e0-b67d530a0863</GUID>
+          <Name>ubc</Name>
+          <DisplayName>ubc</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>7c2f8b1d-9fcf-5f74-a19a-fe303ef8f856</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>966e23c7-c000-5889-8452-fa85eb714481</GUID>
+          <Name>uca</Name>
+          <DisplayName>uca</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>c83c3fa3-24b2-5060-98a7-4a97f9ef5379</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ef662846-7f78-56b2-8296-328e3ea34e19</GUID>
+          <Name>ia</Name>
+          <DisplayName>ia</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>105f7a29-3f83-5bc5-881d-e98161d7bd32</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N1</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>f65f2d17-4441-5fe3-a33a-cc417f8e8049</GUID>
+          <Name>ib</Name>
+          <DisplayName>ib</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>ecf784e9-bd57-5914-ae4d-6aba211d0207</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N1</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>071f509e-f581-5ffa-8da8-a108f6e97451</GUID>
+          <Name>ic</Name>
+          <DisplayName>ic</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>c122ae5b-004c-5e0d-8d44-c27924718547</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N1</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c9656f84-f181-531a-8f54-e357f65d5bee</GUID>
+          <Name>i_n</Name>
+          <DisplayName>i_n</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>e05759e5-99ca-58ed-80c6-b2b70998178b</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N1</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>da1fe9a0-63f0-54ba-96c8-e8fb5757402d</GUID>
+          <Name>f</Name>
+          <DisplayName>f</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <YAxisType>Secondary</YAxisType>
+          <MetaColumnGUID>f823894a-0fd5-5605-ae1e-da4aceb339cd</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>684bcdd7-1017-5e69-bee6-7765f6202cde</GUID>
+          <Name>p</Name>
+          <DisplayName>p</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>16f56a22-bdc2-5c8e-87df-088d19a2da3f</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d748d443-cb92-53eb-a78a-35385749828f</GUID>
+          <Name>q</Name>
+          <DisplayName>q</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>59b6a52e-9ae2-5f62-bfdb-23ece8947b5b</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>fa04b23a-2453-5203-9166-440b0d18dc38</GUID>
+          <Name>pf</Name>
+          <DisplayName>pf</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>b8cb4e5c-125c-5c4d-a25c-c1cf601b1900</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N3</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>23b821da-e14c-55e4-9c8a-984c65663d0b</GUID>
+          <Name>s</Name>
+          <DisplayName>s</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>5de9f531-81d1-5d17-9df0-0bb4ec4274d5</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4be1e255-de60-51bc-a2ca-93daa654dce8</GUID>
+          <Name>oil_temp</Name>
+          <DisplayName>oil_temp</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>a5332f80-bf09-54a3-90f8-8d8f29f1d52e</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c3c48dca-af15-54a8-9522-780eb0d88a69</GUID>
+          <Name>wind_temp</Name>
+          <DisplayName>wind_temp</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <EChartsSerie>Line</EChartsSerie>
+          <MetaColumnGUID>11fec0d7-2fe5-5e76-9ac0-4951cee81bbb</MetaColumnGUID>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>N2</Format>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>f4e4ecc7-c3c2-503f-a59a-4458eb9a78b4</GUID>
+        <Name>Master</Name>
+        <Alias>Master</Alias>
+        <Sql>WITH vpl_meas AS (
+SELECT '132'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_110kV_Bay132_Meas_Ua" AS ua,
+       "Substation_Level_110kV_Bay132_Meas_Ub" AS ub,
+       "Substation_Level_110kV_Bay132_Meas_Uc" AS uc,
+       "Substation_Level_110kV_Bay132_Meas_Uab" AS uab,
+       "Substation_Level_110kV_Bay132_Meas_Ubc" AS ubc,
+       "Substation_Level_110kV_Bay132_Meas_Uca" AS uca,
+       "Substation_Level_110kV_Bay132_Meas_Ia" AS ia,
+       "Substation_Level_110kV_Bay132_Meas_Ib" AS ib,
+       "Substation_Level_110kV_Bay132_Meas_Ic" AS ic,
+       "Substation_Level_110kV_Bay132_Meas_In" AS i_n,
+       "Substation_Level_110kV_Bay132_Meas_F" AS f,
+       "Substation_Level_110kV_Bay132_Meas_P" AS p,
+       "Substation_Level_110kV_Bay132_Meas_Q" AS q,
+       "Substation_Level_110kV_Bay132_Meas_PF" AS pf,
+       "Substation_Level_110kV_Bay132_Meas_S" AS s,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature" AS oil_temp,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature" AS wind_temp
+FROM public."Meas_132"
+WHERE '132' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_110kV_Bay132_Meas_Ua", "Substation_Level_110kV_Bay132_Meas_Ub", "Substation_Level_110kV_Bay132_Meas_Uc", "Substation_Level_110kV_Bay132_Meas_Uab", "Substation_Level_110kV_Bay132_Meas_Ubc", "Substation_Level_110kV_Bay132_Meas_Uca", "Substation_Level_110kV_Bay132_Meas_Ia", "Substation_Level_110kV_Bay132_Meas_Ib", "Substation_Level_110kV_Bay132_Meas_Ic", "Substation_Level_110kV_Bay132_Meas_In", "Substation_Level_110kV_Bay132_Meas_F", "Substation_Level_110kV_Bay132_Meas_P", "Substation_Level_110kV_Bay132_Meas_Q", "Substation_Level_110kV_Bay132_Meas_PF", "Substation_Level_110kV_Bay132_Meas_S", "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature", "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature") &gt; 0
+UNION ALL
+SELECT '402'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay402_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay402_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay402_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay402_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay402_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay402_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay402_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay402_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay402_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay402_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay402_Meas_F" AS f,
+       "Substation_Level_22kV_Bay402_Meas_P" AS p,
+       "Substation_Level_22kV_Bay402_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay402_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_402"
+WHERE '402' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay402_Meas_Ua", "Substation_Level_22kV_Bay402_Meas_Ub", "Substation_Level_22kV_Bay402_Meas_Uc", "Substation_Level_22kV_Bay402_Meas_Uab", "Substation_Level_22kV_Bay402_Meas_Ubc", "Substation_Level_22kV_Bay402_Meas_Uca", "Substation_Level_22kV_Bay402_Meas_Ia", "Substation_Level_22kV_Bay402_Meas_Ib", "Substation_Level_22kV_Bay402_Meas_Ic", "Substation_Level_22kV_Bay402_Meas_In", "Substation_Level_22kV_Bay402_Meas_F", "Substation_Level_22kV_Bay402_Meas_P", "Substation_Level_22kV_Bay402_Meas_Q", "Substation_Level_22kV_Bay402_Meas_PF") &gt; 0
+UNION ALL
+SELECT '432'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay432_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay432_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay432_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay432_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay432_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay432_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay432_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay432_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay432_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay432_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay432_Meas_F" AS f,
+       "Substation_Level_22kV_Bay432_Meas_P" AS p,
+       "Substation_Level_22kV_Bay432_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay432_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_432"
+WHERE '432' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay432_Meas_Ua", "Substation_Level_22kV_Bay432_Meas_Ub", "Substation_Level_22kV_Bay432_Meas_Uc", "Substation_Level_22kV_Bay432_Meas_Uab", "Substation_Level_22kV_Bay432_Meas_Ubc", "Substation_Level_22kV_Bay432_Meas_Uca", "Substation_Level_22kV_Bay432_Meas_Ia", "Substation_Level_22kV_Bay432_Meas_Ib", "Substation_Level_22kV_Bay432_Meas_Ic", "Substation_Level_22kV_Bay432_Meas_In", "Substation_Level_22kV_Bay432_Meas_F", "Substation_Level_22kV_Bay432_Meas_P", "Substation_Level_22kV_Bay432_Meas_Q", "Substation_Level_22kV_Bay432_Meas_PF") &gt; 0
+UNION ALL
+SELECT '472'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay472_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay472_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay472_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay472_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay472_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay472_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay472_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay472_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay472_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay472_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay472_Meas_F" AS f,
+       "Substation_Level_22kV_Bay472_Meas_P" AS p,
+       "Substation_Level_22kV_Bay472_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay472_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_472"
+WHERE '472' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay472_Meas_Ua", "Substation_Level_22kV_Bay472_Meas_Ub", "Substation_Level_22kV_Bay472_Meas_Uc", "Substation_Level_22kV_Bay472_Meas_Uab", "Substation_Level_22kV_Bay472_Meas_Ubc", "Substation_Level_22kV_Bay472_Meas_Uca", "Substation_Level_22kV_Bay472_Meas_Ia", "Substation_Level_22kV_Bay472_Meas_Ib", "Substation_Level_22kV_Bay472_Meas_Ic", "Substation_Level_22kV_Bay472_Meas_In", "Substation_Level_22kV_Bay472_Meas_F", "Substation_Level_22kV_Bay472_Meas_P", "Substation_Level_22kV_Bay472_Meas_Q", "Substation_Level_22kV_Bay472_Meas_PF") &gt; 0
+UNION ALL
+SELECT '474'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay474_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay474_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay474_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay474_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay474_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay474_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay474_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay474_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay474_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay474_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay474_Meas_F" AS f,
+       "Substation_Level_22kV_Bay474_Meas_P" AS p,
+       "Substation_Level_22kV_Bay474_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay474_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_474"
+WHERE '474' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay474_Meas_Ua", "Substation_Level_22kV_Bay474_Meas_Ub", "Substation_Level_22kV_Bay474_Meas_Uc", "Substation_Level_22kV_Bay474_Meas_Uab", "Substation_Level_22kV_Bay474_Meas_Ubc", "Substation_Level_22kV_Bay474_Meas_Uca", "Substation_Level_22kV_Bay474_Meas_Ia", "Substation_Level_22kV_Bay474_Meas_Ib", "Substation_Level_22kV_Bay474_Meas_Ic", "Substation_Level_22kV_Bay474_Meas_In", "Substation_Level_22kV_Bay474_Meas_F", "Substation_Level_22kV_Bay474_Meas_P", "Substation_Level_22kV_Bay474_Meas_Q", "Substation_Level_22kV_Bay474_Meas_PF") &gt; 0
+UNION ALL
+SELECT 'TUC42'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_BayTUC42_Meas_Ua" AS ua,
+       "Substation_Level_22kV_BayTUC42_Meas_Ub" AS ub,
+       "Substation_Level_22kV_BayTUC42_Meas_Uc" AS uc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uab" AS uab,
+       "Substation_Level_22kV_BayTUC42_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uca" AS uca,
+       "Substation_Level_22kV_BayTUC42_Meas_Ia" AS ia,
+       "Substation_Level_22kV_BayTUC42_Meas_Ib" AS ib,
+       "Substation_Level_22kV_BayTUC42_Meas_Ic" AS ic,
+       "Substation_Level_22kV_BayTUC42_Meas_In" AS i_n,
+       "Substation_Level_22kV_BayTUC42_Meas_F" AS f,
+       "Substation_Level_22kV_BayTUC42_Meas_P" AS p,
+       "Substation_Level_22kV_BayTUC42_Meas_Q" AS q,
+       "Substation_Level_22kV_BayTUC42_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_TUC42"
+WHERE 'TUC42' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_BayTUC42_Meas_Ua", "Substation_Level_22kV_BayTUC42_Meas_Ub", "Substation_Level_22kV_BayTUC42_Meas_Uc", "Substation_Level_22kV_BayTUC42_Meas_Uab", "Substation_Level_22kV_BayTUC42_Meas_Ubc", "Substation_Level_22kV_BayTUC42_Meas_Uca", "Substation_Level_22kV_BayTUC42_Meas_Ia", "Substation_Level_22kV_BayTUC42_Meas_Ib", "Substation_Level_22kV_BayTUC42_Meas_Ic", "Substation_Level_22kV_BayTUC42_Meas_In", "Substation_Level_22kV_BayTUC42_Meas_F", "Substation_Level_22kV_BayTUC42_Meas_P", "Substation_Level_22kV_BayTUC42_Meas_Q", "Substation_Level_22kV_BayTUC42_Meas_PF") &gt; 0
+), first_samples AS (
+SELECT DISTINCT ON (slot) date_bin(make_interval(mins =&gt; CAST({CommonRestriction_Interval} AS integer)), ts_local, CAST({CommonRestriction_From} AS timestamp)) AS slot, ts_local AS real_ts, ua, ub, uc, uab, ubc, uca, ia, ib, ic, i_n, f, p, q, pf, s, oil_temp, wind_temp
+FROM vpl_meas ORDER BY slot, ticks
+)
+SELECT slot, ua, ub, uc, uab, ubc, uca, ia, ib, ic, i_n, f, p, q, pf, s, oil_temp, wind_temp, real_ts FROM first_samples ORDER BY slot</Sql>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>0c75348d-1b40-55dc-a4c0-c6480a306fca</GUID>
+            <Name>slot</Name>
+            <Type>DateTime</Type>
+            <DisplayName>slot</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3aac6378-a9e7-56fb-a76c-296b39b877f8</GUID>
+            <Name>ua</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ua</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>1e185347-da11-5ccc-93e3-7d349493f300</GUID>
+            <Name>ub</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ub</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ce8b6725-c9d9-5b30-b28e-a2e3bffa6989</GUID>
+            <Name>uc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uc</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>0033fcc8-3f75-58d8-8871-744b3f606077</GUID>
+            <Name>uab</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uab</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>7c2f8b1d-9fcf-5f74-a19a-fe303ef8f856</GUID>
+            <Name>ubc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ubc</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c83c3fa3-24b2-5060-98a7-4a97f9ef5379</GUID>
+            <Name>uca</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uca</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>105f7a29-3f83-5bc5-881d-e98161d7bd32</GUID>
+            <Name>ia</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ia</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ecf784e9-bd57-5914-ae4d-6aba211d0207</GUID>
+            <Name>ib</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ib</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c122ae5b-004c-5e0d-8d44-c27924718547</GUID>
+            <Name>ic</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ic</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>e05759e5-99ca-58ed-80c6-b2b70998178b</GUID>
+            <Name>i_n</Name>
+            <Type>Numeric</Type>
+            <DisplayName>i_n</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f823894a-0fd5-5605-ae1e-da4aceb339cd</GUID>
+            <Name>f</Name>
+            <Type>Numeric</Type>
+            <DisplayName>f</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>16f56a22-bdc2-5c8e-87df-088d19a2da3f</GUID>
+            <Name>p</Name>
+            <Type>Numeric</Type>
+            <DisplayName>p</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>59b6a52e-9ae2-5f62-bfdb-23ece8947b5b</GUID>
+            <Name>q</Name>
+            <Type>Numeric</Type>
+            <DisplayName>q</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>b8cb4e5c-125c-5c4d-a25c-c1cf601b1900</GUID>
+            <Name>pf</Name>
+            <Type>Numeric</Type>
+            <DisplayName>pf</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>5de9f531-81d1-5d17-9df0-0bb4ec4274d5</GUID>
+            <Name>s</Name>
+            <Type>Numeric</Type>
+            <DisplayName>s</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a5332f80-bf09-54a3-90f8-8d8f29f1d52e</GUID>
+            <Name>oil_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>oil_temp</DisplayName>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>11fec0d7-2fe5-5e76-9ac0-4951cee81bbb</GUID>
+            <Name>wind_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>wind_temp</DisplayName>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>e453329b-e921-5f15-b6f3-8b1799c9e5e2</GUID>
+          <Name>Bay</Name>
+          <DisplayName>Ngăn lộ</DisplayName>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <EnumGUID>6d5a2b31-5356-58b8-b9b9-e52e3e8e1b92</EnumGUID>
+          <EnumValues>
+            <string>132</string>
+          </EnumValues>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>52ba0ca5-2749-5cfd-84bf-f82718c323fd</GUID>
+          <Name>From</Name>
+          <DisplayName>Từ (giờ Việt Nam)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>ThisMonth</Date1Keyword>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>264f8d40-9754-5b82-8243-dd3b5a7dd669</GUID>
+          <Name>To</Name>
+          <DisplayName>Đến (không bao gồm)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>Now</Date1Keyword>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>aa1846b5-f963-543f-a9e1-e9fbbeff3c44</GUID>
+          <Name>Interval</Name>
+          <DisplayName>Tần suất (phút)</DisplayName>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <EnumGUID>832a7a26-b35d-5550-b874-c51660a66398</EnumGUID>
+          <EnumValues>
+            <string>30</string>
+          </EnumValues>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>acb0516b-3246-5cc9-947b-7b5a64684642</GUID>
+      <Name>Sự kiện</Name>
+      <SourceGUID>fc14d73b-c411-51f9-9011-727fbb7c53e3</SourceGUID>
+      <Alias>Master</Alias>
+      <UseRawSQL>true</UseRawSQL>
+      <KeepColNames>true</KeepColNames>
+      <Elements>
+        <ReportElement>
+          <GUID>5caa4080-8bbd-5882-979b-61620125c0a7</GUID>
+          <Name>ticks</Name>
+          <DisplayName>ticks</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>34e849ff-27cd-58cd-99d9-8e0711dcecba</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>f2ec5f23-02eb-549b-a11a-580adddaca75</GUID>
+          <Name>ts_local</Name>
+          <DisplayName>ts_local</DisplayName>
+          <Type>DateTime</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>df4df448-0885-583d-8f23-204c2deaab90</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>9c85d04f-ac6b-5f61-8988-48222ff83183</GUID>
+          <Name>title</Name>
+          <DisplayName>title</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>0a3ce7cb-42b8-5436-b0da-63b6315d9e24</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>95786dd5-fef8-574d-8f0e-f97e4538a747</GUID>
+          <Name>contents</Name>
+          <DisplayName>contents</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>e14bc93f-a2ba-52ce-91ff-d13fce2450b2</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>bd1a03cf-aba0-5e4b-ab43-c7c78e62a645</GUID>
+        <Alias>Master</Alias>
+        <Sql>SELECT "DateTimeUTCTicks" AS ticks,
+to_timestamp(("DateTimeUTCTicks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+COALESCE("Title", 'Sự kiện') AS title, COALESCE("Contents", '') AS contents
+FROM public."Annotations"
+WHERE "DateTimeUTCTicks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "DateTimeUTCTicks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND COALESCE("Hide", 0) = 0
+  AND ("TagName" IS NULL OR "TagName" NOT ILIKE '%Bay%' OR position(lower('Bay' || {CommonRestriction_Bay}) in lower("TagName")) &gt; 0)
+ORDER BY "DateTimeUTCTicks"</Sql>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>34e849ff-27cd-58cd-99d9-8e0711dcecba</GUID>
+            <Name>ticks</Name>
+            <Type>Numeric</Type>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>df4df448-0885-583d-8f23-204c2deaab90</GUID>
+            <Name>ts_local</Name>
+            <Type>DateTime</Type>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>0a3ce7cb-42b8-5436-b0da-63b6315d9e24</GUID>
+            <Name>title</Name>
+            <Type>Text</Type>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>e14bc93f-a2ba-52ce-91ff-d13fce2450b2</GUID>
+            <Name>contents</Name>
+            <Type>Text</Type>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>e9b62226-eda7-5cdd-8549-f4c113101a21</GUID>
+          <Name>Bay</Name>
+          <DisplayName>Ngăn lộ</DisplayName>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <EnumGUID>6d5a2b31-5356-58b8-b9b9-e52e3e8e1b92</EnumGUID>
+          <EnumValues>
+            <string>132</string>
+          </EnumValues>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c39c4565-9632-55b5-b3fb-c5b80bd20b84</GUID>
+          <Name>From</Name>
+          <DisplayName>Từ (giờ Việt Nam)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>ThisMonth</Date1Keyword>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>45771d2c-c945-5a35-8a7d-e8a54fa9b77f</GUID>
+          <Name>To</Name>
+          <DisplayName>Đến (không bao gồm)</DisplayName>
+          <TypeRe>DateTime</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Required>true</Required>
+          <Date1Keyword>Now</Date1Keyword>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>88a8242e-869c-5245-ad81-2b4b74826582</GUID>
+      <Name>Report</Name>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>restriction_button</Name>
+          <Value>True</Value>
+        </Parameter>
+        <Parameter>
+          <Name>show_guide</Name>
+          <Value>False</Value>
+        </Parameter>
+        <Parameter>
+          <Name>culture</Name>
+          <Value>vi-VN</Value>
+        </Parameter>
+        <Parameter>
+          <Name>serverpagination_enabled</Name>
+          <Value>False</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_models_load</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>1</SortOrder>
+      <Views>
+        <ReportView>
+          <GUID>00cee7ec-2301-5e19-a68e-e07679a2a8a8</GUID>
+          <Name>Model</Name>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>b9845fd3-b999-5c1d-9422-708d36cac432</ModelGUID>
+          <Parameters>
+            <Parameter>
+              <Name>show_data_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_page_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>nvd3_add_null_point</Name>
+              <Value>False</Value>
+            </Parameter>
+          </Parameters>
+          <SortOrder>1</SortOrder>
+          <Views>
+            <ReportView>
+              <GUID>723bc370-4afc-5fa0-9ded-013315ac2165</GUID>
+              <Name>Container Grid Flex</Name>
+              <TemplateName>Container Grid Flex</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>container_css</Name>
+                  <Value>display:flex;flex-flow:row wrap;gap:12px;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>items_css</Name>
+                  <Value>flex:1 1 28%;min-width:280px;
+flex:1 1 28%;min-width:280px;
+flex:1 1 28%;min-width:280px;
+width:100%;
+width:100%;</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+              <Views>
+                <ReportView>
+                  <GUID>47be459e-c973-5093-8bdb-f13f363d7f35</GUID>
+                  <Name>Chart Echarts</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_title</Name>
+                      <Value>U-LN (KV)</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_title_position</Name>
+                      <Value>left</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_names</Name>
+                      <Value>ua,ub,uc</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_labels</Name>
+                      <Value>A,B,C</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_slider_zoom</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>connect_nulls</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>preserve_nulls</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_empty_chart</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>time_zone_offset</Name>
+                      <Value>420</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>annotations_model</Name>
+                      <Value>Sự kiện</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_toolbox</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>350px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>["#23b5d3","#4c5377","#55c594","#ff8267"]</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_yaxis2_title</Name>
+                      <Value />
+                    </Parameter>
+                    <Parameter>
+                      <Name>visible_when</Name>
+                      <Value />
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>1</SortOrder>
+                </ReportView>
+                <ReportView>
+                  <GUID>425ba62d-2cf4-50d2-80da-b9dca9372440</GUID>
+                  <Name>Chart Echarts</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_title</Name>
+                      <Value>U-LL (KV)</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_title_position</Name>
+                      <Value>left</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_names</Name>
+                      <Value>uab,ubc,uca</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_labels</Name>
+                      <Value>AB,BC,CA</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_slider_zoom</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>connect_nulls</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>preserve_nulls</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_empty_chart</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>time_zone_offset</Name>
+                      <Value>420</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>annotations_model</Name>
+                      <Value>Sự kiện</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_toolbox</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>350px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>["#23b5d3","#4c5377","#55c594","#ff8267"]</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_yaxis2_title</Name>
+                      <Value />
+                    </Parameter>
+                    <Parameter>
+                      <Name>visible_when</Name>
+                      <Value />
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>2</SortOrder>
+                </ReportView>
+                <ReportView>
+                  <GUID>986a90e5-3c36-5fa1-9bed-0292c480a309</GUID>
+                  <Name>Chart Echarts</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_title</Name>
+                      <Value>IPhase (A)</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_title_position</Name>
+                      <Value>left</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_names</Name>
+                      <Value>ia,ib,ic,i_n</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_labels</Name>
+                      <Value>A,B,C,N</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_slider_zoom</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>connect_nulls</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>preserve_nulls</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_empty_chart</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>time_zone_offset</Name>
+                      <Value>420</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>annotations_model</Name>
+                      <Value>Sự kiện</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_toolbox</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>350px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>["#23b5d3","#4c5377","#55c594","#ff8267"]</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_yaxis2_title</Name>
+                      <Value />
+                    </Parameter>
+                    <Parameter>
+                      <Name>visible_when</Name>
+                      <Value />
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>3</SortOrder>
+                </ReportView>
+                <ReportView>
+                  <GUID>fb454b20-6b1a-513e-9655-1015b55f889a</GUID>
+                  <Name>Chart Echarts</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_title</Name>
+                      <Value>Tổng quan</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_title_position</Name>
+                      <Value>left</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_names</Name>
+                      <Value>p,q,pf,f</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_labels</Name>
+                      <Value>P,Q,PF,F</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_slider_zoom</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>connect_nulls</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>preserve_nulls</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_empty_chart</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>time_zone_offset</Name>
+                      <Value>420</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>annotations_model</Name>
+                      <Value>Sự kiện</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_toolbox</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>350px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>["#23b5d3","#4c5377","#55c594","#ff8267"]</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_yaxis2_title</Name>
+                      <Value>Hz</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>visible_when</Name>
+                      <Value />
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>4</SortOrder>
+                </ReportView>
+                <ReportView>
+                  <GUID>42018cc5-79ce-5a1a-b3fc-5b4aeffe2fb8</GUID>
+                  <Name>Chart Echarts</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_title</Name>
+                      <Value>Nhiệt độ MBA (°C)</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_title_position</Name>
+                      <Value>left</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_names</Name>
+                      <Value>oil_temp,wind_temp</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>series_labels</Name>
+                      <Value>Oil,Wind</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_slider_zoom</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>connect_nulls</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>preserve_nulls</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>show_empty_chart</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>time_zone_offset</Name>
+                      <Value>420</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>annotations_model</Name>
+                      <Value>Sự kiện</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_toolbox</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>350px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>["#23b5d3","#4c5377","#55c594","#ff8267"]</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_yaxis2_title</Name>
+                      <Value />
+                    </Parameter>
+                    <Parameter>
+                      <Name>visible_when</Name>
+                      <Value>Bay=132</Value>
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>5</SortOrder>
+                </ReportView>
+              </Views>
+            </ReportView>
+          </Views>
+        </ReportView>
+        <ReportView>
+          <GUID>06f56979-4b57-51ad-ac8b-18a4affc3af4</GUID>
+          <Name>Model</Name>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>d4985d54-dba9-5b5b-b94f-7a42529ea214</ModelGUID>
+          <Parameters>
+            <Parameter>
+              <Name>show_charts</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_page_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+          </Parameters>
+          <SortOrder>2</SortOrder>
+          <Views>
+            <ReportView>
+              <GUID>3dc75dca-063d-5eeb-bafb-87de93e0baa5</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_fixheader</Name>
+                  <Value>True</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_scrollx</Name>
+                  <Value>True</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_scrolly</Name>
+                  <Value>480px</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_pagination_enabled</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_responsive</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_sort_enabled</Name>
+                  <Value>False</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+        </ReportView>
+      </Views>
+    </ReportView>
+  </Views>
+</Report>

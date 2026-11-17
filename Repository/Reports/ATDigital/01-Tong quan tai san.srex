@@ -1,0 +1,1508 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>ea14c4cd-9015-47d9-aa2a-3b8c0da44ee2</GUID>
+  <DisplayName>Tổng quan tài sản</DisplayName>
+  <ViewGUID>d30ab423-8cc8-5fef-99e0-e38b350ba76c</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>a934b287-a48a-1e2e-e252-59df990cddc4</GUID>
+      <Name>Các chỉ số tài sản</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>ee41e8e3-5c2a-7a89-29db-0739e8e2c399</GUID>
+          <Name>scope</Name>
+          <DisplayName>Phạm vi</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>2f54ef8d-249c-afc3-0bd8-1927f572e0b2</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>14f2c9d5-09e1-e7e3-b6c7-b22ae1b3afe5</GUID>
+          <Name>assets</Name>
+          <DisplayName>Tổng tài sản</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>89b86b2d-1952-1fcb-1587-7bb4073702d6</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e8745369-1688-ad6c-4584-1f7503b0542b</GUID>
+          <Name>transformers</Name>
+          <DisplayName>Máy biến áp</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>bea15e2d-afbf-05a0-81f4-0273713a9c67</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>968a8e87-94b9-ef93-6648-029c2f1377cb</GUID>
+          <Name>manufacturers</Name>
+          <DisplayName>Nhà sản xuất</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>f61f38c4-d0ec-52b9-0182-0e657a66a9d5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>143cb0b8-213a-f48c-b843-c7f76a40daf2</GUID>
+          <Name>serial_pct</Name>
+          <DisplayName>Có số serial</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Custom</NumericStandardFormat>
+          <Format>0.0' %'</Format>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>38df1432-fb02-3170-c4da-2d4c2975a24d</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>970736c8-62ae-2b96-f9c0-faee6b23458b</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+)SELECT 'Phạm vi đang chọn' AS scope, COUNT(*)::bigint AS assets,
+  (SELECT COUNT(*) FROM public.transformer t WHERE EXISTS
+     (SELECT 1 FROM filtered_assets a WHERE a.id=t.asset_info_id))::bigint AS transformers,
+  COUNT(DISTINCT known_manufacturer_id)::bigint AS manufacturers,
+  COALESCE(ROUND(100.0 * COUNT(*) FILTER (WHERE NULLIF(BTRIM(serial_no),'') IS NOT NULL)
+    / NULLIF(COUNT(*),0), 1),0) AS serial_pct
+FROM filtered_assets</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>2f54ef8d-249c-afc3-0bd8-1927f572e0b2</GUID>
+            <Name>scope</Name>
+            <Type>Text</Type>
+            <DisplayName>Phạm vi</DisplayName>
+            <Category>Các chỉ số tài sản</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>89b86b2d-1952-1fcb-1587-7bb4073702d6</GUID>
+            <Name>assets</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Tổng tài sản</DisplayName>
+            <Category>Các chỉ số tài sản</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>bea15e2d-afbf-05a0-81f4-0273713a9c67</GUID>
+            <Name>transformers</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Máy biến áp</DisplayName>
+            <Category>Các chỉ số tài sản</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f61f38c4-d0ec-52b9-0182-0e657a66a9d5</GUID>
+            <Name>manufacturers</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Nhà sản xuất</DisplayName>
+            <Category>Các chỉ số tài sản</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>38df1432-fb02-3170-c4da-2d4c2975a24d</GUID>
+            <Name>serial_pct</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Có số serial</DisplayName>
+            <Category>Các chỉ số tài sản</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>d68cb2f8-1970-e2ab-c9db-cca93519bf28</GUID>
+      <Name>Số lượng theo loại thiết bị</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>2079ea2a-31ed-3845-081e-ea62e87d9023</GUID>
+          <Name>equipment_type</Name>
+          <DisplayName>Loại thiết bị</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>Axis</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>b4ef1c51-3bae-4bd1-9a5a-15f00230a192</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>0ab4df77-9f36-e206-c229-7abbcabda51d</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Số thiết bị</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>Bar</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>dbbb4daa-3397-37dd-bdfb-aef5ee51f014</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>68e83f7e-c42b-a952-8af6-5c6559a6bf3f</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+), equipment AS (SELECT t.asset_info_id, 'Máy biến áp'::text AS equipment_type FROM public."transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy biến dòng'::text AS equipment_type FROM public."current_transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy biến điện áp'::text AS equipment_type FROM public."voltage_transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy cắt'::text AS equipment_type FROM public."circuit_breaker" t
+UNION ALL
+SELECT t.asset_info_id, 'Dao cách ly'::text AS equipment_type FROM public."disconnector" t
+UNION ALL
+SELECT t.asset_info_id, 'Chống sét van'::text AS equipment_type FROM public."surge_arrester" t
+UNION ALL
+SELECT t.asset_info_id, 'Sứ xuyên'::text AS equipment_type FROM public."bushing" t
+UNION ALL
+SELECT t.asset_info_id, 'Cáp điện'::text AS equipment_type FROM public."power_cable" t)
+SELECT e.equipment_type, COUNT(*)::bigint AS quantity
+FROM equipment e JOIN filtered_assets a ON a.id=e.asset_info_id
+GROUP BY e.equipment_type</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>b4ef1c51-3bae-4bd1-9a5a-15f00230a192</GUID>
+            <Name>equipment_type</Name>
+            <Type>Text</Type>
+            <DisplayName>Loại thiết bị</DisplayName>
+            <Category>Số lượng theo loại thiết bị</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>dbbb4daa-3397-37dd-bdfb-aef5ee51f014</GUID>
+            <Name>quantity</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Số thiết bị</DisplayName>
+            <Category>Số lượng theo loại thiết bị</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>91b8f5c2-bf2d-95be-422a-fc631a42ed7a</GUID>
+      <Name>Top 10 nhà sản xuất</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>24d61e3a-6f35-b7ab-b1aa-61b1d5112481</GUID>
+          <Name>manufacturer_name</Name>
+          <DisplayName>Nhà sản xuất</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>Axis</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>c1127312-3ebf-052d-6cbf-f14c9a1b5ad4</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d10246fa-9534-48bb-1eb6-ae80bac65c16</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Số tài sản</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>Bar</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>048ef208-8ec9-7675-733c-07a32aba3192</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>0fb12db7-6181-ff89-a04a-2d3d6bc2d652</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+)SELECT manufacturer_name, COUNT(*)::bigint AS quantity
+FROM filtered_assets GROUP BY manufacturer_name ORDER BY quantity DESC, manufacturer_name LIMIT 10</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>c1127312-3ebf-052d-6cbf-f14c9a1b5ad4</GUID>
+            <Name>manufacturer_name</Name>
+            <Type>Text</Type>
+            <DisplayName>Nhà sản xuất</DisplayName>
+            <Category>Top 10 nhà sản xuất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>048ef208-8ec9-7675-733c-07a32aba3192</GUID>
+            <Name>quantity</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Số tài sản</DisplayName>
+            <Category>Top 10 nhà sản xuất</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>d6f203ef-cc15-8388-b8b7-c1181ae79f47</GUID>
+      <Name>Phân bố năm sản xuất</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>99464cef-ce6e-3e80-926c-8683088a2a9e</GUID>
+          <Name>year_group</Name>
+          <DisplayName>Nhóm năm</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>Axis</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>22f30a40-e791-25d3-96de-a305299ea058</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>37cde765-55b4-c24c-b4e2-85ec927abc76</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Số tài sản</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>Bar</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>c4277de0-2071-1702-5d4a-df6a80832786</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>4fc5492b-eb34-74e1-bff0-e98851b5fb6a</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+)SELECT CASE
+  WHEN manufacturing_year IS NULL THEN 'Chưa khai báo'
+  WHEN manufacturing_year &lt; 1900 OR manufacturing_year &gt; EXTRACT(YEAR FROM CURRENT_DATE)
+    THEN 'Ngoài khoảng 1900–năm hiện tại'
+  WHEN manufacturing_year &lt; 1980 THEN '1900–1979'
+  WHEN manufacturing_year &lt; 1990 THEN '1980–1989'
+  WHEN manufacturing_year &lt; 2000 THEN '1990–1999'
+  WHEN manufacturing_year &lt; 2010 THEN '2000–2009'
+  WHEN manufacturing_year &lt; 2020 THEN '2010–2019'
+  ELSE '2020–năm hiện tại' END AS year_group,
+  COUNT(*)::bigint AS quantity
+FROM filtered_assets GROUP BY 1</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>22f30a40-e791-25d3-96de-a305299ea058</GUID>
+            <Name>year_group</Name>
+            <Type>Text</Type>
+            <DisplayName>Nhóm năm</DisplayName>
+            <Category>Phân bố năm sản xuất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c4277de0-2071-1702-5d4a-df6a80832786</GUID>
+            <Name>quantity</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Số tài sản</DisplayName>
+            <Category>Phân bố năm sản xuất</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>c3aa9093-11be-ffd9-f39a-b6476377a987</GUID>
+      <Name>Mức độ khai báo số serial</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>7479c57a-3ba4-45fc-f1b1-b49dc1975bbb</GUID>
+          <Name>serial_group</Name>
+          <DisplayName>Serial</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>Axis</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>5c95e30a-c98b-1d90-c1da-ec1f9c95ff24</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>94d12107-217c-638a-b2a0-85faf0ab8bf3</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Số tài sản</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>Pie</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>2bd784e1-a011-ef59-07f6-209ebee1f5d7</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>6e318063-7d75-f294-1ef7-81245b3efd7f</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+)SELECT CASE WHEN NULLIF(BTRIM(serial_no),'') IS NULL THEN 'Chưa có serial' ELSE 'Đã có serial' END
+  AS serial_group, COUNT(*)::bigint AS quantity FROM filtered_assets GROUP BY 1</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>5c95e30a-c98b-1d90-c1da-ec1f9c95ff24</GUID>
+            <Name>serial_group</Name>
+            <Type>Text</Type>
+            <DisplayName>Serial</DisplayName>
+            <Category>Mức độ khai báo số serial</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>2bd784e1-a011-ef59-07f6-209ebee1f5d7</GUID>
+            <Name>quantity</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Số tài sản</DisplayName>
+            <Category>Mức độ khai báo số serial</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>d7824cd1-70a0-705b-512b-eef93cd1a86f</GUID>
+      <Name>Nhà sản xuất × loại thiết bị</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>8d821e00-a156-fd56-49e7-ad9ed4fb7cff</GUID>
+          <Name>manufacturer_name</Name>
+          <DisplayName>Nhà sản xuất</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>90b95556-8849-ffaf-4692-d764049f1dd0</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>665c031f-b995-d9db-c3c9-5865c6e476c7</GUID>
+          <Name>equipment_type</Name>
+          <DisplayName>Loại thiết bị</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Column</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>d6f04625-e942-af67-c037-ea65b62bd59c</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d23b19ba-accd-d0c5-f2ba-3f810a0ae783</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Số thiết bị</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Data</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>RowColumn</ShowTotal>
+          <MetaColumnGUID>c8d972c7-5e2d-3f44-0954-1c22d8b8475e</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>1964a75b-8488-a586-5c31-6c19f8b7c4cb</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+), equipment AS (SELECT t.asset_info_id, 'Máy biến áp'::text AS equipment_type FROM public."transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy biến dòng'::text AS equipment_type FROM public."current_transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy biến điện áp'::text AS equipment_type FROM public."voltage_transformer" t
+UNION ALL
+SELECT t.asset_info_id, 'Máy cắt'::text AS equipment_type FROM public."circuit_breaker" t
+UNION ALL
+SELECT t.asset_info_id, 'Dao cách ly'::text AS equipment_type FROM public."disconnector" t
+UNION ALL
+SELECT t.asset_info_id, 'Chống sét van'::text AS equipment_type FROM public."surge_arrester" t
+UNION ALL
+SELECT t.asset_info_id, 'Sứ xuyên'::text AS equipment_type FROM public."bushing" t
+UNION ALL
+SELECT t.asset_info_id, 'Cáp điện'::text AS equipment_type FROM public."power_cable" t)
+SELECT a.manufacturer_name, e.equipment_type, COUNT(*)::bigint AS quantity
+FROM equipment e JOIN filtered_assets a ON a.id=e.asset_info_id GROUP BY 1,2</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>90b95556-8849-ffaf-4692-d764049f1dd0</GUID>
+            <Name>manufacturer_name</Name>
+            <Type>Text</Type>
+            <DisplayName>Nhà sản xuất</DisplayName>
+            <Category>Nhà sản xuất × loại thiết bị</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d6f04625-e942-af67-c037-ea65b62bd59c</GUID>
+            <Name>equipment_type</Name>
+            <Type>Text</Type>
+            <DisplayName>Loại thiết bị</DisplayName>
+            <Category>Nhà sản xuất × loại thiết bị</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c8d972c7-5e2d-3f44-0954-1c22d8b8475e</GUID>
+            <Name>quantity</Name>
+            <Type>Numeric</Type>
+            <DisplayName>Số thiết bị</DisplayName>
+            <Category>Nhà sản xuất × loại thiết bị</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+    <ReportModel>
+      <GUID>c2841693-3b9c-d94a-ea82-c117fdb6fbbb</GUID>
+      <Name>Tài sản cập nhật gần nhất</Name>
+      <SourceGUID>fabcd7a0-5cfc-9547-5854-cc7ff354b476</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>e1c0a475-8a72-eb4c-13ad-3fec99acaa45</GUID>
+          <Name>asset_id</Name>
+          <DisplayName>Mã tài sản</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>47059270-30a5-2ce7-5cd6-4bfb48ab45ac</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>8fb90d88-24c3-c96d-f3e4-2eb35e0c4389</GUID>
+          <Name>asset_name</Name>
+          <DisplayName>Tên tài sản</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>4e9958a8-6260-ad2e-de1a-78ee1af51005</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>bc944a2d-2594-7f23-ca08-a25d43de2e46</GUID>
+          <Name>serial_no</Name>
+          <DisplayName>Số serial</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>7c29386f-630e-b54d-4ad4-ac12cf531df0</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>040b82da-0a54-4b03-44a0-fd8a6a13673c</GUID>
+          <Name>manufacturer_name</Name>
+          <DisplayName>Nhà sản xuất</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>c0f1af52-fe16-41bd-6286-f64e67c99745</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>5928d5d5-a522-4282-d70b-f7d7f48b6a79</GUID>
+          <Name>manufacturing_year</Name>
+          <DisplayName>Năm sản xuất</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>6f194e9a-e65f-0a1c-fdf5-9e9667f94cac</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>8002b0eb-2a70-5418-deed-0b50708ee210</GUID>
+          <Name>operational_status</Name>
+          <DisplayName>Trạng thái vận hành</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>9fbebfb7-dad5-ee11-8466-b8f81080830f</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>fb306f8b-1dff-27f4-30db-875eb927dfa8</GUID>
+          <Name>db_status</Name>
+          <DisplayName>Status DB</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>64f43dd2-99c5-0331-d713-67b9140a9ecb</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>616f539f-cbba-e8cb-a90a-819672c367a9</GUID>
+          <Name>updated_at</Name>
+          <DisplayName>Cập nhật</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>e91dd4dd-7efc-ab72-81ee-f0acf682af83</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>5e2fa39a-ec36-feb9-1046-6c6ba1857d56</GUID>
+        <Sql>WITH filtered_assets AS (
+  SELECT ai.*, COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') AS manufacturer_name,
+         m.id AS known_manufacturer_id
+  FROM public.asset_info ai
+  LEFT JOIN public.manufacturer m ON m.id = ai.manufacturer_id
+  WHERE ({CommonValue_Manufacturer} = '' OR
+         COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
+    AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
+    AND ({CommonValue_Status} = '' OR COALESCE(ai.status::text, 'NULL') = {CommonValue_Status})
+)SELECT id::text AS asset_id, asset_name, serial_no, manufacturer_name,
+  manufacturing_year::text AS manufacturing_year, operational_status, status::text AS db_status,
+  TO_CHAR(updated_datetime,'YYYY-MM-DD HH24:MI:SS') AS updated_at
+FROM filtered_assets ORDER BY updated_datetime DESC NULLS LAST, id DESC LIMIT 100</Sql>
+        <Alias>Master</Alias>
+        <DynamicColumns>true</DynamicColumns>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>47059270-30a5-2ce7-5cd6-4bfb48ab45ac</GUID>
+            <Name>asset_id</Name>
+            <Type>Text</Type>
+            <DisplayName>Mã tài sản</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>4e9958a8-6260-ad2e-de1a-78ee1af51005</GUID>
+            <Name>asset_name</Name>
+            <Type>Text</Type>
+            <DisplayName>Tên tài sản</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>7c29386f-630e-b54d-4ad4-ac12cf531df0</GUID>
+            <Name>serial_no</Name>
+            <Type>Text</Type>
+            <DisplayName>Số serial</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c0f1af52-fe16-41bd-6286-f64e67c99745</GUID>
+            <Name>manufacturer_name</Name>
+            <Type>Text</Type>
+            <DisplayName>Nhà sản xuất</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6f194e9a-e65f-0a1c-fdf5-9e9667f94cac</GUID>
+            <Name>manufacturing_year</Name>
+            <Type>Text</Type>
+            <DisplayName>Năm sản xuất</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9fbebfb7-dad5-ee11-8466-b8f81080830f</GUID>
+            <Name>operational_status</Name>
+            <Type>Text</Type>
+            <DisplayName>Trạng thái vận hành</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>64f43dd2-99c5-0331-d713-67b9140a9ecb</GUID>
+            <Name>db_status</Name>
+            <Type>Text</Type>
+            <DisplayName>Status DB</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>e91dd4dd-7efc-ab72-81ee-f0acf682af83</GUID>
+            <Name>updated_at</Name>
+            <Type>Text</Type>
+            <DisplayName>Cập nhật</DisplayName>
+            <Category>Tài sản cập nhật gần nhất</Category>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>4074eb23-a0cb-e1bb-3a85-32b278e37e07</GUID>
+          <Name>Manufacturer</Name>
+          <DisplayName>Nhà sản xuất (chứa)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c739ad6c-1724-d942-08b3-da338493cc76</GUID>
+          <Name>Year</Name>
+          <DisplayName>Năm sản xuất (trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>6faf6c6c-01fe-4e0b-80ea-910801e51c18</GUID>
+          <Name>Status</Name>
+          <DisplayName>Status DB (0 / 2 / NULL; trống = tất cả)</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>d30ab423-8cc8-5fef-99e0-e38b350ba76c</GUID>
+      <Name>Tổng quan tài sản</Name>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>container_fluid</Name>
+          <Value>True</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>&lt;section class="atd-hero"&gt;&lt;div class="atd-eyebrow"&gt;ATDIGITAL · BÁO CÁO PHÂN TÍCH&lt;/div&gt;&lt;h1&gt;Tổng quan tài sản&lt;/h1&gt;&lt;p&gt;Chỉ số, biểu đồ và bảng chéo đọc trực tiếp từ PostgreSQL, tổng hợp trên toàn bộ dữ liệu khớp bộ lọc.&lt;/p&gt;&lt;div class="atd-links"&gt;&lt;a href="SWExecuteReport?path=%2FATDigital%2F01-Tong%20quan%20tai%20san.srex" target="_blank" rel="noopener"&gt;Tổng quan tài sản&lt;/a&gt;&lt;a href="SWExecuteReport?path=%2FATDigital%2F02-May%20bien%20ap.srex" target="_blank" rel="noopener"&gt;Máy biến áp&lt;/a&gt;&lt;a href="SWExecuteReport?path=%2FATDigital%2F03-Data%20Quality.srex" target="_blank" rel="noopener"&gt;Data Quality&lt;/a&gt;&lt;a href="SWExecuteReport?path=%2FATDigital%2F00-Tong%20quan%20du%20lieu.srex" target="_blank" rel="noopener"&gt;Danh mục 120 bảng&lt;/a&gt;&lt;/div&gt;&lt;/section&gt;</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Chỉ số, biểu đồ và bảng chéo đọc trực tiếp từ PostgreSQL, tổng hợp trên toàn bộ dữ liệu khớp bộ lọc.</Value>
+        </Parameter>
+        <Parameter>
+          <Name>additional_css</Name>
+          <Value>.atd-hero{padding:24px;margin:8px 0 18px;border-radius:16px;background:linear-gradient(115deg,#0c376b,#235da5);color:white}
+.atd-eyebrow{font-size:11px;letter-spacing:1.6px;opacity:.8}.atd-hero h1{font-size:28px;font-weight:700;margin:9px 0}
+.atd-hero p{font-size:14px;line-height:1.6;max-width:900px;opacity:.9}.atd-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.atd-links a{color:white!important;text-decoration:none;padding:7px 13px;border:1px solid #ffffff60;border-radius:8px;font-size:13px}
+.atd-links a:hover{background:#ffffff20}.atd-kpis .btn{border:1px solid #e2e8f0;border-top:4px solid #235da5;border-radius:12px;background:white;color:#52637a;font-size:13px}
+.atd-kpis .btn strong{display:block;color:#173d6e;font-size:32px;line-height:1.15}.atd-kpis .btn:nth-child(2){border-top-color:#22a699}
+.atd-kpis .btn:nth-child(3){border-top-color:#f3ac48}.atd-kpis .btn:nth-child(4){border-top-color:#866bc6}
+.atd-kpis .btn&gt;span{display:none}
+.atd-section-title{font-size:17px;font-weight:650;color:#173d6e;margin:0 0 14px}.atd-note{font-size:12px;color:#65758a;margin:5px 0 14px}
+.atd-panel .container-fluid{padding-left:8px;padding-right:8px}.atd-panel .dataTable{font-size:12px}
+@media(max-width:900px){.atd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.atd-hero{padding:18px}.atd-hero h1{font-size:23px}.atd-kpis .btn strong{font-size:27px}}
+@media(max-width:380px){.atd-kpis{grid-template-columns:1fr!important}}</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+        <Parameter>
+          <Name>restrictions_per_row</Name>
+          <Value>3</Value>
+        </Parameter>
+        <Parameter>
+          <Name>restriction_button</Name>
+          <Value>False</Value>
+        </Parameter>
+        <Parameter>
+          <Name>information_mode</Name>
+          <Value>enabled</Value>
+        </Parameter>
+        <Parameter>
+          <Name>messages_mode</Name>
+          <Value>enabled</Value>
+        </Parameter>
+        <Parameter>
+          <Name>restrictions_footer</Name>
+          <Value>&lt;p class="atd-note"&gt;Để trống để xem tất cả. Status DB giữ nguyên giá trị gốc; bấm Execute để áp dụng bộ lọc.&lt;/p&gt;</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>5</SortOrder>
+      <Views>
+        <ReportView>
+          <GUID>c78f5c96-e497-7093-eff4-4c52f8f7ae48</GUID>
+          <Name>Các chỉ số tài sản</Name>
+          <TemplateName>Model</TemplateName>
+          <Parameters>
+            <Parameter>
+              <Name>model_class</Name>
+              <Value>atd-panel</Value>
+            </Parameter>
+            <Parameter>
+              <Name>model_css</Name>
+              <Value>margin:0 0 18px;padding:0;</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_page_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+          </Parameters>
+          <Views>
+            <ReportView>
+              <GUID>5466fb1b-71db-f5e1-0ac4-4f766b6b79f6</GUID>
+              <Name>Chỉ số tổng quan</Name>
+              <TemplateName>KPI</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>kpi_class</Name>
+                  <Value>atd-kpis</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>kpi_trend_index</Name>
+                  <Value>0</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>kpi_trend_color</Name>
+                  <Value>btn-light</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>kpi_trend_icon</Name>
+                  <Value>none</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>kpi_css</Name>
+                  <Value>display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>kpi_button_css</Name>
+                  <Value>display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;white-space:normal;text-align:left;cursor:default;</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <ModelGUID>a934b287-a48a-1e2e-e252-59df990cddc4</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>f9a4c970-a0f5-3a55-82e1-7baf94be68fd</GUID>
+          <Name>Biểu đồ phân tích</Name>
+          <TemplateName>Container Grid Flex</TemplateName>
+          <Parameters>
+            <Parameter>
+              <Name>container_css</Name>
+              <Value>display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-bottom:18px;</Value>
+            </Parameter>
+            <Parameter>
+              <Name>default_item_css</Name>
+              <Value>min-width:0;</Value>
+            </Parameter>
+          </Parameters>
+          <SortOrder>2</SortOrder>
+          <Views>
+            <ReportView>
+              <GUID>b1aa2fa7-a8c7-383e-4867-8f8abd1df0f3</GUID>
+              <Name>Số lượng theo loại thiết bị</Name>
+              <TemplateName>Model</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>model_class</Name>
+                  <Value>atd-panel</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_css</Name>
+                  <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_summary_table</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_page_tables</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_summary</Name>
+                  <Value>&lt;h3 class="atd-section-title"&gt;Số lượng theo loại thiết bị&lt;/h3&gt;</Value>
+                </Parameter>
+              </Parameters>
+              <Views>
+                <ReportView>
+                  <GUID>7666655e-3691-2ac5-c3c5-0c84fe2caf6e</GUID>
+                  <Name>Số lượng theo loại thiết bị</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>360px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_legend</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_bar_horizontal</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_datalabels</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_pie_radius</Name>
+                      <Value>48%,70%</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>['#235da5','#22a699','#f3ac48','#8397b3','#866bc6','#dc7481','#55b4d4','#78974f']</Value>
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>2</SortOrder>
+                </ReportView>
+              </Views>
+              <ModelGUID>d68cb2f8-1970-e2ab-c9db-cca93519bf28</ModelGUID>
+              <SortOrder>2</SortOrder>
+            </ReportView>
+            <ReportView>
+              <GUID>338fcd56-563d-ad03-4373-82fbeb330fbb</GUID>
+              <Name>Top 10 nhà sản xuất</Name>
+              <TemplateName>Model</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>model_class</Name>
+                  <Value>atd-panel</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_css</Name>
+                  <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_summary_table</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_page_tables</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_summary</Name>
+                  <Value>&lt;h3 class="atd-section-title"&gt;Top 10 nhà sản xuất&lt;/h3&gt;</Value>
+                </Parameter>
+              </Parameters>
+              <Views>
+                <ReportView>
+                  <GUID>bf56f040-0464-866a-e597-59e96be4b29f</GUID>
+                  <Name>Top 10 nhà sản xuất</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>360px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_legend</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_bar_horizontal</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_datalabels</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_pie_radius</Name>
+                      <Value>48%,70%</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>['#235da5','#22a699','#f3ac48','#8397b3','#866bc6','#dc7481','#55b4d4','#78974f']</Value>
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>2</SortOrder>
+                </ReportView>
+              </Views>
+              <ModelGUID>91b8f5c2-bf2d-95be-422a-fc631a42ed7a</ModelGUID>
+              <SortOrder>2</SortOrder>
+            </ReportView>
+            <ReportView>
+              <GUID>1ec9256b-30af-3e7d-7439-69b00859c520</GUID>
+              <Name>Phân bố năm sản xuất</Name>
+              <TemplateName>Model</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>model_class</Name>
+                  <Value>atd-panel</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_css</Name>
+                  <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_summary_table</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_page_tables</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_summary</Name>
+                  <Value>&lt;h3 class="atd-section-title"&gt;Phân bố năm sản xuất&lt;/h3&gt;</Value>
+                </Parameter>
+              </Parameters>
+              <Views>
+                <ReportView>
+                  <GUID>44441770-3543-7d9e-3f16-3b10d23b2ffe</GUID>
+                  <Name>Phân bố năm sản xuất</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>360px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_legend</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_bar_horizontal</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_datalabels</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_pie_radius</Name>
+                      <Value>48%,70%</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>['#235da5','#22a699','#f3ac48','#8397b3','#866bc6','#dc7481','#55b4d4','#78974f']</Value>
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>2</SortOrder>
+                </ReportView>
+              </Views>
+              <ModelGUID>d6f203ef-cc15-8388-b8b7-c1181ae79f47</ModelGUID>
+              <SortOrder>2</SortOrder>
+            </ReportView>
+            <ReportView>
+              <GUID>32bcfd0a-ed92-2cba-a88b-35a108cc41f1</GUID>
+              <Name>Mức độ khai báo số serial</Name>
+              <TemplateName>Model</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>model_class</Name>
+                  <Value>atd-panel</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_css</Name>
+                  <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_summary_table</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>show_page_tables</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>model_summary</Name>
+                  <Value>&lt;h3 class="atd-section-title"&gt;Mức độ khai báo số serial&lt;/h3&gt;</Value>
+                </Parameter>
+              </Parameters>
+              <Views>
+                <ReportView>
+                  <GUID>775a9f6b-78b9-5397-4089-4a8ab472f764</GUID>
+                  <Name>Mức độ khai báo số serial</Name>
+                  <TemplateName>Chart Echarts</TemplateName>
+                  <Parameters>
+                    <Parameter>
+                      <Name>echarts_height</Name>
+                      <Value>360px</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_legend</Name>
+                      <Value>True</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_bar_horizontal</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_show_datalabels</Name>
+                      <Value>False</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_pie_radius</Name>
+                      <Value>48%,70%</Value>
+                    </Parameter>
+                    <Parameter>
+                      <Name>echarts_colors</Name>
+                      <Value>['#235da5','#22a699','#f3ac48','#8397b3','#866bc6','#dc7481','#55b4d4','#78974f']</Value>
+                    </Parameter>
+                  </Parameters>
+                  <SortOrder>2</SortOrder>
+                </ReportView>
+              </Views>
+              <ModelGUID>c3aa9093-11be-ffd9-f39a-b6476377a987</ModelGUID>
+              <SortOrder>2</SortOrder>
+            </ReportView>
+          </Views>
+        </ReportView>
+        <ReportView>
+          <GUID>5ecffee9-4141-273f-70f8-3b2081e45eb8</GUID>
+          <Name>Nhà sản xuất × loại thiết bị</Name>
+          <TemplateName>Model</TemplateName>
+          <Parameters>
+            <Parameter>
+              <Name>model_class</Name>
+              <Value>atd-panel</Value>
+            </Parameter>
+            <Parameter>
+              <Name>model_css</Name>
+              <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;margin-bottom:18px;</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_page_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>model_summary</Name>
+              <Value>&lt;h3 class="atd-section-title"&gt;Bảng chéo: Nhà sản xuất × loại thiết bị&lt;/h3&gt;&lt;p class="atd-note"&gt;Mỗi ô là số bản ghi thiết bị trong bảng phân loại tương ứng, theo bộ lọc đang chọn.&lt;/p&gt;</Value>
+            </Parameter>
+          </Parameters>
+          <Views>
+            <ReportView>
+              <GUID>a29a99ec-595e-c32e-cd18-fd4e8065d5fe</GUID>
+              <Name>Bảng chéo: Nhà sản xuất × loại thiết bị</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>10</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>3</SortOrder>
+            </ReportView>
+          </Views>
+          <ModelGUID>d7824cd1-70a0-705b-512b-eef93cd1a86f</ModelGUID>
+          <SortOrder>3</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>bfa80a70-a7ae-4c76-19bc-1869522d259f</GUID>
+          <Name>Tài sản cập nhật gần nhất</Name>
+          <TemplateName>Model</TemplateName>
+          <Parameters>
+            <Parameter>
+              <Name>model_class</Name>
+              <Value>atd-panel</Value>
+            </Parameter>
+            <Parameter>
+              <Name>model_css</Name>
+              <Value>padding:18px 12px;background:white;border:1px solid #e2e8f0;border-radius:14px;min-width:0;box-shadow:0 3px 12px #12284608;margin-bottom:18px;</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_page_tables</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>model_summary</Name>
+              <Value>&lt;h3 class="atd-section-title"&gt;100 tài sản cập nhật gần nhất&lt;/h3&gt;&lt;p class="atd-note"&gt;Danh sách chi tiết của bộ lọc đang chọn.&lt;/p&gt;</Value>
+            </Parameter>
+          </Parameters>
+          <Views>
+            <ReportView>
+              <GUID>720ae378-e8a0-d95f-54f1-95c052930427</GUID>
+              <Name>100 tài sản cập nhật gần nhất</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>10</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>4</SortOrder>
+            </ReportView>
+          </Views>
+          <ModelGUID>c2841693-3b9c-d94a-ea82-c117fdb6fbbb</ModelGUID>
+          <SortOrder>4</SortOrder>
+        </ReportView>
+      </Views>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

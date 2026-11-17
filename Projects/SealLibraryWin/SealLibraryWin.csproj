@@ -1,0 +1,275 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<TargetFramework>net10.0-windows7.0</TargetFramework>
+		<UseWindowsForms>true</UseWindowsForms>
+		<RootNamespace>Seal</RootNamespace>
+		<AssemblyName>SealLibraryWin</AssemblyName>
+		<Product>ATDigital Report</Product>
+		<Version>10.3.0.0</Version>
+		<FileVersion>10.3.0.0</FileVersion>
+		<AssemblyVersion>10.3.0.0</AssemblyVersion>
+		<Description>ATDigital Report Library (Windows)</Description>
+		<Authors>Ariacom</Authors>
+		<Copyright>Copyright (c) Seal Report (https://sealreport.org)</Copyright>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<NoWarn>1701;1702;CA1416;CS1591</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<NoWarn>1701;1702;CA1416;CS1591</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AssemblyAttribute Include="BuildDateAttribute">
+			<_Parameter1>$([System.DateTime]::UtcNow.ToString("yyyyMMddHHmmss"))</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="..\..\Repository\Views\Content\seal.css" Link="Views\Content\seal.css" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Azure.Core" Version="1.63.0" />
+		<PackageReference Include="Azure.Identity" Version="1.21.0" />
+		<PackageReference Include="Azure.Storage.Blobs" Version="12.29.2" />
+		<PackageReference Include="Azure.Storage.Common" Version="12.28.0" />
+		<PackageReference Include="Azure.Storage.Files.Shares" Version="12.27.1" />
+		<PackageReference Include="Azure.Storage.Queues" Version="12.27.1" />
+		<PackageReference Include="FluentFTP" Version="55.0.0" />
+		<PackageReference Include="HtmlSanitizer" Version="9.2.1039" />
+		<PackageReference Include="Microsoft.AnalysisServices.AdomdClient" Version="19.117.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Extensions" Version="2.3.13" />
+		<!-- No Microsoft.AspNetCore.Http.Features reference: the standalone 5.0.x package is deprecated.
+		     The 2.3.x Http packages above bring the features types transitively, and the web server gets
+		     them from the ASP.NET Core shared framework. -->
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.0" />
+		<PackageReference Include="Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider" Version="7.1.0" />
+		<PackageReference Include="ClosedXML">
+			<Version>0.105.1</Version>
+		</PackageReference>
+		<PackageReference Include="jose-jwt">
+			<Version>5.3.0</Version>
+		</PackageReference>
+		<!-- Graph 6.x pulls Graph.Core 4.x -> Kiota 2.x, which is already above the GHSA-7j59-v9qr-6fq9 fix (1.22.0); no Kiota pin needed -->
+		<PackageReference Include="Microsoft.Graph" Version="6.7.0" />
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+		<PackageReference Include="MongoDB.Driver" Version="3.12.0" />
+		<PackageReference Include="MySqlConnector" Version="2.6.2" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.301" />
+		<PackageReference Include="Npgsql" Version="10.0.3" />
+		<PackageReference Include="PuppeteerSharp" Version="25.12.0" />
+		<PackageReference Include="QuestPDF" Version="2026.9.1" />
+		<PackageReference Include="QuestPDF.Barcodes" Version="2024.10.3" />
+		<PackageReference Include="ScintillaNET.Core" Version="3.6.51" />
+		<PackageReference Include="ScottPlot" Version="5.1.59" />
+		<PackageReference Include="SendGrid" Version="9.29.3" />
+		<PackageReference Include="SharpZipLib">
+			<Version>1.4.2</Version>
+		</PackageReference>
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.2" />
+		<PackageReference Include="SSH.NET">
+			<Version>2026.0.0</Version>
+		</PackageReference>
+		<PackageReference Include="System.ClientModel" Version="1.16.0" />
+		<PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+		<PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
+		<PackageReference Include="TaskScheduler">
+			<Version>2.12.2</Version>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Web.Administration" Version="11.1.0" />
+		<PackageReference Include="Twilio" Version="8.0.2" />
+		<PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Windows.Compatibility" Version="10.0.12" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.Data.Odbc" Version="10.0.12" />
+		<PackageReference Include="System.Data.OleDb" Version="10.0.12" />
+		<!-- Pinned above the transitive versions: known vulnerabilities (NU1903); kept for the projects referencing this library -->
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" NoWarn="NU1510" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" NoWarn="NU1510" />
+		<PackageReference Include="AngleSharp" Version="1.8.2" />
+		<PackageReference Include="DiffPlex" Version="1.9.0" />
+		<PackageReference Include="DiffPlex.Wpf" Version="1.9.1" />
+		<PackageReference Include="MailKit" Version="4.18.1" />
+		<PackageReference Include="MimeKit" Version="4.18.1" />
+		<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
+		<PackageReference Include="RazorEngineCore" Version="2026.1.1" />
+		<PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Html.Abstractions" Version="2.3.13" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\Repository\Security\Providers\Basic Authentication.cshtml" Link="SecurityProviders\Basic Authentication.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\Basic Windows Authentication.cshtml" Link="SecurityProviders\Basic Windows Authentication.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\Database Authentication.cshtml" Link="SecurityProviders\Database Authentication.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\Integrated Windows Authentication.cshtml" Link="SecurityProviders\Integrated Windows Authentication.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\JWT.cshtml" Link="SecurityProviders\JWT.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\LDAP Authentication.cshtml" Link="SecurityProviders\LDAP Authentication.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\No Security.cshtml" Link="SecurityProviders\No Security.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\OpenId.cshtml" Link="SecurityProviders\OpenId.cshtml" />
+		<None Include="..\..\Repository\Security\Providers\Claims Principal.cshtml" Link="SecurityProviders\Claims Principal.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Adomd OLAP MDX.cshtml" Link="TableTemplates\Adomd OLAP MDX.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\CSV.cshtml" Link="TableTemplates\CSV.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Mongo DB.cshtml" Link="TableTemplates\Mongo DB.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Database.cshtml" Link="TableTemplates\Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\HTML.cshtml" Link="TableTemplates\HTML.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Default.cshtml" Link="TableTemplates\Default.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Excel.cshtml" Link="TableTemplates\Excel.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Generic.cshtml" Link="TableTemplates\Generic.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\HTTPClient Json.cshtml" Link="TableTemplates\HTTPClient Json.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\Xml File.cshtml" Link="TableTemplates\Xml File.cshtml" />
+		<None Include="..\..\Repository\Sources\TableTemplates\XmlReader RSS.cshtml" Link="TableTemplates\XmlReader RSS.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Default.cshtml" Link="TaskTemplates\Default.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Parallel.cshtml" Link="TaskTemplates\Parallel.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Loop.cshtml" Link="TaskTemplates\Loop.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\File Zip Unzip.cshtml" Link="TaskTemplates\File Zip Unzip.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\File Download Upload.cshtml" Link="TaskTemplates\File Download Upload.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Load Excel To Database.cshtml" Link="TaskTemplates\Load Excel To Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Load CSV To Database.cshtml" Link="TaskTemplates\Load CSV To Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Load XML To Database.cshtml" Link="TaskTemplates\Load XML To Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Load Model To Database.cshtml" Link="TaskTemplates\Load Model To Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Load Table To Database.cshtml" Link="TaskTemplates\Load Table To Database.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\Execute Report.cshtml" Link="TaskTemplates\Execute Report.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\AI Agent.cshtml" Link="TaskTemplates\AI Agent.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\AI Cancel Output.cshtml" Link="TaskTemplates\AI Cancel Output.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\AI Modify HTML Table.cshtml" Link="TaskTemplates\AI Modify HTML Table.cshtml" />
+		<None Include="..\..\Repository\Sources\TaskTemplates\AI Summary.cshtml" Link="TaskTemplates\AI Summary.cshtml" />
+		<None Include="..\..\Repository\Views\ChartJS.config.cshtml" Link="Views\ChartJS.config.cshtml" />
+		<None Include="..\..\Repository\Views\ChartJS.cshtml" Link="Views\ChartJS.cshtml" />
+		<None Include="..\..\Repository\Views\ChartEcharts.config.cshtml" Link="Views\ChartEcharts.config.cshtml" />
+		<None Include="..\..\Repository\Views\ChartEcharts.cshtml" Link="Views\ChartEcharts.cshtml" />
+		<None Include="..\..\Repository\Views\ChartPlotly.config.cshtml" Link="Views\ChartPlotly.config.cshtml" />
+		<None Include="..\..\Repository\Views\ChartPlotly.cshtml" Link="Views\ChartPlotly.cshtml" />
+		<None Include="..\..\Repository\Views\ChartScottplot.config.cshtml" Link="Views\ChartScottplot.config.cshtml" />
+		<None Include="..\..\Repository\Views\ChartScottplot.cshtml" Link="Views\ChartScottplot.cshtml" />
+		<None Include="..\..\Repository\Views\Container.config.cshtml" Link="Views\Container.config.cshtml" />
+		<None Include="..\..\Repository\Views\Container.cshtml" Link="Views\Container.cshtml" />
+		<None Include="..\..\Repository\Views\ContainerGridFlex.config.cshtml" Link="Views\ContainerGridFlex.config.cshtml" />
+		<None Include="..\..\Repository\Views\ContainerGridFlex.cshtml" Link="Views\ContainerGridFlex.cshtml" />
+		<None Include="..\..\Repository\Views\DataTable.config.cshtml" Link="Views\DataTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\DataTable.cshtml" Link="Views\DataTable.cshtml" />
+		<None Include="..\..\Repository\Views\Free.config.cshtml" Link="Views\Free.config.cshtml" />
+		<None Include="..\..\Repository\Views\Free.cshtml" Link="Views\Free.cshtml" />
+		<None Include="..\..\Repository\Views\KPI.config.cshtml" Link="Views\KPI.config.cshtml" />
+		<None Include="..\..\Repository\Views\KPI.cshtml" Link="Views\KPI.cshtml" />
+		<None Include="..\..\Repository\Views\Gauge.config.cshtml" Link="Views\Gauge.config.cshtml" />
+		<None Include="..\..\Repository\Views\Gauge.cshtml" Link="Views\Gauge.cshtml" />
+		<None Include="..\..\Repository\Views\Model.config.cshtml" Link="Views\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Model.cshtml" Link="Views\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Model.iMenu.partial.cshtml" Link="Views\Model.iMenu.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Model.iPages.partial.cshtml" Link="Views\Model.iPages.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Model.iSummaryTable.partial.cshtml" Link="Views\Model.iSummaryTable.partial.cshtml" />
+		<None Include="..\..\Repository\Views\ModelDetail.config.cshtml" Link="Views\ModelDetail.config.cshtml" />
+		<None Include="..\..\Repository\Views\ModelDetail.cshtml" Link="Views\ModelDetail.cshtml" />
+		<None Include="..\..\Repository\Views\PageTable.config.cshtml" Link="Views\PageTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\PageTable.cshtml" Link="Views\PageTable.cshtml" />
+		<None Include="..\..\Repository\Views\Report.config.cshtml" Link="Views\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Report.cshtml" Link="Views\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iBody.partial.cshtml" Link="Views\Report.iBody.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iContent.partial.cshtml" Link="Views\Report.iContent.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iGuide.partial.cshtml" Link="Views\Report.iGuide.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iHeader.partial.cshtml" Link="Views\Report.iHeader.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iResultOptions.partial.cshtml" Link="Views\Report.iResultOptions.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iInformation.partial.cshtml" Link="Views\Report.iInformation.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iMessages.partial.cshtml" Link="Views\Report.iMessages.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iRestrictions.partial.cshtml" Link="Views\Report.iRestrictions.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Report.iViews.partial.cshtml" Link="Views\Report.iViews.partial.cshtml" />
+		<None Include="..\..\Repository\Views\Restrictions.config.cshtml" Link="Views\Restrictions.config.cshtml" />
+		<None Include="..\..\Repository\Views\Restrictions.cshtml" Link="Views\Restrictions.cshtml" />
+		<None Include="..\..\Repository\Views\Restrictions.iShared.partial.cshtml" Link="Views\Restrictions.iShared.partial.cshtml" />
+		<None Include="..\..\Repository\Views\js\chartEcharts.js" Link="Views\js\chartEcharts.js" />
+		<None Include="..\..\Repository\Views\Scripts\common.js" Link="Views\Scripts\common.js" />
+		<None Include="..\..\Repository\Views\Scripts\helpers.js" Link="Views\Scripts\helpers.js" />
+		<None Include="..\..\Repository\Views\TabControl.config.cshtml" Link="Views\TabControl.config.cshtml" />
+		<None Include="..\..\Repository\Views\TabControl.cshtml" Link="Views\TabControl.cshtml" />
+		<None Include="..\..\Repository\Views\TabControl.iContent.partial.cshtml" Link="Views\TabControl.iContent.partial.cshtml" />
+		<None Include="..\..\Repository\Views\TabControl.iMenu.partial.cshtml" Link="Views\TabControl.iMenu.partial.cshtml" />
+		<None Include="..\..\Repository\Views\TabPage.config.cshtml" Link="Views\TabPage.config.cshtml" />
+		<None Include="..\..\Repository\Views\TabPage.cshtml" Link="Views\TabPage.cshtml" />
+		<None Include="..\..\Repository\Views\Widget.config.cshtml" Link="Views\Widget.config.cshtml" />
+		<None Include="..\..\Repository\Views\Widget.cshtml" Link="Views\Widget.cshtml" />
+		<None Include="..\..\Repository\Views\Card.config.cshtml" Link="Views\Card.config.cshtml" />
+		<None Include="..\..\Repository\Views\Card.cshtml" Link="Views\Card.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Default.config.cshtml" Link="Views\Renderers\Default.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Default.cshtml" Link="Views\Renderers\Default.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\CSV\Model.config.cshtml" Link="Views\Renderers\CSV\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\CSV\Model.cshtml" Link="Views\Renderers\CSV\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\CSV\Report.config.cshtml" Link="Views\Renderers\CSV\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\CSV\Report.cshtml" Link="Views\Renderers\CSV\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Report.config.cshtml" Link="Views\Renderers\Excel\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Report.cshtml" Link="Views\Renderers\Excel\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Model.config.cshtml" Link="Views\Renderers\Excel\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Model.cshtml" Link="Views\Renderers\Excel\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\ModelDetail.config.cshtml" Link="Views\Renderers\Excel\ModelDetail.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\ModelDetail.cshtml" Link="Views\Renderers\Excel\ModelDetail.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\PageTable.config.cshtml" Link="Views\Renderers\Excel\PageTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\PageTable.cshtml" Link="Views\Renderers\Excel\PageTable.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\DataTable.config.cshtml" Link="Views\Renderers\Excel\DataTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\DataTable.cshtml" Link="Views\Renderers\Excel\DataTable.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\TabPage.config.cshtml" Link="Views\Renderers\Excel\TabPage.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\TabPage.cshtml" Link="Views\Renderers\Excel\TabPage.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Widget.config.cshtml" Link="Views\Renderers\Excel\Widget.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\Widget.cshtml" Link="Views\Renderers\Excel\Widget.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\ChartJS.config.cshtml" Link="Views\Renderers\Excel\ChartJS.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Excel\ChartJS.cshtml" Link="Views\Renderers\Excel\ChartJS.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\XML\Report.config.cshtml" Link="Views\Renderers\XML\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\XML\Report.cshtml" Link="Views\Renderers\XML\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\XML\Model.config.cshtml" Link="Views\Renderers\XML\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\XML\Model.cshtml" Link="Views\Renderers\XML\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Json\Report.config.cshtml" Link="Views\Renderers\Json\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Json\Report.cshtml" Link="Views\Renderers\Json\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Json\Model.config.cshtml" Link="Views\Renderers\Json\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Json\Model.cshtml" Link="Views\Renderers\Json\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Text\Model.config.cshtml" Link="Views\Renderers\Text\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\Text\Model.cshtml" Link="Views\Renderers\Text\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Report.config.cshtml" Link="Views\Renderers\PDF\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Report.cshtml" Link="Views\Renderers\PDF\Report.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Model.config.cshtml" Link="Views\Renderers\PDF\Model.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Model.cshtml" Link="Views\Renderers\PDF\Model.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ModelDetail.config.cshtml" Link="Views\Renderers\PDF\ModelDetail.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ModelDetail.cshtml" Link="Views\Renderers\PDF\ModelDetail.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\PageTable.config.cshtml" Link="Views\Renderers\PDF\PageTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\PageTable.cshtml" Link="Views\Renderers\PDF\PageTable.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\DataTable.config.cshtml" Link="Views\Renderers\PDF\DataTable.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\DataTable.cshtml" Link="Views\Renderers\PDF\DataTable.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Default.config.cshtml" Link="Views\Renderers\PDF\Default.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Default.cshtml" Link="Views\Renderers\PDF\Default.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartScottplot.config.cshtml" Link="Views\Renderers\PDF\ChartScottplot.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartScottplot.cshtml" Link="Views\Renderers\PDF\ChartScottplot.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\TabPage.config.cshtml" Link="Views\Renderers\PDF\TabPage.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\TabPage.cshtml" Link="Views\Renderers\PDF\TabPage.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Widget.config.cshtml" Link="Views\Renderers\PDF\Widget.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Widget.cshtml" Link="Views\Renderers\PDF\Widget.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartJS.config.cshtml" Link="Views\Renderers\PDF\ChartJS.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartJS.cshtml" Link="Views\Renderers\PDF\ChartJS.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartEcharts.config.cshtml" Link="Views\Renderers\PDF\ChartEcharts.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartEcharts.cshtml" Link="Views\Renderers\PDF\ChartEcharts.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartPlotly.config.cshtml" Link="Views\Renderers\PDF\ChartPlotly.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\ChartPlotly.cshtml" Link="Views\Renderers\PDF\ChartPlotly.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Gauge.config.cshtml" Link="Views\Renderers\PDF\Gauge.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\PDF\Gauge.cshtml" Link="Views\Renderers\PDF\Gauge.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\HTML2PDF\Report.config.cshtml" Link="Views\Renderers\HTML2PDF\Report.config.cshtml" />
+		<None Include="..\..\Repository\Views\Renderers\HTML2PDF\Report.cshtml" Link="Views\Renderers\HTML2PDF\Report.cshtml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="TableTemplates\" />
+		<Folder Include="SecurityProviders\" />
+		<Folder Include="SecurityProviders\" />
+		<Folder Include="TableTemplates\" />
+		<Folder Include="Views\Content\" />
+		<Folder Include="Views\Content\" />
+		<Folder Include="Views\Scripts\" />
+		<Folder Include="Views\Renderers\" />
+		<Folder Include="Views\Renderers\" />
+		<Folder Include="Views\Scripts\" />
+	</ItemGroup>
+
+</Project>

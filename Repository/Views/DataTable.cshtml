@@ -1,0 +1,138 @@
+﻿@using Seal.Model
+@using Seal.Helpers
+@{
+    Report report = Model;
+    ReportView view = report.CurrentView;
+    ReportView modelView = view.ModelView;
+    ReportModel reportModel = modelView.Model;
+    ResultPage page = report.CurrentPage;
+    if (page == null) { return; }
+    bool enabled = view.GetBoolValue("data_tables_enabled");
+    view.IdSuffix = Helper.NewGUID();
+
+    if (view.GetBoolValue("invert_data_tables") && modelView.GetBoolValue("show_data_tables") && !modelView.IsServerPaginationEnabled)
+    {
+        reportModel.InvertDataTables();
+    }
+    ResultTable table = page.DataTable;
+    var sortEnabled = view.GetBoolValue("data_tables_enabled") && view.GetBoolValue("data_tables_sort_enabled");
+    var sortConfiguration = view.GetValue("data_tables_sort_configuration").Replace("{LAST}", (table.ColumnCount-1).ToString());
+}
+
+@if (table != null && table.RowCount > 0 && table.ColumnCount > 0 && modelView.GetBoolValue("show_data_tables"))
+{
+
+    if (view.GetBoolValue("data_warning_show") && reportModel.ResultTable != null && reportModel.MaxNumberOfRecords > 0 && reportModel.ResultTable.Rows.Count >= reportModel.MaxNumberOfRecords)
+    {
+        var warningText = report.Translate("Warning: The maximum number of records is reached");
+       warningText += $" ({reportModel.MaxNumberOfRecords})";
+        <div @Raw(view.AddAttribute("class", "data_warning_class")) @Raw(view.AddAttribute("style", "data_warning_css"))>@Raw(warningText)</div>
+    }
+
+
+    <script type="text/javascript">
+    $(document).ready(function () {
+        var dt = $('#@("dt_" + view.IdSuffix)');
+        try {
+            if (dt != null && @Helper.ToJS(enabled) && !@Helper.ToJS(report.PrintLayout))
+            {
+                var dto = dt.DataTable({
+                layout: @Raw(view.GetValue("data_tables_layout")),
+                responsive: @view.GetBoolValueJS("data_tables_responsive"),
+                ordering: @view.GetBoolValueJS("data_tables_sort_enabled"),
+                paging: @view.GetBoolValueJS("data_tables_pagination_enabled"),
+                lengthMenu: [5,10,25,50,100,500,-1],
+                pageLength: @(view.GetBoolValue("data_tables_pagination_enabled") ? view.GetValue("data_tables_pagination_size") : "-1"),
+                info: @view.GetBoolValueJS("data_tables_show_information"),
+                searching: @view.GetBoolValueJS("data_tables_filter_enabled"),
+                processing: @view.GetBoolValueJS("data_tables_show_processing"),
+                order: [@Raw(sortConfiguration)],
+                serverSide: @Helper.ToJS(modelView.IsServerPaginationEnabled && enabled),
+                @Raw(Helper.AddIfNotEmpty("scrollY: '", view.GetValue("data_tables_scrolly"), "',"))
+                scrollX: @view.GetBoolValueJS("data_tables_scrollx"),
+                scrollCollapse: @view.GetBoolValueJS("data_tables_scrollcollapse"),
+                @if (view.GetValue("data_tables_fixcolleft") != "0" || view.GetValue("data_tables_fixcolright") != "0")
+                {<text>
+                    fixedColumns: {
+                        leftColumns: @view.GetValue("data_tables_fixcolleft"),
+                        rightColumns: @view.GetValue("data_tables_fixcolright")
+                    },
+                </text>}
+                @if (view.GetBoolValue("data_tables_fixheader") || view.GetBoolValue("data_tables_fixfooter"))
+                {<text>
+                    fixedHeader: {
+                        header: @view.GetBoolValueJS("data_tables_fixheader"),
+                        footer: @view.GetBoolValueJS("data_tables_fixfooter"),
+                        footerOffset: 5,
+                    },
+                </text>}
+               @if (view.GetBoolValue("data_tables_scroller"))
+                {<text>
+                    deferRender: @view.GetBoolValueJS("data_tables_scroller"),
+                    scroller: @view.GetBoolValueJS("data_tables_scroller"),
+                </text>}
+               @if (modelView.IsServerPaginationEnabled && enabled)
+                {<text>
+                        ajax: function(data, callback, settings) {
+                            getTableData($(this), '@report.ExecutionGUID', '@view.ViewId', '@page.PageId', data, callback, settings);
+                        }
+                </text>}
+                });
+               initNavCells('@report.ExecutionGUID', '[viewid="@(view.ViewId)"]');
+            }
+    }
+    catch (e) { };
+    });
+    </script>
+
+    <table id='@("dt_" + view.IdSuffix)' viewid='@view.ViewId' @Raw(view.AddAttribute("class", "data_table_class")) @Raw(view.AddAttribute("style", "data_table_css"))>
+        @if (view.HasValue("data_table_caption"))
+        {
+            <caption @Raw(view.AddAttribute("style", "data_table_caption_css"))>@Raw(view.GetHtmlValue("data_table_caption"))</caption>
+        }
+        <thead>
+            @for (int row = 0; row < table.BodyStartRow; row++)
+            {
+                <tr @Raw(view.AddAttribute("class", "data_table_header_class")) @Raw(view.AddAttribute("style", "data_table_header_css"))>
+                    @for (int col = 0; col < table.ColumnCount; col++)
+                    {
+                        if (view.IsColumnHidden(col) || table.IsColumnHidden(col)) { continue; }
+                        ResultCell cell = table[row, col];
+                        <th @Raw(Helper.AddAttribute("class", cell.CellCssClass)) @Raw(Helper.AddAttribute("style", cell.CellCssStyle)) @Raw(view.GetBoolValue("data_tables_show_header_information") ? Helper.AddAttribute("title", cell.TitleTooltip) : "") @Raw(reportModel.GetNavigation(view, cell))>@Raw(cell.HTMLValue) @Raw(view.GetBoolValue("data_tables_show_navigation") && table.HasNavigation(view, row, col) && report.GenerateHTMLDisplay ? "<span class='navigation_icon fa-solid fa-up-right-from-square'></span>" : "")</th>
+                    }
+                </tr>
+            }
+        </thead>
+        @if (!modelView.IsServerPaginationEnabled || !enabled)
+        {
+            <text>
+                <tbody>
+                    @for (int row = table.BodyStartRow; row < table.BodyEndRow; row++)
+                    {
+                        <tr @Raw(view.AddAttribute("class", "data_table_" + (table.IsSubTotalRow(row) ? "subtotal" : "body") + "_class")) @Raw(view.AddAttribute("style", "data_table_" + (table.IsSubTotalRow(row) ? "subtotal" : "body") + "_css"))>
+                            @for (int col = 0; col < table.ColumnCount; col++)
+                            {
+                                if (view.IsColumnHidden(col) || table.IsColumnHidden(col)) { continue; }
+                                ResultCell cell = table[row, col];
+                                <td @Raw(Helper.AddAttribute("class", cell.CellCssClass)) @Raw(Helper.AddAttribute("style", cell.CellCssStyle)) @Raw(reportModel.GetNavigation(view, cell))>@Raw(cell.HTMLValue)</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </text>
+        }
+        <tfoot>
+            @for (int row = table.BodyEndRow; row < table.RowCount; row++)
+            {
+                <tr @Raw(view.AddAttribute("class", "data_table_footer_class")) @Raw(view.AddAttribute("style", "data_table_footer_css"))>
+                    @for (int col = 0; col < table.ColumnCount; col++)
+                    {
+                        if (view.IsColumnHidden(col) || table.IsColumnHidden(col)) { continue; }
+                        ResultCell cell = table[row, col];
+                        <td @Raw(Helper.AddAttribute("class", cell.CellCssClass)) @Raw(Helper.AddAttribute("style", cell.CellCssStyle))>@Raw(cell.HTMLValue)</td>
+                    }
+                </tr>
+            }
+        </tfoot>
+    </table>
+}

@@ -1,0 +1,437 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>95abe6f9-af44-4dea-3819-6855b09b5154</GUID>
+  <DisplayName>public.power_cable_other_info</DisplayName>
+  <ViewGUID>5b7e262f-5baf-055e-7c9c-70c7ccf7deae</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>6629b39e-eb2a-722e-8b3d-e89f4fee4e0d</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>ddb1b0f3-0e47-e8f1-db56-6eaa2cc150e4</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9dc342bd-3fcb-f0a7-fb79-f82354a35947</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>340309f0-c778-cb4c-b0a5-f456b97bd7d8</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>d95f7390-7bf1-1547-de11-46cfdce7923b</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>a0240844-4634-5567-94f9-b799f6cdeebb</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."power_cable_other_info"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>9dc342bd-3fcb-f0a7-fb79-f82354a35947</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d95f7390-7bf1-1547-de11-46cfdce7923b</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>ba1668b5-7407-074f-841a-6bae95afb5b0</GUID>
+      <Name>power_cable_other_info</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>45369266-f6fd-e8c5-f32e-1886250d0c00</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>2951b07c-118b-a2fd-824f-75a20667cc92</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>24c93f95-7208-a3a7-77bf-f8557efb9be1</GUID>
+          <Name>id</Name>
+          <DisplayName>id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>4d75c27b-bdd1-3e33-d2d4-378341c718cb</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>985cd079-5638-31c0-1257-8937ab23d8a6</GUID>
+          <Name>bonding_type</Name>
+          <DisplayName>bonding_type</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>616ec456-74bd-18ce-fe2e-10672892a544</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c722cd02-fecf-4b65-45d2-8c1178a5f503</GUID>
+          <Name>cable_length</Name>
+          <DisplayName>cable_length</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>babda9cc-9f1a-2b0d-e43e-617ae1467df4</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d5b01201-4e68-c4c0-7f43-93f069382f95</GUID>
+          <Name>cable_length_unit</Name>
+          <DisplayName>cable_length_unit</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>371e3f3d-c6d0-1526-79a1-f8bda5e48bb3</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>9a5df04e-29da-15bb-105b-9e65bd8e512c</GUID>
+          <Name>created_datetime</Name>
+          <DisplayName>created_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>67a50436-1eb9-8f62-bb68-1020070709a8</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>3f37bf8e-a5dc-cf71-7c12-5ca50a0ac52d</GUID>
+          <Name>created_user</Name>
+          <DisplayName>created_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>09b081ca-3567-564b-b27d-072bc4d922e5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>f6ec0d28-3889-b224-f526-0681aba40f6d</GUID>
+          <Name>install_location</Name>
+          <DisplayName>install_location</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>2a85a276-ff48-0046-2fbb-dba63b869b17</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>3dccf005-60e8-3be8-877c-c86613662a5b</GUID>
+          <Name>ínstallation_method</Name>
+          <DisplayName>ínstallation_method</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>34f3e462-910e-7f06-26c3-caf147884046</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>350df07d-ebb7-7bca-123e-6aa3d238a79b</GUID>
+          <Name>power_cable_id</Name>
+          <DisplayName>power_cable_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>971ce9c8-2ec8-4092-8f1e-db43cf9db287</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>2b4af936-7286-a707-e959-e26978e74898</GUID>
+          <Name>status</Name>
+          <DisplayName>status</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>2fb97321-6413-c4bf-9775-15e45b77023b</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e53be297-5851-329d-22af-01aa518cd983</GUID>
+          <Name>updated_datetime</Name>
+          <DisplayName>updated_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>6b6c9365-4b86-ac61-9345-fbc1b11f8fba</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>14cacab9-9bfb-ed35-d610-f1fe6df43257</GUID>
+          <Name>updated_user</Name>
+          <DisplayName>updated_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>8bce92cc-e062-dedf-3ae4-ddd1884bae04</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>2819ed73-c847-3848-c19a-584fdcea376c</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."id"::text AS "id",
+  t."bonding_type"::text AS "bonding_type",
+  t."cable_length"::text AS "cable_length",
+  t."cable_length_unit"::text AS "cable_length_unit",
+  t."created_datetime"::text AS "created_datetime",
+  t."created_user"::text AS "created_user",
+  t."install_location"::text AS "install_location",
+  t."ínstallation_method"::text AS "ínstallation_method",
+  t."power_cable_id"::text AS "power_cable_id",
+  t."status"::text AS "status",
+  t."updated_datetime"::text AS "updated_datetime",
+  t."updated_user"::text AS "updated_user"
+FROM "public"."power_cable_other_info" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."id"::text, t."bonding_type"::text, t."cable_length"::text, t."cable_length_unit"::text, t."created_datetime"::text, t."created_user"::text, t."install_location"::text, t."ínstallation_method"::text, t."power_cable_id"::text, t."status"::text, t."updated_datetime"::text, t."updated_user"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>2951b07c-118b-a2fd-824f-75a20667cc92</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>4d75c27b-bdd1-3e33-d2d4-378341c718cb</GUID>
+            <Name>id</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>id</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>616ec456-74bd-18ce-fe2e-10672892a544</GUID>
+            <Name>bonding_type</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>bonding_type</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>babda9cc-9f1a-2b0d-e43e-617ae1467df4</GUID>
+            <Name>cable_length</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>cable_length</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>371e3f3d-c6d0-1526-79a1-f8bda5e48bb3</GUID>
+            <Name>cable_length_unit</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>cable_length_unit</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>67a50436-1eb9-8f62-bb68-1020070709a8</GUID>
+            <Name>created_datetime</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>created_datetime</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>09b081ca-3567-564b-b27d-072bc4d922e5</GUID>
+            <Name>created_user</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>created_user</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>2a85a276-ff48-0046-2fbb-dba63b869b17</GUID>
+            <Name>install_location</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>install_location</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>34f3e462-910e-7f06-26c3-caf147884046</GUID>
+            <Name>ínstallation_method</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>ínstallation_method</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>971ce9c8-2ec8-4092-8f1e-db43cf9db287</GUID>
+            <Name>power_cable_id</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>power_cable_id</DisplayName>
+            <DisplayOrder>10</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>2fb97321-6413-c4bf-9775-15e45b77023b</GUID>
+            <Name>status</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>status</DisplayName>
+            <DisplayOrder>11</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6b6c9365-4b86-ac61-9345-fbc1b11f8fba</GUID>
+            <Name>updated_datetime</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>updated_datetime</DisplayName>
+            <DisplayOrder>12</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>8bce92cc-e062-dedf-3ae4-ddd1884bae04</GUID>
+            <Name>updated_user</Name>
+            <Type>Text</Type>
+            <Category>power_cable_other_info</Category>
+            <DisplayName>updated_user</DisplayName>
+            <DisplayOrder>13</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>8e96446d-dbd4-deca-8a47-40741ee95d68</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>c2734dc9-b7b5-bf08-2d08-acd7da5ffd40</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>94b51881-b3fc-3a9a-e7f4-c09ac6d441a9</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>5b7e262f-5baf-055e-7c9c-70c7ccf7deae</GUID>
+      <Name>public.power_cable_other_info</Name>
+      <Views>
+        <ReportView>
+          <GUID>4971841a-184d-f0db-f398-77dfd9b63caa</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>3fb54fc1-5c26-e188-9327-dbbf05f05789</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>6629b39e-eb2a-722e-8b3d-e89f4fee4e0d</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>4db55825-8b39-978d-8397-4518530158b1</GUID>
+          <Name>power_cable_other_info</Name>
+          <Views>
+            <ReportView>
+              <GUID>9c6f95f1-2c14-b230-2ae4-7e9f8b2331a1</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>ba1668b5-7407-074f-841a-6bae95afb5b0</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

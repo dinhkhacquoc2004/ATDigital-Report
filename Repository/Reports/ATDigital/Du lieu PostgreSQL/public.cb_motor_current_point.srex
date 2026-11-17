@@ -1,0 +1,329 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>237eb9d8-9abc-1627-fd97-489bddf70e36</GUID>
+  <DisplayName>public.cb_motor_current_point</DisplayName>
+  <ViewGUID>bddaf670-9e26-cf01-d81d-7b4345c8f95a</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>72c52ca5-9372-9239-c29c-a876a27eff4f</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>c20ddb00-ee5f-b6ee-c940-82f2d4d9bc2e</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ba8c9de1-c386-d96b-5887-77b68f878263</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>63b8bab0-1f03-950e-9e72-697479c9b422</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>a65a7b3d-d29c-0391-7c44-d2d40ae806d1</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>a6e63430-7db8-a307-1d7f-9ec417f1baa3</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."cb_motor_current_point"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>ba8c9de1-c386-d96b-5887-77b68f878263</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a65a7b3d-d29c-0391-7c44-d2d40ae806d1</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>6190f992-5c24-4276-6c76-7ee0de7faf85</GUID>
+      <Name>cb_motor_current_point</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>747b27c6-7dc3-262f-cff2-78fc9a268d3c</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>62e18e2e-ac0c-a2c9-e0c3-654cde49f47a</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d7e72610-ec89-ea6f-1a29-934c82b496d7</GUID>
+          <Name>mrid</Name>
+          <DisplayName>mrid</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>f85a8268-089e-f388-3b13-0ea14ca18929</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e2dca794-1b4d-0f26-077a-65a7391499b7</GUID>
+          <Name>procedure_dataset_id</Name>
+          <DisplayName>procedure_dataset_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>1a62aa24-f0ee-19ea-bde4-7c6d6d7a9d9d</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>aeaddb2b-28c0-19d2-e27d-782c41909421</GUID>
+          <Name>sequence_number</Name>
+          <DisplayName>sequence_number</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>a9154a53-1d7a-72f1-7e08-64c01dfb67d3</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c229b906-5c3f-c874-a4b8-f660f8262c5c</GUID>
+          <Name>time</Name>
+          <DisplayName>time</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>96665762-492f-4bbb-8775-ac1437c4fa76</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>cc44b578-9936-9d51-1c8a-37f77499e78e</GUID>
+          <Name>current</Name>
+          <DisplayName>current</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>8858283e-f28d-4ef1-b2ce-1b06f519e1a7</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d256e88e-2b25-ed2d-8a01-b94633f0176e</GUID>
+          <Name>voltage</Name>
+          <DisplayName>voltage</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ef876cc7-68f5-76c3-ba01-ce66707b48b8</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>eaa00972-51b3-85da-8eb2-94be2d2a121d</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."mrid"::text AS "mrid",
+  t."procedure_dataset_id"::text AS "procedure_dataset_id",
+  t."sequence_number"::text AS "sequence_number",
+  t."time"::text AS "time",
+  t."current"::text AS "current",
+  t."voltage"::text AS "voltage"
+FROM "public"."cb_motor_current_point" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."mrid"::text, t."procedure_dataset_id"::text, t."sequence_number"::text, t."time"::text, t."current"::text, t."voltage"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>62e18e2e-ac0c-a2c9-e0c3-654cde49f47a</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f85a8268-089e-f388-3b13-0ea14ca18929</GUID>
+            <Name>mrid</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>mrid</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>1a62aa24-f0ee-19ea-bde4-7c6d6d7a9d9d</GUID>
+            <Name>procedure_dataset_id</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>procedure_dataset_id</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a9154a53-1d7a-72f1-7e08-64c01dfb67d3</GUID>
+            <Name>sequence_number</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>sequence_number</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>96665762-492f-4bbb-8775-ac1437c4fa76</GUID>
+            <Name>time</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>time</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>8858283e-f28d-4ef1-b2ce-1b06f519e1a7</GUID>
+            <Name>current</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>current</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ef876cc7-68f5-76c3-ba01-ce66707b48b8</GUID>
+            <Name>voltage</Name>
+            <Type>Text</Type>
+            <Category>cb_motor_current_point</Category>
+            <DisplayName>voltage</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>8c899c06-6338-b218-c1e1-2501f615136a</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>21a38ba4-1370-b716-4c19-df2b5ff1edcf</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>7f61ac03-ac35-d8ae-1eb9-2ab10ace38f8</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>bddaf670-9e26-cf01-d81d-7b4345c8f95a</GUID>
+      <Name>public.cb_motor_current_point</Name>
+      <Views>
+        <ReportView>
+          <GUID>c5d947b0-27a3-be18-ac1e-f209fcdaabcd</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>ef1a566b-44dc-fa1b-7d58-a6dd7943039c</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>72c52ca5-9372-9239-c29c-a876a27eff4f</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>a9dbbc47-2d17-0f89-916b-b32d12dfd09e</GUID>
+          <Name>cb_motor_current_point</Name>
+          <Views>
+            <ReportView>
+              <GUID>91b55f42-4f39-4f07-9094-627e8da7e57a</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>6190f992-5c24-4276-6c76-7ee0de7faf85</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

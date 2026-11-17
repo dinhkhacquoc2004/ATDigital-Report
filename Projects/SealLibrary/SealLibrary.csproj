@@ -1,0 +1,253 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Seal</RootNamespace>
+		<AssemblyName>SealLibrary</AssemblyName>
+		<Configurations>Debug;Release</Configurations>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Product>ATDigital Report</Product>
+		<Version>10.3.0.0</Version>
+		<FileVersion>10.3.0.0</FileVersion>
+		<AssemblyVersion>10.3.0.0</AssemblyVersion>
+		<Description>
+			Provides the objects to create, load and execute reports using the Seal Report framework.
+			A full repository file structure must be available on the machine running the program.
+		</Description>
+		<Authors>Ariacom</Authors>
+		<Copyright>Copyright (c) Seal Report (https://sealreport.org)</Copyright>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageProjectUrl>https://github.com/dinhkhacquoc2004/ATDigital-Report</PackageProjectUrl>
+		<PackageId>ATDigital.Report.Engine.NETCore</PackageId>
+		<PackageReleaseNotes></PackageReleaseNotes>
+		<PackageIcon>sealNugetLogo.png</PackageIcon>
+		<PackageTags>reporting;sql;linq;tasks;pdf;excel;sqlserver;scheduler,business intelligence;charts;cross tab</PackageTags>
+		<Title>ATDigital Report Engine</Title>
+		<RepositoryUrl>https://github.com/dinhkhacquoc2004/ATDigital-Report</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<Company>ATDigital</Company>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<DocumentationFile>$(OutputPath)$(AssemblyName).xml</DocumentationFile>
+		<NoWarn>1701;1702;CA1416;NU5104</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>1701;1702;CA1416;NU5104</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AssemblyAttribute Include="BuildDateAttribute">
+			<_Parameter1>$([System.DateTime]::UtcNow.ToString("yyyyMMddHHmmss"))</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="LICENSE.txt" Pack="true" PackagePath="" />
+		<Compile Include="..\SealLibraryWin\AI\ICancelOperation.cs" Link="AI\ICancelOperation.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIProvider.cs" Link="AI\AIProvider.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIServerConfiguration.cs" Link="AI\AIServerConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIProviderConfiguration.cs" Link="AI\AIProviderConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AnthropicProvider.cs" Link="AI\AnthropicProvider.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AzureProvider.cs" Link="AI\AzureProvider.cs" />
+		<Compile Include="..\SealLibraryWin\AI\OllamaProvider.cs" Link="AI\OllamaProvider.cs" />
+		<Compile Include="..\SealLibraryWin\AI\OpenAIProvider.cs" Link="AI\OpenAIProvider.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AITool.cs" Link="AI\AITool.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIToolConfiguration.cs" Link="AI\AIToolConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIAgentConfiguration.cs" Link="AI\AIAgentConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AISkillConfiguration.cs" Link="AI\AISkillConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIAgent.cs" Link="AI\AIAgent.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIToolHost.cs" Link="AI\AIToolHost.cs" />
+		<Compile Include="..\SealLibraryWin\AI\McpTokenStore.cs" Link="AI\McpTokenStore.cs" />
+		<Compile Include="..\SealLibraryWin\AI\McpGateway.cs" Link="AI\McpGateway.cs" />
+		<Compile Include="..\SealLibraryWin\AI\McpOAuth.cs" Link="AI\McpOAuth.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIUsage.cs" Link="AI\AIUsage.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIKnowledge.cs" Link="AI\AIKnowledge.cs" />
+		<Compile Include="..\SealLibraryWin\AI\AIReportWriter.cs" Link="AI\AIReportWriter.cs" />
+		<Compile Include="..\SealLibraryWin\BuildAttributeDate.cs" Link="BuildAttributeDate.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\ObjectShredder.cs" Link="Helpers\ObjectShredder.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\CryptoHelper.cs" Link="Helpers\CryptoHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\DataTableLoader.cs" Link="Helpers\DataTableLoader.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\ATDigitalDataQualityHelper.cs" Link="Helpers\ATDigitalDataQualityHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\AzureHelper.cs" Link="Helpers\AzureHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\ExcelHelper.cs" Link="Helpers\ExcelHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\FileHelper.cs" Link="Helpers\FileHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\Impersonator.cs" Link="Helpers\Impersonator.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\Helper.cs" Link="Helpers\Helper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\RazorHelper.cs" Link="Helpers\RazorHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\RazorCoreEngine.cs" Link="Helpers\RazorCoreEngine.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\RazorEngineCompat.cs" Link="Helpers\RazorEngineCompat.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\TaskDatabaseHelper.cs" Link="Helpers\TaskDatabaseHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\TaskHelper.cs" Link="Helpers\TaskHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\ReportCodeGuard.cs" Link="Helpers\ReportCodeGuard.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\SqlGuard.cs" Link="Helpers\SqlGuard.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ScheduleCheck.cs" Link="Model\ScheduleCheck.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Audit.cs" Link="Model\Audit.cs" />
+		<Compile Include="..\SealLibraryWin\Model\CategoryFolder.cs" Link="Model\CategoryFolder.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ClientAsset.cs" Link="Model\ClientAsset.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Enums.cs" Link="Model\Enums.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ExecutionInterface.cs" Link="Model\ExecutionInterface.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaColumn.cs" Link="Model\MetaColumn.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaConnection.cs" Link="Model\MetaConnection.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaData.cs" Link="Model\MetaData.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaEnum.cs" Link="Model\MetaEnum.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaEV.cs" Link="Model\MetaEV.cs" />
+		<Compile Include="..\SealLibraryWin\Model\JoinOverride.cs" Link="Model\JoinOverride.cs" />
+		<Compile Include="..\SealLibraryWin\Model\JoinResolver.cs" Link="Model\JoinResolver.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaJoin.cs" Link="Model\MetaJoin.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaSource.cs" Link="Model\MetaSource.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaTable.cs" Link="Model\MetaTable.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaTableLink.cs" Link="Model\MetaTableLink.cs" />
+		<Compile Include="..\SealLibraryWin\Model\MetaTableTemplate.cs" Link="Model\MetaTableTemplate.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Navigation.cs" Link="Model\Navigation.cs" />
+		<Compile Include="..\SealLibraryWin\Model\NavigationContext.cs" Link="Model\NavigationContext.cs" />
+		<Compile Include="..\SealLibraryWin\Model\NavigationLink.cs" Link="Model\NavigationLink.cs" />
+		<Compile Include="..\SealLibraryWin\Model\OutputDevice.cs" Link="Model\OutputDevice.cs" />
+		<Compile Include="..\SealLibraryWin\Model\OutputEMailDevice.cs" Link="Model\OutputEMailDevice.cs" />
+		<Compile Include="..\SealLibraryWin\Model\OutputFileServerDevice.cs" Link="Model\OutputFileServerDevice.cs" />
+		<Compile Include="..\SealLibraryWin\Model\OutputFolderDevice.cs" Link="Model\OutputFolderDevice.cs" />
+		<Compile Include="..\SealLibraryWin\Model\OutputSharePointDevice.cs" Link="Model\OutputSharePointDevice.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Parameter.cs" Link="Model\Parameter.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Report.cs" Link="Model\Report.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportComponent.cs" Link="Model\ReportComponent.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportElement.cs" Link="Model\ReportElement.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportExecution.cs" Link="Model\ReportExecution.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportModel.cs" Link="Model\ReportModel.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportOutput.cs" Link="Model\ReportOutput.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportRestriction.cs" Link="Model\ReportRestriction.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportSchedule.cs" Link="Model\ReportSchedule.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportShortcut.cs" Link="Model\ReportShortcut.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportSource.cs" Link="Model\ReportSource.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportTask.cs" Link="Model\ReportTask.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportTaskTemplate.cs" Link="Model\ReportTaskTemplate.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportView.cs" Link="Model\ReportView.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportViewPartialTemplate.cs" Link="Model\ReportViewPartialTemplate.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ReportViewTemplate.cs" Link="Model\ReportViewTemplate.cs" />
+		<Compile Include="..\SealLibraryWin\Model\Repository.cs" Link="Model\Repository.cs" />
+		<Compile Include="..\SealLibraryWin\Model\RepositoryServer.cs" Link="Model\RepositoryServer.cs" />
+		<Compile Include="..\SealLibraryWin\Model\RepositoryTranslation.cs" Link="Model\RepositoryTranslation.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultCell.cs" Link="Model\ResultCell.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultData.cs" Link="Model\ResultData.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultPage.cs" Link="Model\ResultPage.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultSerieValue.cs" Link="Model\ResultSerieValue.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultTable.cs" Link="Model\ResultTable.cs" />
+		<Compile Include="..\SealLibraryWin\Model\ResultTotalCell.cs" Link="Model\ResultTotalCell.cs" />
+		<Compile Include="..\SealLibraryWin\Model\RootComponent.cs" Link="Model\RootComponent.cs" />
+		<Compile Include="..\SealLibraryWin\Model\RootEditor.cs" Link="Model\RootEditor.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SealReportScheduler.cs" Link="Model\SealReportScheduler.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SealSchedule.cs" Link="Model\SealSchedule.cs" />
+		<Compile Include="..\SealLibraryWin\Model\WebScheduleOutput.cs" Link="Model\WebScheduleOutput.cs" />
+		<Compile Include="..\SealLibraryWin\Model\RestrictionValues.cs" Link="Model\RestrictionValues.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SealSecurity.cs" Link="Model\SealSecurity.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SealCodeAttribute.cs" Link="Model\SealCodeAttribute.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SealServerConfiguration.cs" Link="Model\SealServerConfiguration.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityFolder.cs" Link="Model\SecurityFolder.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityRepositoryFolder.cs" Link="Model\SecurityRepositoryFolder.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecuritySubReportFolder.cs" Link="Model\SecuritySubReportFolder.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityGroup.cs" Link="Model\SecurityGroup.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityLogin.cs" Link="Model\SecurityLogin.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityProvider.cs" Link="Model\SecurityProvider.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityUser.cs" Link="Model\SecurityUser.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SecurityUserProfile.cs" Link="Model\SecurityUserProfile.cs" />
+		<Compile Include="..\SealLibraryWin\Model\StringPair.cs" Link="Model\StringPair.cs" />
+		<Compile Include="..\SealLibraryWin\Model\SubReport.cs" Link="Model\SubReport.cs" />
+		<Compile Include="..\SealLibraryWin\Model\WebInterfaceModels.cs" Link="Model\WebInterfaceModels.cs" />
+		<Compile Include="..\SealLibraryWin\Model\WebMainModel.cs" Link="Model\WebMainModel.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\RootRenderer.cs" Link="Renderers\RootRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\CSVRenderer.cs" Link="Renderers\CSVRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\ExcelRenderer.cs" Link="Renderers\ExcelRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\ExcelResult.cs" Link="Renderers\ExcelResult.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\TextRenderer.cs" Link="Renderers\TextRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\XMLRenderer.cs" Link="Renderers\XMLRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\JsonRenderer.cs" Link="Renderers\JsonRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\JsonResult.cs" Link="Renderers\JsonResult.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\PDFRenderer.cs" Link="Renderers\PDFRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\HTML2PDFRenderer.cs" Link="Renderers\HTML2PDFRenderer.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\PDFResult.cs" Link="Renderers\PDFResult.cs" />
+		<Compile Include="..\SealLibraryWin\Renderers\HeadlessBrowser.cs" Link="Renderers\HeadlessBrowser.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Azure.Core" Version="1.63.0" />
+		<PackageReference Include="Azure.Identity" Version="1.21.0" />
+		<PackageReference Include="Azure.Storage.Blobs" Version="12.29.2" />
+		<PackageReference Include="Azure.Storage.Common" Version="12.28.0" />
+		<PackageReference Include="Azure.Storage.Files.Shares" Version="12.27.1" />
+		<PackageReference Include="Azure.Storage.Queues" Version="12.27.1" />
+		<PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
+		<PackageReference Include="ClosedXML" Version="0.105.1" />
+		<PackageReference Include="FluentFTP" Version="55.0.0" />
+		<PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="8.3.1.3" />
+		<PackageReference Include="HtmlSanitizer" Version="9.2.1039" />
+		<PackageReference Include="jose-jwt" Version="5.3.0" />
+		<PackageReference Include="Microsoft.AnalysisServices.AdomdClient" Version="19.117.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.13" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Extensions" Version="2.3.13" />
+		<!-- No Microsoft.AspNetCore.Http.Features reference: the standalone 5.0.x package is deprecated.
+		     The 2.3.x Http packages above bring the features types transitively, and the web server gets
+		     them from the ASP.NET Core shared framework. -->
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.0" />
+		<PackageReference Include="Microsoft.Data.SqlClient.AlwaysEncrypted.AzureKeyVaultProvider" Version="7.1.0" />
+		<!-- Graph 6.x pulls Graph.Core 4.x -> Kiota 2.x, which is already above the GHSA-7j59-v9qr-6fq9 fix (1.22.0); no Kiota pin needed -->
+		<PackageReference Include="Microsoft.Graph" Version="6.7.0" />
+		<PackageReference Include="MongoDB.Driver" Version="3.12.0" />
+		<PackageReference Include="MySqlConnector" Version="2.6.2" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.301" />
+		<PackageReference Include="Npgsql" Version="10.0.3" />
+		<PackageReference Include="PuppeteerSharp" Version="25.12.0" />
+		<PackageReference Include="QuestPDF" Version="2026.9.1" />
+		<PackageReference Include="QuestPDF.Barcodes" Version="2024.10.3" />
+		<PackageReference Include="ScottPlot" Version="5.1.59" />
+		<PackageReference Include="SendGrid" Version="9.29.3" />
+		<PackageReference Include="SharpZipLib" Version="1.4.2" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.2" />
+		<PackageReference Include="SSH.NET" Version="2026.0.0" />
+		<PackageReference Include="System.ClientModel" Version="1.16.0" />
+		<PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+		<PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
+		<PackageReference Include="System.IO.Packaging" Version="10.0.12" />
+		<PackageReference Include="TaskScheduler" Version="2.12.2" />
+		<PackageReference Include="Microsoft.Web.Administration" Version="11.1.0" />
+		<PackageReference Include="Twilio" Version="8.0.2" />
+		<PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Extensions.Primitives" Version="10.0.12" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.Data.Odbc" Version="10.0.12" />
+		<PackageReference Include="System.Data.OleDb" Version="10.0.12" />
+		<PackageReference Include="System.Diagnostics.EventLog" Version="10.0.12" />
+		<PackageReference Include="System.DirectoryServices" Version="10.0.12" />
+		<PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.12" />
+		<PackageReference Include="System.DirectoryServices.Protocols" Version="10.0.12" />
+		<PackageReference Include="System.ServiceModel.Syndication" Version="10.0.12" />
+		<!-- Pinned above the transitive versions: known vulnerabilities (NU1903) -->
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" />
+		<PackageReference Include="AngleSharp" Version="1.8.2" />
+		<PackageReference Include="MailKit" Version="4.18.1" />
+		<PackageReference Include="MimeKit" Version="4.18.1" />
+		<PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
+		<PackageReference Include="RazorEngineCore" Version="2026.1.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Html.Abstractions" Version="2.3.13" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\Projects\SealLibrary\sealNugetLogo.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Model\" />
+		<Folder Include="Model\" />
+		<Folder Include="AI\" />
+		<Folder Include="Renderers\" />
+		<Folder Include="Renderers\" />
+	</ItemGroup>
+
+</Project>

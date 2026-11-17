@@ -1,0 +1,48 @@
+ATDigital Report 1.1 — Windows and web
+=====================================
+
+WINDOWS
+Run ATDigital-Report-Setup.exe on Windows x64. The installer includes .NET.
+WebView2 Evergreen is installed from Microsoft when missing; that step needs
+Internet. Start ATDigital Report from Desktop or Start Menu.
+
+Configure the PostgreSQL server, port, database MEAS and a read-only account.
+Passwords are encrypted with Windows DPAPI for the current Windows user.
+The app migrates the saved VPL Report connection and window settings on first
+run when no ATDigital Report settings exist.
+
+Settings and output:
+  %LOCALAPPDATA%\ATDigital Report\atdigital-report.json
+  %LOCALAPPDATA%\ATDigital Report\db.secret
+  %LOCALAPPDATA%\ATDigital Report\exports
+
+VIEW DASHBOARDS
+Select a bay, choose From/To and chart interval, then press Xem.
+All timestamps are Vietnam time (UTC+7). To is an exclusive upper bound.
+Example: 01/08/2026 00:00 to 13/08/2026 00:00 covers August 1–12.
+The supplied sample DB contains measurements July 27–August 12, 2026.
+Press "Kỳ có dữ liệu" to select the latest month containing measurements.
+Empty ranges keep the chart frames and show a clear no-measurement message.
+
+Charts use the first measurement in each selected interval. NULL values and
+missing time slots remain gaps. The detail table and Excel always use 30 minutes.
+Bay 132 has an additional transformer temperature chart.
+
+EXCEL AND AUTOMATION
+Xuất Excel exports the selected bay. Xuất tất cả ngăn lộ exports six sheets.
+Maximum period: 31 days. Missing measurements stay blank.
+Keep the complete Repository folder beside ATDigital Report.exe.
+
+Scheduled daily export, under the Windows user that saved the DB connection:
+  "C:\Program Files\ATDigital Report\ATDigital Report.exe" --export --bay all --date yesterday --out "D:\BaoCao"
+
+WEB
+Run the ASP.NET Core project ATDigital.Report.WebServer. In the web report
+catalog choose VPL / Ngan lo and select a date range containing measurements.
+The main desktop app queries PostgreSQL directly; WebViewer opens a web URL.
+
+BUILD
+  dotnet build "Projects/ATDigital Report.sln"
+  powershell -NoProfile -ExecutionPolicy Bypass -File build/publish-atdigital-report.ps1 -BuildInstaller
+
+The source includes the reporting engine and retains its original MIT license.

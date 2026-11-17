@@ -1,0 +1,455 @@
+<?xml version="1.0"?>
+<SealSecurity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ProviderName>Basic Authentication</ProviderName>
+  <UseCustomScript>true</UseCustomScript>
+  <Script>@{
+    SecurityUser user = Model;
+	//Basic authentication script: use the user name and password to authenticate the user and set his name and security groups...
+	//user.WebUserName -&gt; user name from the login screen
+	//user.WebPassword -&gt; password from the login screen
+
+	user.Name = user.WebUserName; //Display name
+	if (string.IsNullOrEmpty(user.WebUserName)) {
+		//Login without user name: group Guest if the access without account is allowed (user.IsGuest is already true), otherwise the default group
+		if (user.IsGuest) {
+			user.Name = "Guest";
+			user.AddSecurityGroup("Guest");
+		}
+		else user.AddDefaultSecurityGroup();
+	}
+	else if (user.WebUserName == "nogroup" &amp;&amp; user.WebPassword == "nogroup")
+	{
+        throw new Exception("This user has no group");
+	}
+    else {
+        //Authenticate and set the groups defined in the security login
+        if (!user.LoginAuthentication(user.WebUserName, user.WebPassword)) {
+            throw new Exception("Invalid user name or password");
+        }
+    }
+
+    //Sample to show a picture of the user in the Web Report Server
+    /*
+    var imagePath = @"C:\temp\" + user.WebUserName + ".png";
+    if (System.IO.File.Exists(imagePath)) {
+        user.Tag = Seal.Helpers.Helper.HtmlMakeImageSrcData(imagePath);
+    }
+    */
+}</Script>
+  <TwoFAGenerationScript />
+  <TwoFACheckScript />
+  <TrustedBrowserSecret />
+  <EnableResetPassword>true</EnableResetPassword>
+  <EnableChangePassword>true</EnableChangePassword>
+  <AllowGuest>true</AllowGuest>
+  <AccountLinkSecret />
+  <Groups>
+    <SecurityGroup>
+      <GUID>13d763a0d8514f9fbb18e4459694fedc</GUID>
+      <Name>Developers</Name>
+      <Folders>
+        <SecurityFolder />
+        <SecurityFolder>
+          <Path>\System</Path>
+          <ExpandSubFolders>false</ExpandSubFolders>
+          <Icon>fa-solid fa-gear</Icon>
+        </SecurityFolder>
+      </Folders>
+      <RepositoryFolders>
+        <SecurityRepositoryFolder>
+          <Path>\Logs</Path>
+          <FolderRight>ReadWrite</FolderRight>
+          <ManageFolder>true</ManageFolder>
+          <AllowUpload>true</AllowUpload>
+        </SecurityRepositoryFolder>
+        <SecurityRepositoryFolder>
+          <Path>\Sources</Path>
+          <FolderRight>ReadWrite</FolderRight>
+        </SecurityRepositoryFolder>
+      </RepositoryFolders>
+      <PersFolderRight>Reports</PersFolderRight>
+      <FoldersScript />
+      <FolderDetailScript />
+      <MenuScript />
+      <ReportCodeLevel>Scripts</ReportCodeLevel>
+      <Weight>1</Weight>
+      <ShowErrorDetail>true</ShowErrorDetail>
+      <AgentGUIDs>
+        <string>a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d</string>
+        <string>b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e</string>
+        <string>c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f</string>
+        <string>d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f81</string>
+        <string>e5d4a000-1111-4aaa-bbbb-d5e0a6e70001</string>
+      </AgentGUIDs>
+      <Culture />
+      <OnStartup>ExecuteReport</OnStartup>
+      <StartupReport>/ATDigital/03-Data Quality.srex</StartupReport>
+      <StartupReportName>Asset Data Quality</StartupReportName>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>bf28639fb3bd4c86a05fcc274f34c75d</GUID>
+      <Name>Guest</Name>
+      <Folders>
+        <SecurityFolder>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System</Path>
+          <FolderRight>None</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <Weight>1</Weight>
+      <EditProfile>false</EditProfile>
+      <Culture />
+      <OnStartup>ExecuteReport</OnStartup>
+      <StartupReport>/ATDigital/03-Data Quality.srex</StartupReport>
+      <StartupReportName>Asset Data Quality</StartupReportName>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>01cf571d32a84145adf20aaa28f40449</GUID>
+      <Name>Group (Execute)</Name>
+      <Folders>
+        <SecurityFolder>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <Weight>1</Weight>
+      <Culture />
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>51f6208dd37d499fa92018f09ff33b62</GUID>
+      <Name>Group (Execute Output)</Name>
+      <Folders>
+        <SecurityFolder>
+          <Path>\Samples</Path>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>ExecuteReportOuput</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System</Path>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>ExecuteReportOuput</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <Weight>1</Weight>
+      <Culture />
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>7e4087e0b39b4052a7b8534dff408f79</GUID>
+      <Name>Group (Schedule)</Name>
+      <Folders>
+        <SecurityFolder>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>Schedule</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <PersFolderRight>Files</PersFolderRight>
+      <Weight>1</Weight>
+      <Culture />
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>ca96ea5fc1bc4caea2169f7e17f92143</GUID>
+      <Name>Group (Scripts 1)</Name>
+      <FoldersScript>@{
+    SecurityUser user = Model;
+    //Full documentation at https://sealreport.org/Help/Index.html
+    
+    //Sample to define folders
+    user.Folders.Clear();
+    user.Folders.Add(new SWIFolder() { path = @"\Samples", name = "New Samples", right = 4, sql = true, manage = 0, expand = true });
+    user.Folders.Add(new SWIFolder() { path = @"\", name = "Root", right = 4, sql = true, manage = 0, expand = true });
+
+    SWIFolder sampleFolder = user.AllFolders.FirstOrDefault(i =&gt; i.path ==  @"\Samples");
+    if (sampleFolder != null) {
+        //Sample to add a subfolder
+        sampleFolder.folders.Add(new SWIFolder() { path = @"\System", name = "System in a sub-folder", right = 4, sql = false, manage = 0});
+        
+        //Sample to modify a folder
+        sampleFolder.name = "New Samples 2"; 
+        sampleFolder.manage = 1; 
+        sampleFolder.right = 4;
+        sampleFolder.sql = false;
+
+        //Sample to remove a folder
+        //sampleFolder.folders.RemoveAll(i =&gt; i.path == @"\System");
+    }
+}
+</FoldersScript>
+      <FolderDetailScript>@{
+    SecurityUser user = Model;
+    
+    //Full documentation at https://sealreport.org/Help/Index.html
+
+    if (user.FolderDetail.folder.path == @"\Samples") {
+        //Filter reports
+        user.FolderDetail.files.RemoveAll(i =&gt; !i.name.Contains("Charts"));
+
+        //Sample to change a report
+        SWIFile file = user.FolderDetail.files.FirstOrDefault(i =&gt; i.name == "04-Charts gallery - Basics");
+        if (file != null) {
+            file.name = "04-Charts Gallery - Basics NEW";
+            file.right = 1;
+        }
+    }
+    
+    if (user.FolderDetail.folder.path == @"\") {
+        //Sample to add a report 
+        user.FolderDetail.files.Add(new SWIFile() { path=@"\Samples\04-Charts gallery - Basics.srex", name="Charts from Root", last="", isreport=true, right=1}); 
+    }
+}
+</FolderDetailScript>
+      <Weight>1</Weight>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>59013989fbfc4b09a7d5a2d9c7937df4</GUID>
+      <Name>Group (Scripts 2)</Name>
+      <FoldersScript>@{
+    SecurityUser user = Model;
+    //Full documentation at https://sealreport.org/Help/Index.html
+    //user.ScriptNumber is a number incremented if several scripts are executed
+    
+    //Sample add folders
+    user.Folders.Add(new SWIFolder() { path = @"\Samples\01-Tasks", name = "Tasks for User SC2", right = 4, sql = false, manage = 0});
+}
+</FoldersScript>
+      <FolderDetailScript>@{
+    SecurityUser user = Model;
+    //Full documentation at https://sealreport.org/Help/Index.html
+    //user.ScriptNumber is a number incremented if several scripts are executed
+
+    if (user.FolderDetail.folder.path == @"\System") {
+        user.FolderDetail.files.Add(new SWIFile() { path=@"\Samples\04-Charts gallery - Basics.srex", name="Charts from System", last="", isreport=true, right=1}); 
+    }
+
+    if (user.FolderDetail.folder.path == @"\") {
+        user.FolderDetail.files.RemoveAll(i =&gt; i.path != @"\Samples\04-Charts gallery - Basics.srex"); 
+    }
+}
+</FolderDetailScript>
+      <Weight>1</Weight>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>8f1ec42389ee42758af45364ebbaa4e5</GUID>
+      <Name>Group (Menu)</Name>
+      <Folders>
+        <SecurityFolder>
+          <ManageFolder>false</ManageFolder>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <ShowFoldersView>false</ShowFoldersView>
+      <MenuScript>@{
+    SecurityUser user = Model;
+    //Full documentation at https://sealreport.org/Help/Index.html
+    //user.ScriptNumber is a number incremented if several scripts are executed
+
+    //Sample to define a menu
+    var reports = user.WebMenu.reports;
+    reports.Clear();
+    reports.Add(new SWIMenuItem() { path = @"\Samples\04-Charts gallery - Basics.srex", viewGUID = null, outputGUID = null, name = "View Charts" });
+    // subMenu
+    var subMenu = new SWIMenuItem() { name = "A SubMenu" };
+    subMenu.items.Add(new SWIMenuItem() { path = @"\Search - Orders.srex", viewGUID = null, outputGUID = null, name = "Search" });
+    reports.Add(subMenu);
+    
+    //Clear recent reports
+    user.WebMenu.recentreports.Clear();
+}
+</MenuScript>
+      <Weight>1</Weight>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>65b247d5ca804ef688e311e50f6da59a</GUID>
+      <Name>Group (Startup Report)</Name>
+      <Weight>10</Weight>
+      <OnStartup>ExecuteReport</OnStartup>
+      <StartupReport>/Samples/40-Startup Report.srex</StartupReport>
+      <StartupReportName>Starting...</StartupReportName>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>3a5eeb4518ef46bf9f28fa514a3fd309</GUID>
+      <Name>Group (Startup one Folder)</Name>
+      <Folders>
+        <SecurityFolder>
+          <Path>\Samples</Path>
+          <UseSubFolders>false</UseSubFolders>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <Weight>10</Weight>
+      <Culture />
+      <OnStartup>ExecuteReport</OnStartup>
+      <StartupReport>/Samples/41-Startup Folder.srex</StartupReport>
+      <StartupReportName>Starting...</StartupReportName>
+      <ExecutionMode>AlwaysNewWindow</ExecutionMode>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>9bd43102dc1d499fba5bffddb9dc8cc9</GUID>
+      <Name>Group System Tests</Name>
+      <Folders>
+        <SecurityFolder>
+          <UseSubFolders>false</UseSubFolders>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\Samples</Path>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System</Path>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System\Tests</Path>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System\Tests\Pattern</Path>
+          <FolderRight>None</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\System\Tests\Reports</Path>
+          <FolderRight>None</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <ReportCodeLevel>Sql</ReportCodeLevel>
+      <Weight>1</Weight>
+      <AgentGUIDs>
+        <string>c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f</string>
+        <string>a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d</string>
+        <string>b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e</string>
+        <string>d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f81</string>
+      </AgentGUIDs>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>1ee675a360d946a7a1243c43cbb96f10</GUID>
+      <Name>Group Data Analyst Tests</Name>
+      <Folders>
+        <SecurityFolder>
+          <UseSubFolders>false</UseSubFolders>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+        <SecurityFolder>
+          <Path>\Samples</Path>
+          <FolderRight>Execute</FolderRight>
+        </SecurityFolder>
+      </Folders>
+      <ReportCodeLevel>Sql</ReportCodeLevel>
+      <DataSourceGUIDs>
+        <string>1f7b6741-c62f-4903-90ed-2fe3229190a7</string>
+        <string>52833575-11ae-4b7d-8b5e-0f9b29d1267a</string>
+      </DataSourceGUIDs>
+      <OutputDeviceGUIDs>
+        <string>c428a6ba-061b-4a47-b9bc-f3f02442ab4b</string>
+        <string>d84b6d14-cab2-4d90-b9e1-2cf65f471441</string>
+      </OutputDeviceGUIDs>
+      <Weight>1</Weight>
+      <AgentGUIDs>
+        <string>a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d</string>
+        <string>c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f</string>
+      </AgentGUIDs>
+    </SecurityGroup>
+    <SecurityGroup>
+      <GUID>3a18fd3194404b53a7cfa61c44168fcb</GUID>
+      <Name>Group Designer</Name>
+      <Folders>
+        <SecurityFolder />
+      </Folders>
+      <PersFolderRight>Reports</PersFolderRight>
+      <ReportCodeLevel>Scripts</ReportCodeLevel>
+      <Weight>1</Weight>
+      <AgentGUIDs>
+        <string>a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d</string>
+        <string>b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e</string>
+        <string>c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f</string>
+      </AgentGUIDs>
+    </SecurityGroup>
+  </Groups>
+  <Logins>
+    <SecurityLogin>
+      <GUID>0d3e5c2a9b7f4e18a6c1d2e3f4a5b6c7</GUID>
+      <Id>dev</Id>
+      <Password>+0+XYCrlOt6ADfhexhj2rg28OPBIXZcUzDkLURnYQ/c=</Password>
+      <Name>Developer</Name>
+      <GroupIds>
+        <string>13d763a0d8514f9fbb18e4459694fedc</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>a24f9727f9d944e6b1947cc59079cd49</GUID>
+      <Id>ex</Id>
+      <Password>sYKvHw8IOWBXSlFU6qkFnpH6A6vR02MX96jl9QFhMFA=</Password>
+      <Name />
+      <Email>ex@dummy.com</Email>
+      <Phone />
+      <GroupIds>
+        <string>01cf571d32a84145adf20aaa28f40449</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>a92637f208c648c1a88d1ad4513de570</GUID>
+      <Id>exo</Id>
+      <Password>DjQEokCcFs8BYYCJNNP8d8/AyZASLBYVN9NbZ7A77AM=</Password>
+      <GroupIds>
+        <string>51f6208dd37d499fa92018f09ff33b62</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>a6331576024d4f9b9ea4a971901bf2a3</GUID>
+      <Id>sc</Id>
+      <Password>o08w2ec10PBY9ry8ZjdIutgE+oQIONrNXflIb8tqBK4=</Password>
+      <GroupIds>
+        <string>7e4087e0b39b4052a7b8534dff408f79</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>613353d2ea90436cbf42420b59915732</GUID>
+      <Id>ed</Id>
+      <Password>P8IgYSuK3VxFHW7Jw5kN2/77Syt7baOATREXKAgkUmE=</Password>
+      <GroupIds>
+        <string>3a18fd3194404b53a7cfa61c44168fcb</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>7c6baa5070fb41828a7dc06f6647f521</GUID>
+      <Id>sc1</Id>
+      <Password>pP9lEDHGQBHo1W4Nc9SWAADHT++fGIHQkV5tMo+fboM=</Password>
+      <GroupIds>
+        <string>ca96ea5fc1bc4caea2169f7e17f92143</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>2eed96526daa4e42b6e3c0dd77de1a3e</GUID>
+      <Id>sc2</Id>
+      <Password>SZwuoG5vEpEWgnnM/g56o+TZnyz77P42VzaQCMvMEWU=</Password>
+      <GroupIds>
+        <string>59013989fbfc4b09a7d5a2d9c7937df4</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>e9bee3484fe64506a3b5462522fc61ba</GUID>
+      <Id>menu</Id>
+      <Password>eybbMk9+pnU9fvpyOqid7xS5TIFJCWQh4xoyYSjFNvc=</Password>
+      <GroupIds>
+        <string>8f1ec42389ee42758af45364ebbaa4e5</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>78af79441eaf438ba0991800cbc54e53</GUID>
+      <Id>startup</Id>
+      <Password>2v2vwLDXMLjH9VqfB231JJBxb9BH8hJuMyrrEe9qEfU=</Password>
+      <GroupIds>
+        <string>65b247d5ca804ef688e311e50f6da59a</string>
+      </GroupIds>
+    </SecurityLogin>
+    <SecurityLogin>
+      <GUID>cbab679feca645f5bf10bf08aa9607db</GUID>
+      <Id>startupfolder</Id>
+      <Password>epqVXebVd3V37EwkPryxWrgI1E6UIX/m/hsWMl/Kvzk=</Password>
+      <GroupIds>
+        <string>3a5eeb4518ef46bf9f28fa514a3fd309</string>
+      </GroupIds>
+    </SecurityLogin>
+  </Logins>
+</SealSecurity>

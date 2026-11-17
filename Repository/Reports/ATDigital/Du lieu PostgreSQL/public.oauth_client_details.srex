@@ -1,0 +1,419 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>ba9ddaef-82ed-0d95-d426-80943e9e0e96</GUID>
+  <DisplayName>public.oauth_client_details</DisplayName>
+  <ViewGUID>47d23621-ad7d-6284-8f3e-f2c0b802cfa7</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>cb46c85b-c17b-64f0-0a51-39d125722d4a</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>dbfb6595-9ee1-a946-73b7-c5b3179570c5</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>050dbfaf-522a-7df2-cd59-acdf73a06740</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>ece50514-189c-5eb3-9265-4be788515e2d</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3ecfd6fa-affa-96e4-99dd-5cfa0778a9b7</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>3586abbe-ca77-0f69-9e91-152fa37c9ead</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."oauth_client_details"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>050dbfaf-522a-7df2-cd59-acdf73a06740</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3ecfd6fa-affa-96e4-99dd-5cfa0778a9b7</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>0a185617-7f3d-bcec-bbe3-c83733f9f231</GUID>
+      <Name>oauth_client_details</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>b50759f1-ef49-059d-251d-36033999c716</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>20f6f9fd-6dd4-60f4-f303-c24fb85a9449</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>6ba562d0-8647-3eb1-fd8c-abc6ad726633</GUID>
+          <Name>client_id</Name>
+          <DisplayName>client_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>fd21dc0d-5d24-b6ad-2c1f-8fdf86714f09</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c87f7e74-f30f-a4bb-ec99-83307519891b</GUID>
+          <Name>resource_ids</Name>
+          <DisplayName>resource_ids</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>c3b76c30-cfde-2ce8-38dd-2b967763e163</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>70c5bc75-7cb4-0061-9f21-638e1fb028a3</GUID>
+          <Name>client_secret</Name>
+          <DisplayName>client_secret</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9efaa96b-561f-5551-eeab-a65fb4681f4e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>5eb48eba-c756-b1c8-a2cc-051183c473eb</GUID>
+          <Name>scope</Name>
+          <DisplayName>scope</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>df41ff90-9558-3b7e-f503-68cffa92da5b</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>2119dc5f-9343-25fe-2caf-59427a4effd2</GUID>
+          <Name>authorized_grant_types</Name>
+          <DisplayName>authorized_grant_types</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>59aa5b02-1a04-bc7f-1c47-ee8a78f3b9d5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4a9e1628-c93f-5c80-35c4-81899ca400a0</GUID>
+          <Name>web_server_redirect_uri</Name>
+          <DisplayName>web_server_redirect_uri</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>1aeb63e5-7899-d192-e703-476c0feae4dd</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>be6c6334-99b9-c7ca-8849-689b69aba280</GUID>
+          <Name>authorities</Name>
+          <DisplayName>authorities</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9c0b5693-a42b-0dfa-9c16-a5895f935b6b</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4fa7310a-3de8-cbb0-bf9d-8fb5634555c8</GUID>
+          <Name>access_token_validity</Name>
+          <DisplayName>access_token_validity</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>89e680b4-c296-81e2-3c25-0ebaababfd2a</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>d2907b67-1d5f-bd4b-56ea-88badec88850</GUID>
+          <Name>refresh_token_validity</Name>
+          <DisplayName>refresh_token_validity</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>7fd757c2-7343-9b72-978f-93aad8546651</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>18edc53e-6f40-6b75-fd25-819db710c773</GUID>
+          <Name>additional_information</Name>
+          <DisplayName>additional_information</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>fd5c466e-2004-f297-22a0-abafa8713a3f</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>71534c24-31ac-8368-4c6a-c13de63a98bd</GUID>
+          <Name>autoapprove</Name>
+          <DisplayName>autoapprove</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>075f2865-67f7-6375-f6c3-0b604c38e9a2</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>6c46bd92-ccd1-32f4-8f7c-e490f6c7271d</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."client_id"::text AS "client_id",
+  t."resource_ids"::text AS "resource_ids",
+  CASE WHEN t."client_secret" IS NULL THEN NULL ELSE '[DA AN]' END AS "client_secret",
+  t."scope"::text AS "scope",
+  t."authorized_grant_types"::text AS "authorized_grant_types",
+  t."web_server_redirect_uri"::text AS "web_server_redirect_uri",
+  t."authorities"::text AS "authorities",
+  t."access_token_validity"::text AS "access_token_validity",
+  t."refresh_token_validity"::text AS "refresh_token_validity",
+  CASE WHEN t."additional_information" IS NULL THEN NULL ELSE '[DA AN]' END AS "additional_information",
+  t."autoapprove"::text AS "autoapprove"
+FROM "public"."oauth_client_details" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."client_id"::text, t."resource_ids"::text, t."scope"::text, t."authorized_grant_types"::text, t."web_server_redirect_uri"::text, t."authorities"::text, t."access_token_validity"::text, t."refresh_token_validity"::text, t."autoapprove"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>20f6f9fd-6dd4-60f4-f303-c24fb85a9449</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>fd21dc0d-5d24-b6ad-2c1f-8fdf86714f09</GUID>
+            <Name>client_id</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>client_id</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c3b76c30-cfde-2ce8-38dd-2b967763e163</GUID>
+            <Name>resource_ids</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>resource_ids</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9efaa96b-561f-5551-eeab-a65fb4681f4e</GUID>
+            <Name>client_secret</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>client_secret</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>df41ff90-9558-3b7e-f503-68cffa92da5b</GUID>
+            <Name>scope</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>scope</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>59aa5b02-1a04-bc7f-1c47-ee8a78f3b9d5</GUID>
+            <Name>authorized_grant_types</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>authorized_grant_types</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>1aeb63e5-7899-d192-e703-476c0feae4dd</GUID>
+            <Name>web_server_redirect_uri</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>web_server_redirect_uri</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9c0b5693-a42b-0dfa-9c16-a5895f935b6b</GUID>
+            <Name>authorities</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>authorities</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>89e680b4-c296-81e2-3c25-0ebaababfd2a</GUID>
+            <Name>access_token_validity</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>access_token_validity</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>7fd757c2-7343-9b72-978f-93aad8546651</GUID>
+            <Name>refresh_token_validity</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>refresh_token_validity</DisplayName>
+            <DisplayOrder>10</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>fd5c466e-2004-f297-22a0-abafa8713a3f</GUID>
+            <Name>additional_information</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>additional_information</DisplayName>
+            <DisplayOrder>11</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>075f2865-67f7-6375-f6c3-0b604c38e9a2</GUID>
+            <Name>autoapprove</Name>
+            <Type>Text</Type>
+            <Category>oauth_client_details</Category>
+            <DisplayName>autoapprove</DisplayName>
+            <DisplayOrder>12</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>9282b002-d08e-a756-61ff-ea9db7caee87</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>4a96aa2c-475a-0f6b-a37a-275b76e819a0</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>d488905c-033e-5f95-7d5f-6279a46c402f</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>47d23621-ad7d-6284-8f3e-f2c0b802cfa7</GUID>
+      <Name>public.oauth_client_details</Name>
+      <Views>
+        <ReportView>
+          <GUID>3092e0b6-80e0-e533-9411-28a19c7e83c2</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>ea5d7c79-6c9c-3b59-41eb-7e41ec2c821f</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>cb46c85b-c17b-64f0-0a51-39d125722d4a</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>51879302-5ea4-2f0c-a821-1f32c747f4aa</GUID>
+          <Name>oauth_client_details</Name>
+          <Views>
+            <ReportView>
+              <GUID>b335a221-153e-7840-276f-b57bd1622858</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>0a185617-7f3d-bcec-bbe3-c83733f9f231</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

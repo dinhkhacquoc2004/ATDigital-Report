@@ -1,0 +1,365 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>8efa05bc-fcc1-4330-137a-c5f24f776127</GUID>
+  <DisplayName>public.activity_record_ticket</DisplayName>
+  <ViewGUID>6e60b6c8-fc2a-5a7b-aa5f-b8862541894c</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>283b7961-6fc3-a299-bd0a-2f62ffead281</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>082920e2-fb38-f2ba-b3a2-d89dbd74e654</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>33155efb-40ec-ceed-5165-8e1f7e2af1b9</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>b999ec3d-4ff4-cefe-28b1-882c5334ae70</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>03e32f95-1092-022e-ed06-7de67016341b</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>92b5cf01-1c55-cdab-7518-30aa9e8084d4</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."activity_record_ticket"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>33155efb-40ec-ceed-5165-8e1f7e2af1b9</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>03e32f95-1092-022e-ed06-7de67016341b</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>1f18eae9-5ec2-4181-66b1-3f88d0c11fb9</GUID>
+      <Name>activity_record_ticket</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>77b29caf-57ec-b031-9714-ebf2bc08da49</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>fe1c885d-76dc-798f-d623-8975fb8faebc</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>1dd8a158-2a54-faac-d2cc-49faba6a7b2d</GUID>
+          <Name>mrid</Name>
+          <DisplayName>mrid</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>6352cbc8-1f4b-00af-4448-d4720737c412</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>42b4dfe4-8132-f924-7594-bcc568b07b45</GUID>
+          <Name>ticket_id</Name>
+          <DisplayName>ticket_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>c841d8c7-35ab-a7ca-3b2c-6292443f5b75</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>3696b326-e6ec-a743-9450-49ca92c07e6e</GUID>
+          <Name>ticket_status</Name>
+          <DisplayName>ticket_status</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9c01dc67-4149-9686-ec28-a591c53f8b31</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>49b39862-eaf8-f9c2-25cd-f79274fe8bac</GUID>
+          <Name>ticket_severity</Name>
+          <DisplayName>ticket_severity</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>7faaad98-9bee-1582-741e-63c88a3b00a7</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a5c83b49-10e6-e503-97ef-cb4cb9638a4e</GUID>
+          <Name>repair_location</Name>
+          <DisplayName>repair_location</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9ed674b0-590d-62a7-31c4-410f6c327979</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>7d56c729-e33a-0d4a-be56-d982574e064a</GUID>
+          <Name>action_note</Name>
+          <DisplayName>action_note</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>f0032637-ee63-5ba0-8879-dacf865d406d</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a1ae4a08-5626-8441-9e94-a80b330f7d24</GUID>
+          <Name>created_by</Name>
+          <DisplayName>created_by</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>deca0fa1-1a52-f93a-0bb8-ad0270cb6689</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>1e2315a7-91df-4dcd-27ef-b4fa9cf56716</GUID>
+          <Name>updated_at</Name>
+          <DisplayName>updated_at</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>09db4e23-5dc4-90d9-604a-6b1d14d7664c</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>01197e39-dd81-3361-0913-65682c17aa77</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."mrid"::text AS "mrid",
+  t."ticket_id"::text AS "ticket_id",
+  t."ticket_status"::text AS "ticket_status",
+  t."ticket_severity"::text AS "ticket_severity",
+  t."repair_location"::text AS "repair_location",
+  t."action_note"::text AS "action_note",
+  t."created_by"::text AS "created_by",
+  t."updated_at"::text AS "updated_at"
+FROM "public"."activity_record_ticket" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."mrid"::text, t."ticket_id"::text, t."ticket_status"::text, t."ticket_severity"::text, t."repair_location"::text, t."action_note"::text, t."created_by"::text, t."updated_at"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>fe1c885d-76dc-798f-d623-8975fb8faebc</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6352cbc8-1f4b-00af-4448-d4720737c412</GUID>
+            <Name>mrid</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>mrid</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c841d8c7-35ab-a7ca-3b2c-6292443f5b75</GUID>
+            <Name>ticket_id</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>ticket_id</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9c01dc67-4149-9686-ec28-a591c53f8b31</GUID>
+            <Name>ticket_status</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>ticket_status</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>7faaad98-9bee-1582-741e-63c88a3b00a7</GUID>
+            <Name>ticket_severity</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>ticket_severity</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9ed674b0-590d-62a7-31c4-410f6c327979</GUID>
+            <Name>repair_location</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>repair_location</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f0032637-ee63-5ba0-8879-dacf865d406d</GUID>
+            <Name>action_note</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>action_note</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>deca0fa1-1a52-f93a-0bb8-ad0270cb6689</GUID>
+            <Name>created_by</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>created_by</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>09db4e23-5dc4-90d9-604a-6b1d14d7664c</GUID>
+            <Name>updated_at</Name>
+            <Type>Text</Type>
+            <Category>activity_record_ticket</Category>
+            <DisplayName>updated_at</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>0f296b97-60b9-eab9-2967-c8afba4e9bea</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>5f1bbd71-fa38-1013-7cfd-ded03619ca9d</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>2c9a1635-d801-2d9b-3b8f-ccae1dad0289</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>6e60b6c8-fc2a-5a7b-aa5f-b8862541894c</GUID>
+      <Name>public.activity_record_ticket</Name>
+      <Views>
+        <ReportView>
+          <GUID>2aec32d0-50fe-c4f9-1884-9280543d4309</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>56e5887f-14e4-6787-f6a6-791d532ca496</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>283b7961-6fc3-a299-bd0a-2f62ffead281</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>0c587b4e-6140-816e-099e-6481ec0a0af3</GUID>
+          <Name>activity_record_ticket</Name>
+          <Views>
+            <ReportView>
+              <GUID>4e02adab-5b7f-e2eb-8acb-22f1a7d791a3</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>1f18eae9-5ec2-4181-66b1-3f88d0c11fb9</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

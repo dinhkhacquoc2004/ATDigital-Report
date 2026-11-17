@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!LICENSE
+!THIRD-PARTY-NOTICES.md
+!Projects/
+!Projects/global.json
+!Projects/SealLibrary/
+!Projects/SealLibrary/**
+!Projects/SealLibraryWin/
+!Projects/SealLibraryWin/**
+!Projects/SealWebServer/
+!Projects/SealWebServer/**
+**/bin
+**/obj

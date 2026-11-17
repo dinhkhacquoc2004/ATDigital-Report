@@ -1,0 +1,120 @@
+﻿@using Seal.Model
+@using Seal.Helpers
+@{
+    WebMainModel model = Model as WebMainModel;
+    Repository repository = model.Repository;
+}
+<script type="text/javascript">
+    var menuStyle = "";
+</script>
+<style>
+    /* Bootstrap 5: the Seal Web Interface reveals navbar groups with jQuery .show(),
+       which sets inline "display: block" on the navbar-nav <ul>, overriding BS5 flex so
+       the <li> icons stack vertically (some li also carry .d-flex / .d-sm-block !important
+       utilities, so forcing the <li> display is not enough). Force the shown <ul> back to a
+       horizontal flex row; every <li> then becomes a flex item in one row.
+       Inlined here so it is always served fresh, immune to the CSS file cache. */
+    #bar_top .navbar-nav.navbar-right[style*="display: block"] {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+    }
+    /* Darker background for the Favorites/Recents section labels (reports menu + AI
+       chat dropdown). Inlined here so it overrides the cached sealweb.css regardless
+       of file cache. */
+    #menu-main li.menu-fav-label,
+    .ai-panel-dropdown-label {
+        background: #e6e6e6 !important;
+        color: #333 !important;
+    }
+</style>
+
+<nav id="bar_top" class="navbar navbar-expand-md navbar-dark bg-dark fixed-top" style="transition:top 0.3s;">
+    <div class="container-fluid">
+        <!-- LEFT (always visible, also in mobile mode): brand, reports menu + contextual breadcrumb.
+             flex:1 1 0 + flex-nowrap: the group shrinks (name truncates) instead of wrapping the bar
+             to a second row on small screens -->
+        <div class="d-flex flex-nowrap align-items-center" style="flex:1 1 0; min-width:0;">
+            <a id="brand-id" class="navbar-brand d-none d-sm-flex align-items-center gap-2" href="#">
+                <img class="atdigital-logo" src="@Url.Content("~/img/atdigital-logo.svg")" width="28" height="28" alt="" />
+                @repository.Configuration.WebProductName
+            </a>
+            <ul class="navbar-nav flex-row align-items-center" style="min-width:0;">
+                <li class="nav-item dropdown">
+                    <a id="menu-main-button" href="#" class="nav-link p-0" data-bs-toggle="dropdown" title="@repository.TranslateWeb("Reports menu")">
+                        <span class="btn btn-sm btn-primary"><span class="fa-solid fa-bars" aria-hidden="true"></span></span>
+                    </a>
+                    <ul id="menu-main" class="dropdown-menu position-absolute">
+                    </ul>
+                </li>
+                <li class="nav-item" style="min-width:0;"><a id="nav_button" href="#" class="nav-link text-truncate"></a></li>
+                <li class="nav-item d-flex align-items-center"><span id="nav_badge" class="badge d-none">@repository.TranslateReport("Nav")</span></li>
+            </ul>
+        </div>
+        <!-- Collapsible on mobile (order-last drops the expanded menu below the bar;
+             on desktop it sits between the report name and the action buttons) -->
+        <div id="navbar" class="collapse navbar-collapse order-last order-md-1 justify-content-md-end">
+            <!-- CONTEXT (folder view): refresh / manage folders, then search -->
+            <ul class="navbar-nav navbar-right align-items-center">
+                <li class="nav-item folderview"><a id="refresh-nav-item" style="font-size:20px" class="nav-link navbar-white" title="@repository.TranslateWeb("Refresh")"><i class="fa-solid fa-arrows-rotate"></i></a></li>
+                <li class="nav-item folderview" style="display:none;" title="@repository.TranslateWeb("Manage Folders")"><a id="folders-nav-item" style="font-size:20px" class="nav-link navbar-white"><i class="fa-solid fa-folder-open"></i></a></li>
+            </ul>
+            <!-- NOTE: no "d-flex" here — it is display:flex !important and would override the
+                 jQuery .hide() (inline display:none) used to hide .folderview in report view,
+                 leaving the search box visible while a report is executed in the main window. -->
+            <form class="folderview navbar-right me-2" style="display:none;">
+                <div class="input-group">
+                    <input id="search-pattern" type="text" class="form-control form-control-sm" style="width:120px" placeholder="@repository.TranslateWeb("Search")" />
+                    <button id="search-nav-item" type="button" class="btn btn-sm btn-success"><span class="fa-solid fa-magnifying-glass"></span></button>
+                </div>
+            </form>
+            <!-- CONTEXT: report tabs (report view) -->
+            <ul class="navbar-nav navbar-right align-items-center" role="tablist">
+                <li class="nav-item"><a id="report_button" class="nav-link sr_tab reportview" data-bs-toggle="tab" href="#report_div">@repository.TranslateReport("Report")</a></li>
+                <li class="nav-item"><a id="information_button" class="nav-link sr_tab reportview" data-bs-toggle="tab" href="#information_div">@repository.TranslateReport("Information")</a></li>
+                <li class="nav-item"><a id="message_button" class="nav-link sr_tab reportview" data-bs-toggle="tab" href="#message_div">@repository.TranslateReport("Messages")</a></li>
+                <li id="results_menu" class="nav-item dropdown reportview">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">
+                        @repository.TranslateReport("Results")
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a id="ResultOptions" class="dropdown-item" href="#">@repository.TranslateReport("Options")...</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        @foreach (var format in repository.ResultAllowedFormats)
+                        {
+                            <li><a id="ViewResult" format="@format" class="dropdown-item result_item" href="#">@repository.TranslateReport("View " + Helper.GetEnumDescription(typeof(ReportFormat), format) + " Result")</a></li>
+                        }
+                    </ul>
+                </li>
+            </ul>
+            <!-- Account / utility cluster -->
+            <ul id="navbar-right-menu" class="navbar-nav navbar-right align-items-center">
+                <li class="nav-item"><a id="webschedules-nav-item" class="nav-link navbar-white d-none" style="font-size:20px" title="@repository.TranslateWeb("My schedules")"><i class="fa-solid fa-calendar-days"></i></a></li>
+                <li class="nav-item"><a id="profile-nav-item" class="nav-link navbar-white" style="font-size:20px" title="@repository.TranslateWeb("Profile")"><i class="fa-solid fa-user"></i></a></li>
+                @if (!string.IsNullOrEmpty(repository.Configuration.WebHelpLink))
+                {
+                        <li class="nav-item"><a href="@(repository.WebHelpFilePath != null ? Url.Action("SWIViewHelpFile", "Home") : repository.Configuration.WebHelpLink)" target="_blank" class="nav-link navbar-white" style="font-size:20px" title="@repository.TranslateWeb("Information")"><i class="fa-solid fa-circle-info"></i></a></li>
+                }
+                <li class="nav-item"><a id="login-nav-item" class="nav-link navbar-white" style="font-size:20px" title="@repository.TranslateWeb("Login")"><i class="fa-solid fa-right-to-bracket"></i></a></li>
+                <li class="nav-item"><a id="disconnect-nav-item"class="nav-link navbar-white" style="font-size:20px" title="@repository.TranslateWeb("Disconnect")"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+            </ul>
+        </div><!--/.nav-collapse -->
+        <!-- RIGHT (always visible, also in mobile mode): report actions (report view) + menu toggler -->
+        <div class="d-flex flex-nowrap align-items-center order-md-2">
+            <button id="restrictions_button" type="button" class="btn btn-info reportview navbar-right me-2" title="@repository.TranslateReport("Show Restrictions")" data-show-title="@repository.TranslateReport("Show Restrictions")" data-hide-title="@repository.TranslateReport("Hide Restrictions")">
+                <span class="fa-solid fa-filter"></span>
+            </button>
+            <button id="reset_restrictions_button" type="button" class="btn btn-info reportview navbar-right me-2" title="@repository.TranslateReport("Reset restrictions")">
+                <span class="fa-solid fa-rotate-left"></span>
+            </button>
+            <button id="execute_button" class="btn btn-success reportview navbar-right me-2">@repository.TranslateReport("Execute")</button>
+            <button id="reload-nav-item" class="btn btn-primary reportview navbar-right me-2" title="@repository.TranslateWeb("Reload and execute")">
+                <span class="fa-solid fa-play"></span>
+            </button>
+            <!-- Toggler for the collapsible menu (mobile mode only) -->
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar" aria-expanded="false" aria-controls="navbar" aria-label="@repository.TranslateWeb("Toggle navigation")">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </div><!--/.container-fluid -->
+</nav>

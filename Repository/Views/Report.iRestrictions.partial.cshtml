@@ -1,0 +1,15 @@
+﻿@using Seal.Model
+@{
+    ReportView view = Model;
+}
+
+<form id="header_form" method="post" execguid="@view.Report.ExecutionGUID" action="">
+    <input type="hidden" name="execution_guid" id="execution_guid" value="@view.Report.ExecutionGUID" />
+    <input type="hidden" name="navigation_id" id="navigation_id" value="" />
+    <input type="hidden" name="navigation_target" id="navigation_target" value="" />
+    <input type="hidden" name="navigation_parameters" id="navigation_parameters" value="" />
+    <input type="hidden" name="navigation_result" id="navigation_result" value="" />
+    <input type="hidden" name="id_load" id="id_load" value="" />
+
+    @Include(view.GetPartialTemplateKey("Restrictions.iShared", view), view)
+</form>

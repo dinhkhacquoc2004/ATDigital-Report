@@ -1,0 +1,347 @@
+﻿@using Seal.Model
+@using Seal.Helpers
+@{
+    ReportView view = Model;
+    Report report = view.Report;
+    Repository repository = report.Repository;
+}
+
+<script type="text/javascript">
+
+    //show one tab pane (report view, information or messages) and highlight its tab button (Bootstrap 5: active on the nav-link)
+    function processShowTab(buttonId, paneId) {
+        $("#report_button,#information_button,#message_button").removeClass("active");
+        $("#@(view.ViewId)_div,#information_div,#message_div").removeClass("active show");
+        $(buttonId).addClass("active");
+        $(paneId).addClass("active show");
+    }
+
+    function processShowMsgDuringExec() {
+        var showMsgDuringExec = @Helper.ToJS(view.GetValue("messages_mode") == "enabledshownexec");
+        if (showMsgDuringExec) processShowTab("#message_button", "#message_div");
+    }
+
+    function processOpenMessagesInNewWindow() {
+        var myWindow = window.open('');
+        myWindow.document.write("<head><title>" + '@Raw(Helper.ToJS(report.Translate("Messages")))' + "</title></head><div id='messages'>" + $("#execution_messages").html() + "<div>");
+    }
+
+    function processSubmitViewParameter(parameterName, parameterValue, viewId, resultOptions) {
+        if (!viewId) viewId = '@view.ViewId';
+        resultOptions = resultOptions === true;
+        if (_urlPrefix != "") {
+            $.post(_urlPrefix + "ActionUpdateViewParameter", { execution_guid: _executionGUID, parameter_view_id: viewId, parameter_view_name: parameterName, parameter_view_value: parameterValue, result_options: resultOptions });
+        }
+        else {
+            window.chrome.webview.hostObjects.sync.dotnet.UpdateViewParameter(viewId, parameterName, String(parameterValue), resultOptions);
+        }
+    }
+
+    function processInitProgressBar() {
+        //Only the messages of the report: not the ones of the dialogs of the Web Report Server page (e.g. login error)
+        $(".alert-danger").not(".modal .alert-danger").addClass('d-none').html("");
+
+        $("#execute_button").text('@Raw(Helper.ToJS(report.Translate("Cancel")))');
+        $("#execute_button").removeClass("btn-success").addClass("btn-warning");
+
+        $("#progress_panel").removeClass('d-none');
+        $(".progress").removeClass('d-none');
+        setProgressBarMessage("#progress_bar_tasks", 0, "", "bg-primary");
+        setProgressBarMessage("#progress_bar_models", 0, "", "bg-info");
+        setProgressBarMessage("#progress_bar", 0, '@Raw(Helper.ToJS(report.Translate("Starting execution...")))', "bg-success");
+    }
+
+    function processReportViews() {
+            var showMessages = @Helper.ToJS(report.ShowExecutionMessages);
+            var showInformation = @Helper.ToJS(!report.ShowExecutionMessages && view.GetValue("information_mode") == "enabledshown");
+
+            if (showMessages) processShowTab("#message_button", "#message_div");
+            else if (showInformation) processShowTab("#information_button", "#information_div");
+            else processShowTab("#report_button", "#@(view.ViewId)_div");
+        }
+
+        function processReportExecuted() {
+            $("#nav_button").html('@Raw(Helper.ToJS(report.ExecutionName))');
+            $("#execute_button").html('@Raw(Helper.ToJS(report.Translate("Execute")))');
+            $("#execute_button").removeClass("btn-warning").addClass("btn-success");
+
+            processReportViews();
+        }
+
+        function processInitDateTimePicker(parent) {
+            //Date Picker (Flatpickr). Initialized on the input-group wrapper in wrap mode (the input carries
+            //data-input, the calendar button carries data-toggle). Flatpickr fires a native "change" event on
+            //the input, which the existing .form-control / input.trigger change handlers already process.
+            if (typeof flatpickr === "undefined") return;
+            var sel = (parent || "");
+            var locale = (flatpickr.l10ns && flatpickr.l10ns['@view.CultureInfo.TwoLetterISOLanguageName']) ? '@view.CultureInfo.TwoLetterISOLanguageName' : "default";
+            document.querySelectorAll(sel + ".datepicker_datetime, " + sel + ".datepicker_date").forEach(function (el) {
+                if (el._flatpickr) return; //already initialized
+                var isDateTime = el.classList.contains("datepicker_datetime");
+                var fmt = isDateTime ? flatpickrDateTimeFormat : flatpickrDateFormat;
+                flatpickr(el, {
+                    wrap: true,
+                    allowInput: true,
+                    dateFormat: fmt,
+                    enableTime: isDateTime,
+                    enableSeconds: isDateTime && (fmt.indexOf('S') !== -1 || fmt.indexOf('s') !== -1),
+                    time_24hr: fmt.indexOf('K') === -1,
+                    locale: locale
+                });
+            });
+        }
+
+        function processInitExecution() {
+            mainInit();
+            initRestrictions("#report_body_container");
+            initWidgetsRestrictions("#report_body_container");
+
+            var refreshRate = @view.GetNumericValue("refresh_rate");
+            if (!_executionTimer && refreshRate > 0) _refreshTimer = setInterval(function () { executeReport(); }, refreshRate * 1000);
+            initMessageMenu();
+            scrollMessages(_printLayout);
+
+            //Buttons
+            $("#report_button").attr("href", "#@(view.ViewId)_div");
+            $("#report_body_container").css("display", "block");
+
+            //Execute if force execution or no restriction
+            var hasRestrictions = @Helper.ToJS(report.HasRestrictions);
+            var forceExecution = @Helper.ToJS(view.GetBoolValue(Parameter.ForceExecutionParameter));
+            if ((forceExecution || !hasRestrictions) && !@Helper.ToJS(report.IsExecuting) && !@Helper.ToJS(report.Cancel)) {
+                executeReport();
+            }
+            else $("#nav_button").html('@Raw(Helper.ToJS(report.ExecutionName))');
+        }
+</script>
+
+<script type="text/javascript">
+        //globals
+        var _generateHTMLDisplay =  @Helper.ToJS(report.GenerateHTMLDisplay);
+        var _urlPrefix = "@report.WebUrl";
+        var _executionGUID = "@report.ExecutionGUID";
+        var _hasNavigation = @Helper.ToJS(report.HasNavigation && (report.IsNavigating || report.GenerateHTMLDisplay));/*SRKW do not modify*/
+        var _printLayout = @Helper.ToJS(report.PrintLayout);
+        var _reportStandalone = @Helper.ToJS(!report.OnlyBody);
+
+        //formats
+        var decimalSeparator = '@Raw(view.CultureInfo.NumberFormat.NumberDecimalSeparator)';
+        var shortDateFormat = '@Raw(repository.MomentJSShortDateFormat)';
+        var shortDateTimeFormat = '@Raw(repository.MomentJSShortDateTimeFormat)';
+        //Flatpickr uses its own format tokens (see Helper.ToFlatpickrFormat); the moment formats above stay for DataTables sorting.
+        var flatpickrDateFormat = '@Raw(repository.FlatpickrShortDateFormat)';
+        var flatpickrDateTimeFormat = '@Raw(repository.FlatpickrShortDateTimeFormat)';
+        var thousandSeparator = '@Raw(Helper.ToJS(view.CultureInfo.NumberFormat.NumberGroupSeparator))';
+        var currencySymbol = '@Raw(Helper.ToJS(view.CultureInfo.NumberFormat.CurrencySymbol))';
+
+        //d3 formatting
+        String.prototype.replaceAll = function (find, replace) {
+            var str = this;
+            return str.replace(new RegExp(find.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'g'), replace);
+        };
+        String.prototype.valueFormat = function (value) {
+            var str = this;
+            return str.replace('.', "_").replaceAll(',', thousandSeparator).replaceAll('$', currencySymbol).replace('_', decimalSeparator);
+        };
+        String.prototype.normalizeNumeric = function (valueStr) {
+            return parseFloat(this.replaceAll(',', '').replace(/\s+/g, ''));
+        };
+
+        $.fn.dataTable.moment(shortDateFormat);
+        $.fn.dataTable.moment(shortDateTimeFormat);
+        $.extend(true, $.fn.dataTable.defaults, {
+            responsive: {
+                details: {
+                    renderer: function (api, rowIdx, columns) {
+                        return dtRenderer(api, rowIdx, columns);
+                    }
+                }
+            },
+            columnDefs: [
+                { orderable: false, targets: ["firstcell"]},
+                {
+                    targets: "_all",
+                    createdCell: function (td, cellData, rowData, row, col) {
+                        dtCreatedCell(td, cellData, rowData, row, col);
+                    }
+                }
+            ],
+            language: {
+                decimal: decimalSeparator,
+                thousands: thousandSeparator,
+                processing: "@Raw(Helper.ToJS(report.Translate("Processing...")))",
+                lengthMenu: "@Raw(Helper.ToJS(report.Translate("Show _MENU_ rows")))",
+                zeroRecords: "@Raw(Helper.ToJS(report.Translate("No rows")))",
+                emptyTable: "@Raw(Helper.ToJS(report.Translate("No records")))",
+                info: "@Raw(Helper.ToJS(report.Translate("Showing _START_ to _END_ of _TOTAL_")))",
+                infoEmpty: "@Raw(Helper.ToJS(report.Translate("Showing 0 to 0 of 0")))",
+                infoFiltered: "@Raw(Helper.ToJS(report.Translate("(filtered from _MAX_)")))",
+                infoPostFix: "",
+                search: "@Raw(Helper.ToJS(report.Translate("Filter:")))",
+                paginate: {
+                    first: "|&lt;",
+                    previous: "&lt;&lt;",
+                    next: ">>",
+                    last: ">|"
+                },
+                lengthLabels: {
+                    '-1': "@Raw(Helper.ToJS(report.Translate("All")))"
+                }
+            },
+            pagingType: "full_numbers",
+            autoWidth: false,
+            stateSave: @Helper.ToJS(!string.IsNullOrEmpty(report.WebUrl)),
+            stateSaveCallback: function(settings,data) {
+                try {
+                    (settings.iStateDuration === -1 ? sessionStorage : localStorage).setItem(
+                        'DataTables_'+settings.sInstance+'_Result',
+                        JSON.stringify( data ));
+                } catch (e) {}
+            },
+            stateLoadCallback: function(settings) {
+                try {
+                    return JSON.parse(
+                        (settings.iStateDuration === -1 ? sessionStorage : localStorage).getItem(
+                            'DataTables_'+settings.sInstance+'_Result'
+                        ));
+                } catch (e) {}
+            }
+        });
+
+        //Menu buttons
+        if (@Helper.ToJS(report.HasRestrictions)) {
+            $("#restrictions_button").addClass("reportview").css("display","inline-block");
+            if (@Helper.ToJS(view.GetBoolValue("restriction_button"))) $("#execute_button").addClass("active");
+        }
+        else {
+            $("#restrictions_button").removeClass("reportview").css("display","none");
+        }
+
+        if (@Helper.ToJS(report.ExecutionPromptedRestrictions.Count > 0)) {
+            $("#reset_restrictions_button").addClass("reportview").css("display","inline-block");
+        }
+        else {
+            $("#reset_restrictions_button").removeClass("reportview").css("display","none");
+        }
+
+        //A Task report (a job) only shows the execution messages: hide the Report and Information tabs, keep Messages
+        if (@Helper.ToJS(view.GetValue("information_mode") != "disabled" && !report.PrintLayout && !report.IsTaskOnly)) {
+            $("#information_button").addClass("reportview").css("display","flex");
+        }
+        else {
+            $("#information_button").removeClass("reportview").css("display","none");
+        }
+
+        if (@Helper.ToJS((view.GetValue("messages_mode") != "disabled" || report.IsTaskOnly) && !report.PrintLayout)) {
+            $("#message_button").addClass("reportview").css("display","flex");
+        }
+        else {
+            $("#message_button").removeClass("reportview").css("display","none");
+        }
+
+        if (@Helper.ToJS(report.IsTaskOnly || (view.GetValue("information_mode") == "disabled" && view.GetValue("messages_mode") == "disabled"))) {
+            $("#report_button").removeClass("reportview").css("display", "none");
+        }
+        else {
+            $("#report_button").addClass("reportview").css("display","flex");
+        }
+
+        if (@Helper.ToJS(report.GenerateHTMLDisplay && view.GetBoolValue(Parameter.EnableResultsMenuParameter))) {
+            $("#results_menu").addClass("reportview").css("display", "flex");
+        }
+        else {
+            $("#results_menu").removeClass("reportview").css("display","none");
+        }
+
+        var execButtons = $("#execute_button,#reload-nav-item");
+        if (@Helper.ToJS(view.GetBoolValue("execute_button"))) {
+            execButtons.addClass("reportview").css("display","inline-block");
+        }
+        else {
+            execButtons.removeClass("reportview").css("display","none");
+        }
+
+        //enables controls if not standalone
+        if (typeof _main !== 'undefined') _main.enableControls();
+
+        $(document).ready(function () {
+            processInitExecution();
+            processReportViews();
+        });
+
+    @Raw(view.GetValue("additional_js"))
+</script>
+<style>
+    @Raw(view.GetValue("additional_css"))
+</style>
+
+<div id="report_body_container" class="container@(view.GetBoolValue("container_fluid") ? "-fluid" : "")" style="display:none;padding-top:65px;@(report.PrintLayout ? ("width:"+view.GetValue("print_body_width")) : "")">
+    @if (report.GenerateHTMLDisplay && !report.PrintLayout && view.GetValue("restrictions_position") == "right")
+    {
+        <div class="row">
+            <div id="content_div" class="col-md-@(12-view.GetNumericValue("restrictions_width"))" classori="col-md-@(12-view.GetNumericValue("restrictions_width"))">
+                @Include(view.GetPartialTemplateKey("Report.iContent", view), view)
+            </div>
+            <div id="restrictions_div" class="collapse @(view.GetBoolValue("restriction_button") ? "show": "") col-md-@view.GetNumericValue("restrictions_width")">
+                @Include(view.GetPartialTemplateKey("Report.iRestrictions", view), view)
+            </div>
+        </div>
+        @Include(view.GetPartialTemplateKey("Report.iGuide", view), view)
+    }
+    else if (report.GenerateHTMLDisplay && !report.PrintLayout && view.GetValue("restrictions_position") == "left")
+    {
+        <div class="row">
+            <div id="restrictions_div" class="collapse @(view.GetBoolValue("restriction_button") ? "show": "") col-md-@view.GetNumericValue("restrictions_width")">
+                @Include(view.GetPartialTemplateKey("Report.iRestrictions", view), view)
+            </div>
+            <div id="content_div" class="col-md-@(12-view.GetNumericValue("restrictions_width"))" classori="col-md-@(12-view.GetNumericValue("restrictions_width"))">
+                @Include(view.GetPartialTemplateKey("Report.iContent", view), view)
+            </div>
+        </div>
+        @Include(view.GetPartialTemplateKey("Report.iGuide", view), view)
+    }
+    else
+    {
+        <div id="restrictions_div" class="collapse @(view.GetBoolValue("restriction_button") ? "show": "")">
+            @Include(view.GetPartialTemplateKey("Report.iRestrictions", view), view)
+        </div>
+        @Include(view.GetPartialTemplateKey("Report.iGuide", view), view)
+        <div>
+            @Include(view.GetPartialTemplateKey("Report.iContent", view), view)
+        </div>
+    }
+</div>
+
+@if (report.HasChartJSChart)
+{
+    @Raw(report.AttachScriptPath("lib/chartjs/Chart.min.js", "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"))
+    @Raw(report.AttachScriptPath("lib/chartjs/chartjs-plugin-datalabels.min.js", "https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"))
+    @Raw(report.AttachScriptPath("lib/chartjs/chartjs-adapter-date-fns.min.js", "https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"))
+}
+
+@if (report.HasPlotlyChart)
+{
+    @Raw(report.AttachScriptPath("lib/plotly/plotly-latest.min.js", "https://cdn.plot.ly/plotly-4.1.1.min.js"))
+    if (view.CultureInfo.TwoLetterISOLanguageName != "en")
+    {
+        @Raw(report.AttachScriptPath("lib/plotly/i18n/plotly-locale-" + view.CultureInfo.TwoLetterISOLanguageName + ".js"))
+    }
+}
+
+@if (report.HasEChartsChart || report.HasGauge)
+{
+    @Raw(report.AttachScriptPath("lib/echarts/echarts.min.js", "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"))
+    @Raw(report.AttachScriptFile("chartEcharts.js"))
+}
+
+@if (report.HasMap)
+{
+    @Raw(report.AttachCSSPath("lib/leaflet/leaflet.css", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"))
+    @Raw(report.AttachScriptPath("lib/leaflet/leaflet.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"))
+}
+
+<!--back to top-->
+<a id="back-to-top" href="#" class="back-to-top" role="button" aria-label="@Raw(Helper.ToJS(report.Translate("Back to top")))" title="@Raw(Helper.ToJS(report.Translate("Back to top")))" data-bs-toggle="tooltip" data-bs-placement="left">
+    <span class="fa-solid fa-arrow-up"></span>
+</a>
+

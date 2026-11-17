@@ -1,0 +1,409 @@
+<?xml version='1.0' encoding='utf-8'?>
+<MetaSource>
+  <GUID>a947b919-999e-52d1-9637-caa9482612fd</GUID>
+  <Name>VPL MEAS</Name>
+  <Connections>
+    <MetaConnection>
+      <GUID>2a536745-1af1-5518-a0e1-bd1a6863796f</GUID>
+      <Name>VPL PostgreSQL (read only)</Name>
+      <DatabaseType>PostgreSQL</DatabaseType>
+      <ConnectionType>PostgreSQL</ConnectionType>
+      <PostgreSQLConnectionString>Host=localhost;Port=55432;Database=MEAS;Username=vpl_reader;Application Name=ATDigital Report;Timeout=10;Command Timeout=60;Options=-c default_transaction_read_only=on;</PostgreSQLConnectionString>
+    </MetaConnection>
+  </Connections>
+  <ConnectionGUID>2a536745-1af1-5518-a0e1-bd1a6863796f</ConnectionGUID>
+  <Description>VPL MEAS read-only. Dev: set PGPASSFILE outside the repository. Desktop supplies credentials in memory. Timestamps and restrictions use Vietnam time.</Description>
+  <MetaData>
+    <Tables>
+      <MetaTable>
+        <GUID>68698ec6-a553-5d0b-aa34-b9b9bf60f2ab</GUID>
+        <Name>vpl_meas</Name>
+        <Alias>vpl_meas</Alias>
+        <Sql>SELECT '132'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_110kV_Bay132_Meas_Ua" AS ua,
+       "Substation_Level_110kV_Bay132_Meas_Ub" AS ub,
+       "Substation_Level_110kV_Bay132_Meas_Uc" AS uc,
+       "Substation_Level_110kV_Bay132_Meas_Uab" AS uab,
+       "Substation_Level_110kV_Bay132_Meas_Ubc" AS ubc,
+       "Substation_Level_110kV_Bay132_Meas_Uca" AS uca,
+       "Substation_Level_110kV_Bay132_Meas_Ia" AS ia,
+       "Substation_Level_110kV_Bay132_Meas_Ib" AS ib,
+       "Substation_Level_110kV_Bay132_Meas_Ic" AS ic,
+       "Substation_Level_110kV_Bay132_Meas_In" AS i_n,
+       "Substation_Level_110kV_Bay132_Meas_F" AS f,
+       "Substation_Level_110kV_Bay132_Meas_P" AS p,
+       "Substation_Level_110kV_Bay132_Meas_Q" AS q,
+       "Substation_Level_110kV_Bay132_Meas_PF" AS pf,
+       "Substation_Level_110kV_Bay132_Meas_S" AS s,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature" AS oil_temp,
+       "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature" AS wind_temp
+FROM public."Meas_132"
+WHERE '132' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_110kV_Bay132_Meas_Ua", "Substation_Level_110kV_Bay132_Meas_Ub", "Substation_Level_110kV_Bay132_Meas_Uc", "Substation_Level_110kV_Bay132_Meas_Uab", "Substation_Level_110kV_Bay132_Meas_Ubc", "Substation_Level_110kV_Bay132_Meas_Uca", "Substation_Level_110kV_Bay132_Meas_Ia", "Substation_Level_110kV_Bay132_Meas_Ib", "Substation_Level_110kV_Bay132_Meas_Ic", "Substation_Level_110kV_Bay132_Meas_In", "Substation_Level_110kV_Bay132_Meas_F", "Substation_Level_110kV_Bay132_Meas_P", "Substation_Level_110kV_Bay132_Meas_Q", "Substation_Level_110kV_Bay132_Meas_PF", "Substation_Level_110kV_Bay132_Meas_S", "Substation_Level_110kV_Bay132_F90T_Meas_Oil_Temperature", "Substation_Level_110kV_Bay132_F90T_Meas_Winding_1_Temperature") &gt; 0
+UNION ALL
+SELECT '402'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay402_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay402_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay402_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay402_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay402_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay402_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay402_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay402_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay402_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay402_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay402_Meas_F" AS f,
+       "Substation_Level_22kV_Bay402_Meas_P" AS p,
+       "Substation_Level_22kV_Bay402_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay402_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_402"
+WHERE '402' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay402_Meas_Ua", "Substation_Level_22kV_Bay402_Meas_Ub", "Substation_Level_22kV_Bay402_Meas_Uc", "Substation_Level_22kV_Bay402_Meas_Uab", "Substation_Level_22kV_Bay402_Meas_Ubc", "Substation_Level_22kV_Bay402_Meas_Uca", "Substation_Level_22kV_Bay402_Meas_Ia", "Substation_Level_22kV_Bay402_Meas_Ib", "Substation_Level_22kV_Bay402_Meas_Ic", "Substation_Level_22kV_Bay402_Meas_In", "Substation_Level_22kV_Bay402_Meas_F", "Substation_Level_22kV_Bay402_Meas_P", "Substation_Level_22kV_Bay402_Meas_Q", "Substation_Level_22kV_Bay402_Meas_PF") &gt; 0
+UNION ALL
+SELECT '432'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay432_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay432_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay432_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay432_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay432_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay432_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay432_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay432_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay432_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay432_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay432_Meas_F" AS f,
+       "Substation_Level_22kV_Bay432_Meas_P" AS p,
+       "Substation_Level_22kV_Bay432_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay432_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_432"
+WHERE '432' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay432_Meas_Ua", "Substation_Level_22kV_Bay432_Meas_Ub", "Substation_Level_22kV_Bay432_Meas_Uc", "Substation_Level_22kV_Bay432_Meas_Uab", "Substation_Level_22kV_Bay432_Meas_Ubc", "Substation_Level_22kV_Bay432_Meas_Uca", "Substation_Level_22kV_Bay432_Meas_Ia", "Substation_Level_22kV_Bay432_Meas_Ib", "Substation_Level_22kV_Bay432_Meas_Ic", "Substation_Level_22kV_Bay432_Meas_In", "Substation_Level_22kV_Bay432_Meas_F", "Substation_Level_22kV_Bay432_Meas_P", "Substation_Level_22kV_Bay432_Meas_Q", "Substation_Level_22kV_Bay432_Meas_PF") &gt; 0
+UNION ALL
+SELECT '472'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay472_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay472_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay472_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay472_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay472_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay472_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay472_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay472_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay472_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay472_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay472_Meas_F" AS f,
+       "Substation_Level_22kV_Bay472_Meas_P" AS p,
+       "Substation_Level_22kV_Bay472_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay472_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_472"
+WHERE '472' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay472_Meas_Ua", "Substation_Level_22kV_Bay472_Meas_Ub", "Substation_Level_22kV_Bay472_Meas_Uc", "Substation_Level_22kV_Bay472_Meas_Uab", "Substation_Level_22kV_Bay472_Meas_Ubc", "Substation_Level_22kV_Bay472_Meas_Uca", "Substation_Level_22kV_Bay472_Meas_Ia", "Substation_Level_22kV_Bay472_Meas_Ib", "Substation_Level_22kV_Bay472_Meas_Ic", "Substation_Level_22kV_Bay472_Meas_In", "Substation_Level_22kV_Bay472_Meas_F", "Substation_Level_22kV_Bay472_Meas_P", "Substation_Level_22kV_Bay472_Meas_Q", "Substation_Level_22kV_Bay472_Meas_PF") &gt; 0
+UNION ALL
+SELECT '474'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_Bay474_Meas_Ua" AS ua,
+       "Substation_Level_22kV_Bay474_Meas_Ub" AS ub,
+       "Substation_Level_22kV_Bay474_Meas_Uc" AS uc,
+       "Substation_Level_22kV_Bay474_Meas_Uab" AS uab,
+       "Substation_Level_22kV_Bay474_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_Bay474_Meas_Uca" AS uca,
+       "Substation_Level_22kV_Bay474_Meas_Ia" AS ia,
+       "Substation_Level_22kV_Bay474_Meas_Ib" AS ib,
+       "Substation_Level_22kV_Bay474_Meas_Ic" AS ic,
+       "Substation_Level_22kV_Bay474_Meas_In" AS i_n,
+       "Substation_Level_22kV_Bay474_Meas_F" AS f,
+       "Substation_Level_22kV_Bay474_Meas_P" AS p,
+       "Substation_Level_22kV_Bay474_Meas_Q" AS q,
+       "Substation_Level_22kV_Bay474_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_474"
+WHERE '474' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_Bay474_Meas_Ua", "Substation_Level_22kV_Bay474_Meas_Ub", "Substation_Level_22kV_Bay474_Meas_Uc", "Substation_Level_22kV_Bay474_Meas_Uab", "Substation_Level_22kV_Bay474_Meas_Ubc", "Substation_Level_22kV_Bay474_Meas_Uca", "Substation_Level_22kV_Bay474_Meas_Ia", "Substation_Level_22kV_Bay474_Meas_Ib", "Substation_Level_22kV_Bay474_Meas_Ic", "Substation_Level_22kV_Bay474_Meas_In", "Substation_Level_22kV_Bay474_Meas_F", "Substation_Level_22kV_Bay474_Meas_P", "Substation_Level_22kV_Bay474_Meas_Q", "Substation_Level_22kV_Bay474_Meas_PF") &gt; 0
+UNION ALL
+SELECT 'TUC42'::text AS bay,
+       "UTCTimestamp_Ticks" AS ticks,
+       to_timestamp(("UTCTimestamp_Ticks" - 621355968000000000) / 10000000.0) AT TIME ZONE 'Asia/Ho_Chi_Minh' AS ts_local,
+       "Substation_Level_22kV_BayTUC42_Meas_Ua" AS ua,
+       "Substation_Level_22kV_BayTUC42_Meas_Ub" AS ub,
+       "Substation_Level_22kV_BayTUC42_Meas_Uc" AS uc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uab" AS uab,
+       "Substation_Level_22kV_BayTUC42_Meas_Ubc" AS ubc,
+       "Substation_Level_22kV_BayTUC42_Meas_Uca" AS uca,
+       "Substation_Level_22kV_BayTUC42_Meas_Ia" AS ia,
+       "Substation_Level_22kV_BayTUC42_Meas_Ib" AS ib,
+       "Substation_Level_22kV_BayTUC42_Meas_Ic" AS ic,
+       "Substation_Level_22kV_BayTUC42_Meas_In" AS i_n,
+       "Substation_Level_22kV_BayTUC42_Meas_F" AS f,
+       "Substation_Level_22kV_BayTUC42_Meas_P" AS p,
+       "Substation_Level_22kV_BayTUC42_Meas_Q" AS q,
+       "Substation_Level_22kV_BayTUC42_Meas_PF" AS pf,
+       NULL::real AS s,
+       NULL::real AS oil_temp,
+       NULL::real AS wind_temp
+FROM public."Meas_TUC42"
+WHERE 'TUC42' = {CommonRestriction_Bay}
+  AND "UTCTimestamp_Ticks" &gt;= ((extract(epoch FROM CAST({CommonRestriction_From} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND "UTCTimestamp_Ticks" &lt; ((extract(epoch FROM CAST({CommonRestriction_To} AS timestamp) AT TIME ZONE 'Asia/Ho_Chi_Minh') * 10000000)::bigint + 621355968000000000)
+  AND num_nonnulls("Substation_Level_22kV_BayTUC42_Meas_Ua", "Substation_Level_22kV_BayTUC42_Meas_Ub", "Substation_Level_22kV_BayTUC42_Meas_Uc", "Substation_Level_22kV_BayTUC42_Meas_Uab", "Substation_Level_22kV_BayTUC42_Meas_Ubc", "Substation_Level_22kV_BayTUC42_Meas_Uca", "Substation_Level_22kV_BayTUC42_Meas_Ia", "Substation_Level_22kV_BayTUC42_Meas_Ib", "Substation_Level_22kV_BayTUC42_Meas_Ic", "Substation_Level_22kV_BayTUC42_Meas_In", "Substation_Level_22kV_BayTUC42_Meas_F", "Substation_Level_22kV_BayTUC42_Meas_P", "Substation_Level_22kV_BayTUC42_Meas_Q", "Substation_Level_22kV_BayTUC42_Meas_PF") &gt; 0</Sql>
+        <KeepColumnNames>true</KeepColumnNames>
+        <Columns>
+          <MetaColumn>
+            <GUID>b0574c05-5d0f-5d0d-9e55-f710e3bf0908</GUID>
+            <Name>vpl_meas.bay</Name>
+            <Type>Text</Type>
+            <DisplayName>bay</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>4e50f6aa-1f6f-5e8a-b041-6d82e661fe48</GUID>
+            <Name>vpl_meas.ticks</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ticks</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>580550d7-0326-5a4a-9425-594ceaf8df01</GUID>
+            <Name>vpl_meas.ts_local</Name>
+            <Type>DateTime</Type>
+            <DisplayName>ts_local</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>47cf1101-353c-5d60-87ec-92cf060772e4</GUID>
+            <Name>vpl_meas.ua</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ua</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>67cf5319-f047-50ae-942f-cb3217a11801</GUID>
+            <Name>vpl_meas.ub</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ub</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>0bc05767-2731-5b9b-8e3d-26ca250be394</GUID>
+            <Name>vpl_meas.uc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uc</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>99785c7d-c34f-58ec-877a-a10dc2669bcd</GUID>
+            <Name>vpl_meas.uab</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uab</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>20f6ab48-6718-5f92-9d22-6c37668f8d8a</GUID>
+            <Name>vpl_meas.ubc</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ubc</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>6aa22752-f0f5-5cc1-9801-51bd6fe6effe</GUID>
+            <Name>vpl_meas.uca</Name>
+            <Type>Numeric</Type>
+            <DisplayName>uca</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d00ebce9-81e5-580d-ab1a-72cb3e6bf02c</GUID>
+            <Name>vpl_meas.ia</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ia</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>4803c83f-8e2e-528c-9526-1f38712e5230</GUID>
+            <Name>vpl_meas.ib</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ib</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>89775ce8-2cbb-5398-9a90-f4eef82fc7e4</GUID>
+            <Name>vpl_meas.ic</Name>
+            <Type>Numeric</Type>
+            <DisplayName>ic</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>25d5df44-e52a-587b-9514-b274a9484b02</GUID>
+            <Name>vpl_meas.i_n</Name>
+            <Type>Numeric</Type>
+            <DisplayName>i_n</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>8e27e804-8599-569c-a447-5e99b5f5761f</GUID>
+            <Name>vpl_meas.f</Name>
+            <Type>Numeric</Type>
+            <DisplayName>f</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>728dc9b2-317b-506a-9d66-88e2298870b5</GUID>
+            <Name>vpl_meas.p</Name>
+            <Type>Numeric</Type>
+            <DisplayName>p</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c15cea6d-4db1-59ab-8c45-dcead9e7fbd2</GUID>
+            <Name>vpl_meas.q</Name>
+            <Type>Numeric</Type>
+            <DisplayName>q</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ba1dc9a7-6313-56c4-8e33-1970f110f199</GUID>
+            <Name>vpl_meas.pf</Name>
+            <Type>Numeric</Type>
+            <DisplayName>pf</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>46ead9f5-a59d-55c7-93b5-1920e585a4a4</GUID>
+            <Name>vpl_meas.s</Name>
+            <Type>Numeric</Type>
+            <DisplayName>s</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>20ac8fc3-0388-5370-85ca-a13b665ea1cc</GUID>
+            <Name>vpl_meas.oil_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>oil_temp</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3cf738e3-9605-5eb6-89f3-25d2349719ac</GUID>
+            <Name>vpl_meas.wind_temp</Name>
+            <Type>Numeric</Type>
+            <DisplayName>wind_temp</DisplayName>
+            <Category>VPL</Category>
+          </MetaColumn>
+        </Columns>
+      </MetaTable>
+    </Tables>
+    <Enums>
+      <MetaEnum>
+        <GUID>6d5a2b31-5356-58b8-b9b9-e52e3e8e1b92</GUID>
+        <Name>Bay</Name>
+        <Values>
+          <MetaEV>
+            <Id>132</Id>
+            <Val>132</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>402</Id>
+            <Val>402</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>432</Id>
+            <Val>432</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>472</Id>
+            <Val>472</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>474</Id>
+            <Val>474</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>TUC42</Id>
+            <Val>TUC42</Val>
+          </MetaEV>
+        </Values>
+      </MetaEnum>
+      <MetaEnum>
+        <GUID>832a7a26-b35d-5550-b874-c51660a66398</GUID>
+        <Name>Interval</Name>
+        <Values>
+          <MetaEV>
+            <Id>1</Id>
+            <Val>1</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>2</Id>
+            <Val>2</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>5</Id>
+            <Val>5</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>10</Id>
+            <Val>10</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>15</Id>
+            <Val>15</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>20</Id>
+            <Val>20</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>30</Id>
+            <Val>30</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>60</Id>
+            <Val>60</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>120</Id>
+            <Val>120</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>180</Id>
+            <Val>180</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>360</Id>
+            <Val>360</Val>
+          </MetaEV>
+          <MetaEV>
+            <Id>720</Id>
+            <Val>720</Val>
+          </MetaEV>
+        </Values>
+      </MetaEnum>
+    </Enums>
+  </MetaData>
+</MetaSource>

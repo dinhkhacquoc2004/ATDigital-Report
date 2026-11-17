@@ -1,0 +1,401 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>3dc569af-a5e3-2c64-8fff-344ba1d2dcbc</GUID>
+  <DisplayName>public.tap_changer_voltage</DisplayName>
+  <ViewGUID>f1969b99-89fb-b74c-557b-62b4f093de74</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>2a37e537-47a0-4419-41af-a70f5acc8011</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>a0709643-d5d0-8b12-7e9d-fe95407056ad</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>02f230b0-15cc-79f6-b55b-7d9b7b818a79</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>67b7b81a-8771-08c4-203d-410edad95a9c</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>b94f1ec9-293b-0e73-63ac-3ba7c6eea875</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>98dd782a-dba6-b1cd-ecf3-7fab37cd1930</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."tap_changer_voltage"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>02f230b0-15cc-79f6-b55b-7d9b7b818a79</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>b94f1ec9-293b-0e73-63ac-3ba7c6eea875</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>08173f76-2926-d747-2325-c8d05e5266e0</GUID>
+      <Name>tap_changer_voltage</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>b2a30493-77f9-4a2e-b0f3-b88aae2a4a6f</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>157e2782-94c8-a813-644d-71c7ce469db0</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>00852503-9650-6965-40f0-b228aa48021f</GUID>
+          <Name>id</Name>
+          <DisplayName>id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>65947f08-f723-9931-204b-568a10c030a9</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>b2b71dc1-4ee8-7c67-c94f-f6e7b0d29539</GUID>
+          <Name>tap_changer_id</Name>
+          <DisplayName>tap_changer_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>f5501138-743e-7c17-a2ee-03bc14131769</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c06870df-0eb3-1f4c-fcfe-61eb564d2efe</GUID>
+          <Name>tap</Name>
+          <DisplayName>tap</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>158da752-e6b5-7a97-1033-6b79e2e4ee1e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>9c831db8-1d06-475d-729e-f89b06196581</GUID>
+          <Name>voltage</Name>
+          <DisplayName>voltage</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>d38ff4f9-deb3-b4c9-067b-f4ef6b8dd4f5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>fcda8522-bf8b-b5d3-cb99-e931177ce49d</GUID>
+          <Name>voltage_unit</Name>
+          <DisplayName>voltage_unit</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ab2d8103-422f-2b03-1307-63f1659fea57</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>0a6a4049-f104-d8c6-a147-0558ff1d79f7</GUID>
+          <Name>created_datetime</Name>
+          <DisplayName>created_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>23edee38-b331-d5b3-df08-c5d09ef9030b</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>1527e0e6-7a81-94f3-923b-80d7b4856f59</GUID>
+          <Name>updated_datetime</Name>
+          <DisplayName>updated_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>fb3eb26b-d93d-60ec-a875-bcfd687abd42</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>41a38771-0cd4-3e1e-08e8-47b295824842</GUID>
+          <Name>created_user</Name>
+          <DisplayName>created_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ceaa38ab-0b2b-53a5-8349-0f384b1a0b82</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>803a1918-4a81-1100-d310-8f8eba547504</GUID>
+          <Name>updated_user</Name>
+          <DisplayName>updated_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>de9d6c96-cb7b-caa0-417b-b4e28cb1645b</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e97af575-fbc5-4a86-d4a9-62a88e535bbe</GUID>
+          <Name>status</Name>
+          <DisplayName>status</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>b702eb2d-2386-abe4-5b3a-b7af6645ff04</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>66ceaa2d-c903-7c3f-1cbd-d92348848bf6</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."id"::text AS "id",
+  t."tap_changer_id"::text AS "tap_changer_id",
+  t."tap"::text AS "tap",
+  t."voltage"::text AS "voltage",
+  t."voltage_unit"::text AS "voltage_unit",
+  t."created_datetime"::text AS "created_datetime",
+  t."updated_datetime"::text AS "updated_datetime",
+  t."created_user"::text AS "created_user",
+  t."updated_user"::text AS "updated_user",
+  t."status"::text AS "status"
+FROM "public"."tap_changer_voltage" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."id"::text, t."tap_changer_id"::text, t."tap"::text, t."voltage"::text, t."voltage_unit"::text, t."created_datetime"::text, t."updated_datetime"::text, t."created_user"::text, t."updated_user"::text, t."status"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>157e2782-94c8-a813-644d-71c7ce469db0</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>65947f08-f723-9931-204b-568a10c030a9</GUID>
+            <Name>id</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>id</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f5501138-743e-7c17-a2ee-03bc14131769</GUID>
+            <Name>tap_changer_id</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>tap_changer_id</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>158da752-e6b5-7a97-1033-6b79e2e4ee1e</GUID>
+            <Name>tap</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>tap</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d38ff4f9-deb3-b4c9-067b-f4ef6b8dd4f5</GUID>
+            <Name>voltage</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>voltage</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ab2d8103-422f-2b03-1307-63f1659fea57</GUID>
+            <Name>voltage_unit</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>voltage_unit</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>23edee38-b331-d5b3-df08-c5d09ef9030b</GUID>
+            <Name>created_datetime</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>created_datetime</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>fb3eb26b-d93d-60ec-a875-bcfd687abd42</GUID>
+            <Name>updated_datetime</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>updated_datetime</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ceaa38ab-0b2b-53a5-8349-0f384b1a0b82</GUID>
+            <Name>created_user</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>created_user</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>de9d6c96-cb7b-caa0-417b-b4e28cb1645b</GUID>
+            <Name>updated_user</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>updated_user</DisplayName>
+            <DisplayOrder>10</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>b702eb2d-2386-abe4-5b3a-b7af6645ff04</GUID>
+            <Name>status</Name>
+            <Type>Text</Type>
+            <Category>tap_changer_voltage</Category>
+            <DisplayName>status</DisplayName>
+            <DisplayOrder>11</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>2ecf37fe-3bba-e4e7-bc05-6ed2bc7e7459</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>8f8298b8-8653-6220-c9fa-5f364c34f294</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>0ffa407b-e649-6c2f-1732-51f283e24578</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>f1969b99-89fb-b74c-557b-62b4f093de74</GUID>
+      <Name>public.tap_changer_voltage</Name>
+      <Views>
+        <ReportView>
+          <GUID>61eea21e-3583-e65f-4ffb-249c974fa83c</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>75b3cc64-dc66-c00d-6a0b-2a11a933d543</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>2a37e537-47a0-4419-41af-a70f5acc8011</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>07d91398-5f96-8eaf-8523-0950c9f7ec06</GUID>
+          <Name>tap_changer_voltage</Name>
+          <Views>
+            <ReportView>
+              <GUID>d85d9561-2b0d-448a-ca07-5141a624b7d8</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>08173f76-2926-d747-2325-c8d05e5266e0</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

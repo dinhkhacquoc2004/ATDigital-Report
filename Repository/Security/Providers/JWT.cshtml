@@ -1,0 +1,109 @@
+﻿@using Seal.Model;
+@{
+    SecurityProvider provider = Model;
+
+    //Parameters for this provider
+    provider.Parameters.Add(new SecurityParameter() { Name = "token_key", DisplayName = "Token Key", Description = "The token key that allows validation" });
+	
+    provider.Script = @"@using Jose;
+@using Newtonsoft.Json.Linq;
+@using System.Text;
+@{
+    //Sample of authentication from a JWT token
+    SecurityUser user = Model;
+    
+    var jwtToken = user.Token; //Token got from SWILogin parameter
+    
+    //OR token can be get from the header Request with the Bearer keyword:
+    if (user.Request != null) {
+        var httpAuthorization = user.Request.Headers[""Authorization""].ToString();
+        if (!string.IsNullOrEmpty(httpAuthorization) && httpAuthorization.Contains(""Bearer"")) {
+            jwtToken = httpAuthorization.Replace(""Bearer "", """");
+        }
+    }
+    
+	if (!string.IsNullOrEmpty(jwtToken)) {	
+		// Decoding and validating the token received with the key
+		string json = Jose.JWT.Decode(jwtToken, System.Text.Encoding.ASCII.GetBytes(user.Security.GetValue(""token_key"")));
+		JObject rss = JObject.Parse(json);
+		
+		// Obtaining the current unix time to validate the token expiration
+		DateTime foo = DateTime.UtcNow;
+		long unixTime = ((DateTimeOffset)foo).ToUnixTimeSeconds();
+		
+		// Validating the token expiration
+		if(unixTime > (long)rss[""exp""]) {
+			user.Error = ""Token Expired"";
+		}
+		else {
+			// Inserting data from the token payload
+			user.Name = (string)rss[""username""];
+			//Stable identifier of the user, required for the MCP access tokens and the web schedules
+			user.WebUserName = (string)rss[""username""];
+			string securityGroup = (string)rss[""securityGroup""];
+			user.AddSecurityGroup(securityGroup);
+		}
+	}
+	else if (user.ForSchedule) {
+		//Authentication from the user name only (MCP server, web schedules, scheduled outputs): no token and no password, the user must be loaded from his name (e.g. from the logins of the security or from a database)
+		user.Name = user.WebUserName;
+		if (!user.LoginAuthentication(user.WebUserName, null)) {
+			throw new Exception(""Unknown user"");
+		}
+	}
+	else {
+		//No token, an alternate authentication can be done here (just copy code from the other security providers...)
+		if (user.WebUserName == ""userName"" && user.WebPassword == ""password"")
+		{
+			user.AddDefaultSecurityGroup();
+			//user.AddSecurityGroup(""aGroupName"");
+		}
+		else {
+			throw new Exception(""Invalid user name or password"");
+		}		
+	}
+}
+
+/*
+Example to generate the Token from PHP:
+
+<?php
+use Lcobucci\JWT\Builder;
+use Lcobucci\JWT\Signer\Hmac\Sha256;
+use Lcobucci\JWT\Signer\Key;
+
+$time = time();
+
+$token = (new Builder())
+->issuedAt($time)
+->expiresAt($time + 3600 )
+->withClaim('culture','English')
+->withClaim('securityGroup','Default Group')
+->withClaim('username','test')
+->getToken(new Sha256(),new Key('SecretKey'));
+*/
+
+/*
+And then to call SWILogin:
+
+<script>
+    $.ajax({
+        type: ""POST"",
+        url: url + ""/SWILogin"",
+        headers: {
+            'Authorization': 'Bearer YOUR TOKEN',
+        },
+        cache: false,
+        success: function (data) {
+            if(data.name !== undefined){
+                // Login OK
+            }else{
+                // Login Error
+                console.log(data);
+            }
+        }
+    });
+</script>
+*/
+";
+}

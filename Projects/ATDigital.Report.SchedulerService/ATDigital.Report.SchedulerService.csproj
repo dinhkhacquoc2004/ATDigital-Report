@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <RootNamespace>SealSchedulerService</RootNamespace>
+    <AssemblyName>ATDigital.Report.SchedulerService</AssemblyName>
+    <Product>ATDigital Report</Product>
+    <Version>10.3.0.0</Version>
+    <FileVersion>10.3.0.0</FileVersion>
+    <AssemblyVersion>10.3.0.0</AssemblyVersion>
+    <Description>ATDigital Report Scheduler Service</Description>
+    <Copyright>Copyright (c) Seal Report (https://sealreport.org)</Copyright>
+    <ApplicationIcon />
+    <StartupObject />
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+	<AssemblyTitle>ATDigital Report Scheduler Service</AssemblyTitle>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <OutputPath></OutputPath>
+    <NoWarn>1701;1702;CA1416;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CA1416;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SealLibraryWin\SealLibraryWin.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+
+

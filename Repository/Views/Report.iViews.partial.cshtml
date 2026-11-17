@@ -1,0 +1,51 @@
+﻿@using Seal.Model
+@using Seal.Helpers
+@{ 
+    ReportView view = Model;
+    Report report = view.Report;
+    Repository repository = report.Repository;
+}
+
+<!--view_div-->
+<div id='@(view.ViewId)_div' class='view tab-pane fade @((view.GetValue("information_mode") == "enabledshown" || report.ShowExecutionMessages) && !report.PrintLayout ? "" : "active show")'>
+    @if (report.IsExecuting && !report.Cancel && (report.Status == ReportStatus.RenderingResult || report.IsBasicHTMLWithNoOutput))
+    {
+		<div class="container@(view.GetBoolValue("container_fluid") ? "-fluid" : "")">
+			@Raw(view.GetValue("report_summary"))
+		</div>
+        @Raw(view.ParseChildren());
+    }
+    else if (report.ForOutput && report.Status == ReportStatus.RenderingDisplay && !report.Cancel)
+    {
+        <div class="card border-success mb-2">
+            <div class="card-header">
+                <p>@Raw(Helper.ToHtml(report.OutputToExecute.Information))</p>
+            </div>
+            <div class="card-footer">
+                @if (!string.IsNullOrEmpty(report.ResultFilePath) && !report.HasErrors )
+                {
+                    string url = !string.IsNullOrEmpty(report.WebUrl) ? report.WebUrl + "OutputResult?execution_guid=" + report.ExecutionGUID : "file:///" + report.ResultFilePath;
+                    <a href="@url" target="_new" class="btn btn-info" role="button">@report.Translate("View report result file")</a><br />
+                }
+            </div>
+        </div>
+    }
+    else if (report.HasExternalViewer && report.Status == ReportStatus.RenderingDisplay && !string.IsNullOrEmpty(report.ResultFilePath) && !report.HasErrors & !report.Cancel)
+    {
+        <div class="card border-success mb-2">
+            <div class="card-footer">
+                @{
+                    string url = !string.IsNullOrEmpty(report.WebUrl) ? report.WebUrl + "OutputResult?execution_guid=" + report.ExecutionGUID : "file:///" + report.ResultFilePath;
+                    <a href="@url" target="_new" class="btn btn-info" role="button">@report.Translate("View report result file")</a><br />
+                    if (!string.IsNullOrEmpty(report.WebUrl))
+                    {
+                        <script>
+                                var win = window.open("@url", '_blank');
+                                if (win) win.focus();
+                        </script>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>

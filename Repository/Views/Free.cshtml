@@ -1,0 +1,17 @@
+@using Seal.Model
+@{
+    Report report = Model;
+    ReportView view = report.CurrentView;
+
+    var text = view.GetBoolValue("use_view_name") ? view.ViewName : view.GetValue("text");
+}
+
+@if (!string.IsNullOrEmpty(text))
+{
+    <div @Raw(view.AddAttribute("class", "text_class")) @Raw(view.AddAttribute("style", "text_css"))>@Raw(text)</div>
+}
+
+@if (view.GetBoolValue("show_separator"))
+{
+    <hr style="display: block;" />
+}

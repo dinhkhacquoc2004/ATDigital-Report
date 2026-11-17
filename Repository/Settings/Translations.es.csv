@@ -1,0 +1,493 @@
+﻿Context;Reference;es
+Report;!=;!=
+Report;# of % selected;# de % seleccionado
+Report;(filtered from _MAX_);(filtrado desde _MAX_)
+Report;<;<
+Report;<=;<=
+Report;=;=
+Report;>;>
+Report;>=;>=
+Report;A value is required for;Se requiere un valor para
+Report;All;Todo
+Report;All selected;Todo seleccionado
+Report;and;y
+Report;Auto Fit columns;Ajustar columnas automáticamente
+Report;Auto Scroll enabled;Auto Scroll habilitado
+Report;Average of;Promedio de
+Report;Back to top;Volve arriba
+Report;Between;Entre
+Report;Cancel;Cancelar
+Report;Cancelling report...;Cancelando informe
+Report;Charts;Gráficas
+Report;Clear selection;Borrar selección
+Report;Close;Cerrar
+Report;Contains;Contiene
+Report;Contains all;Contiene todos
+Report;Contains any;Contiene alguno
+Report;Count Distinct of;Recuento distinto de
+Report;Count of;Cantidad de
+Report;Decrement;Decrementa
+Report;Description;Descripción
+Report;Display header footer;Mostrar encabezado y pie de página
+Report;Display: Execution messages;Mostrar: Mensajes de ejecución
+Report;Display: Execution messages;Mostrar: Mensajes de ejecución
+Report;Display: Information messages;Mostrar: Mensajes de información
+Report;Display: Information messages;Mostrar: Mensajes de información
+Report;Does not contain;No Contiene
+Report;Does not contain all;No contiene todos
+Report;Does not contain any;No contiene ninguno
+Report;Drill <;Drill<
+Report;Drill >;Drill>
+Report;Duration;Duración
+Report;Duration (seconds);Duración (segundos)
+Report;Email sent to '{0}';Correo enviado a {0}
+Report;Ends with;Termina en
+Report;Equals;Igual
+Report;Execute;Ejecuta
+Report;Executing report...;Ejecutando informe…
+Report;Execution date;Fecha ejecución
+Report;Execution duration;Duración ejecución
+Report;execution messages;mensajes ejecución
+Report;Export messages...;Exportar mensajes
+Report;Filter:;Filtro:
+Report;Go to today;Ir a hoy
+Report;Goal;Objetivo
+Report;Hide;Oculta
+Report;HTML Print: Show messages;Impresión HTML: Mostrar mensajes
+Report;HTML Print: Show messages;Impresión HTML: Mostrar mensajes
+Report;HTML Print: Show report information;Impresión HTML: Mostrar información del informe
+Report;HTML Print: Show report information;Impresión HTML: Mostrar información del informe
+Report;HTML to PDF;HTML a PDF
+Report;Increment;Incrementa
+Report;Information;Información
+Report;Information panel enabled;Panel de información activado
+Report;Information panel enabled and shown;Panel de información activado y mostrado
+Report;Information panel hidden;Panel de información oculto
+Report;Invalid date;Fecha inválida
+Report;Invalid numeric value;Valor numérico inválido
+Report;Is between;Es entre
+Report;Is Blank;Está en blanco
+Report;Is different from;Es diferente de
+Report;Is empty;Es vacío
+Report;Is greater or equal than;Es mayor o igual a
+Report;Is greater than;Es mayor a
+Report;Is not between;No es entre
+Report;Is Not Blank;No está en blanco
+Report;Is not empty;No es vacío
+Report;Is not Null;No es Null
+Report;Is Null;Es Null
+Report;Is smaller or equal than;Es menor o igual a
+Report;Is smaller than;Es menor a
+Report;Landscape;Horizontal
+Report;Logs;Registros
+Report;Maximum of;Maximo de
+Report;Messages;Mensajes
+Report;Messages panel enabled;Panel de mensajes activado
+Report;Messages panel enabled and shown;Panel de mensajes activado y mostrado
+Report;Messages panel enabled and shown only during execution;Panel de mensajes activado y mostrado solo durante la ejecución
+Report;Messages panel hidden;Panel de mensajes oculto
+Report;Minimum of;Mínimo de
+Report;Model;Modelo
+Report;Model loaded...;Modelo cargado
+Report;Models loaded...;Modelos cargados
+Report;New report;Nuevo informe
+Report;Next Century;Siglo siguiente
+Report;Next Decade;Década siguiente
+Report;Next Month;Mes siguiente
+Report;Next Year;Año siguiente
+Report;No;No
+Report;No records;Sin registros
+Report;No records. The report output generation has been cancelled.;Sin registros. La generación de salida del informe ha sido cancelada.
+Report;No reports;Sin informes
+Report;No rows;Sin filas
+Report;Not Between;No Entre
+Report;Not Contains;No Contiene
+Report;Now;Ahora
+Report;Options;Opciones
+Report;or;o
+Report;Page;Página
+Report;"Page &p; of &P;";"Página &p; de &P;"
+Report;Page orientation;Orientación de la página
+Report;Page size;Tamaño de la página
+Report;Pages;Páginas
+Report;Pick Hour;Hora
+Report;Pick Minute;Minuto
+Report;Pick Second;Segundo
+Report;Please enter a value;Introduce un valor
+Report;Please enter at least a value;Introduzca al menos un valor
+Report;Please find the report '{0}' in attachment.;Encontrará el informe '{0}' en el archivo adjunto.
+Report;Please find your authentication code;Encontrará su código de autenticación
+Report;Please wait, the report result is being generated in another window;Espere, el resultado del informe se está generando en otra ventana
+Report;Previous Century;Siglo anterior
+Report;Previous Decade;Década anterior
+Report;Previous Month;Mes anterior
+Report;Previous Year;Año anterior
+Report;Print: Page orientation;Impresión: Orientación de la página
+Report;Print: Show logo;Impresión: Mostrar logotipo
+Report;Processing;Procesando
+Report;Processing...;Procesando…
+Report;Records;Registros
+Report;Refresh;Refrescar
+Report;Report;Informe
+Report;Report description;Descripción del informe
+Report;Report has been cancelled;El informe ha sido cancelado
+Report;report information;información del informe
+Report;report restrictions;restricciones del informe
+Report;Report result generated in '{0}';Resultado del informe generado en '{0}'
+Report;Report result options;Opciones del resultado del informe
+Report;report result panel;panel de resultado
+Report;Report summary;Resumen del informe
+Report;Restrictions;Reestricciones
+Report;Results;Resultado
+Report;Scale;Escala
+Report;second;segundo
+Report;seconds;segundos
+Report;Select all;Selecciona todo
+Report;Select Decade;Selecciona década
+Report;Select Month;Selecciona mes
+Report;Select Time;Selecciona hora
+Report;Select Year;Selecciona año
+Report;Show;Muestra
+Report;Show _MENU_ reports;Muestra _MENU_reports
+Report;Show _MENU_ rows;Muestra _MENU_rows
+Report;Show messages;Mostrar mensajes
+Report;Show messages;Mostrar mensajes
+Report;Show report information;Mostrar información del informe
+Report;Show report information;Mostrar información del informe
+Report;Show/Hide Restrictions;Muestra/Oculta Restricciones
+Report;Showing _START_ to _END_ of _TOTAL_;Mostrando _START_ a _END_ de _TOTAL_
+Report;Showing 0 to 0 of 0;Mostrando 0 a 0 de 0
+Report;Starting execution...;Iniciando ejecución
+Report;Starts with;Inicia con
+Report;Subtotal;Subtotal
+Report;Sum of;Suma de
+Report;Summary;Resumen
+Report;Table of Contents;Índice
+Report;Tabs to show;Pestañas a mostrar
+Report;Task executed...;Tarea ejecutada
+Report;Tasks executed...;Tareas ejecutadas
+Report;The report has been generated.;El informe ha sido generado.
+Report;This report has execution errors. Please check details in the Logs Files...;Este informe tiene errores de ejecución.
+Report;ThisHour;HoraActual
+Report;ThisMinute;MinutoActual
+Report;ThisMonth;EsteMes
+Report;ThisQuarter;TrimestreActual
+Report;ThisSemester;SemestreActual
+Report;ThisWeek;EstaSemana
+Report;ThisYear;EsteAnyo
+Report;Today;Hoy
+Report;Toggle Period;Cambia periodo
+Report;Total;Total
+Report;Use the date format '{0}' or one of the following keywords:;Usa el formato de fecha '{0}' o uno de las siguientes palabras clave:
+Report;View;Ver
+Report;View CSV Result;Ver Resultado CSV
+Report;View Excel Converter Result;Ver resultado del conversor Excel
+Report;View Excel Result;Ver Resultado Excel
+Report;View HTML Print Result;Ver resultado de impresión HTML
+Report;View HTML Result;Ver Resultado HTML
+Report;View HTML to PDF Result;Ver resultado HTML a PDF
+Report;View Json Result;Ver resultado JSON
+Report;View PDF Converter Result;Ver resultado del conversor PDF
+Report;View PDF Result;Ver Resultado PDF
+Report;View report result file;Ver fichero resultado
+Report;View Text Result;Ver resultado de texto
+Report;View XML Result;Ver resultado XML
+Report;Warning: The maximum number of records is reached;Advertencia: Se ha alcanzado el número máximo de registros
+Report;Yes;Sí
+Web;Add;Añadir
+Web;All;Todos
+Web;Auto-Refresh (seconds);Auto-Refresca (segundos)
+Web;Back to login with user name and password;Volver al inicio de sesión con nombre de usuario y contraseña
+Web;BIN;Papelera de reciclaje
+Web;Cancel;Cancelar
+Web;Change password;Cambiar contraseña
+Web;Change password;Cambiar contraseña
+Web;Change your password;Cambie su contraseña
+Web;Chart sort;Ordenación chart
+Web;Close;Cerrar
+Web;Color;Color
+Web;Confirm your new password;Confirme su nueva contraseña
+Web;Copy;Copiar
+Web;Create in folder;Crear en carpeta
+Web;Create new folder;Crear nueva carpeta
+Web;CSS Format;Formato CSS
+Web;Culture;Cultura
+Web;Current password;Contraseña actual
+Web;Cut;Cortar
+Web;Data source connections;Conexiones de origen de datos
+Web;Default view;Vista por defecto
+Web;Delete;Eliminar
+Web;Delete folder;Eliminar carpeta
+Web;Description;Descripción
+Web;Device;Dispositivo
+Web;Disconnect;Desconectar
+Web;Display options;Opciones de visualización 
+Web;Edit;Editar
+Web;Edit entry;Editar entrada
+Web;Edition;Edición
+Web;Email;Correo electrónico
+Web;Enter password;Introduce password
+Web;Enter user name;Introduce el nombre del usuario
+Web;Enter your current password;Introduzca su contraseña actual
+Web;Enter your new file name;Introduce el nombre nuevo del fichero
+Web;Enter your new password;Introduzca su nueva contraseña
+Web;Enter your security code;Introduzca su código de seguridad
+Web;Enter your user identifier or email;Introduzca su identificador de usuario o correo electrónico
+Web;Error;Error
+Web;Error: only files (and not reports) can be copied to this folder.;Error: solo ficheros (y no informes) se pueden copiar a esta carpeta.
+Web;Error: the destination file name contains invalid characters.;Error: el nombre del archivo de destino contiene caracteres no válidos.
+Web;Error: the destination folder name contains invalid characters.;Error: el nombre de la carpeta de destino contiene caracteres no válidos.
+Web;Export;Exportar
+Web;Folders;Carpetas
+Web;Forget your password ?;¿Olvidó su contraseña?
+Web;Groups;Grupos
+Web;Groups;Grupos
+Web;Height;Altura
+Web;Icon;Icono
+Web;Information;Información
+Web;Invalid security code;Código de seguridad no válido
+Web;Invalid user name or password;Password o nombre de usuario inválido
+Web;Is dynamic;Dinámico
+Web;Last execution at;Última ejecución
+Web;Licensed to;Licenciado para
+Web;Login;Iniciar sesión
+Web;Logins;Inicios de sesión
+Web;Logout;Cerrar sesión
+Web;Logout the user;Inicia sesión el usuario
+Web;Manage Folders;Gestionar carpetas
+Web;Name;Nombre
+Web;New;Nuevo informe
+Web;New folder name;Nombre de la nueva carpeta
+Web;New folder path;Nueva ruta
+Web;New password;Nueva contraseña
+Web;None;Ninguno
+Web;OK;OK
+Web;On startup;Al iniciar
+Web;Optional chart title;Título del gráfico opcional
+Web;Optional menu name;Nombre del menú opcional
+Web;Output;Salida
+Web;Password;Contraseña
+Web;Paste;Pegar
+Web;PDF Conversion delay;Retardo de conversión PDF
+Web;Personal;Personal
+Web;Phone;Teléfono
+Web;Please wait;Por favor espere
+Web;Profile;Perfil
+Web;Profile information;Información del perfil
+Web;Refresh;Refrescar
+Web;Re-init your password;Reiniciar su contraseña
+Web;Reload and execute;Recargar y ejecutar
+Web;Rename;Renombrar
+Web;Rename or move folder;Renombrar or mover carpeta
+Web;Rename, move or copy;Renombrar, mover o copiar
+Web;Report;Informe
+Web;Report execution mode;Modo de ejecución del informe
+Web;Report name;Nombre del informe
+Web;Report title;Título del informe
+Web;Report title if different from report name;Título del informe si diferente del nombre
+Web;Reports;Informes
+Web;Reports menu;Menú de informes
+Web;Repository connection;Conexión del repositorio
+Web;Reset password;Restablecer contraseña
+Web;Reset your password;Restablezca su contraseña
+Web;Save;Salvar
+Web;Search;Buscar
+Web;Security code;Código de seguridad
+Web;Startup report name;Nombre del informe de inicio
+Web;The favorite has been updated;El favorito ha sido actualizado
+Web;Two-Factor Authentication;Autenticación de dos factores
+Web;Type;Tipo
+Web;Type a new password;Escriba una nueva contraseña
+Web;Upload;Cargar
+Web;User groups;Grupos de usuario
+Web;User identifier or email;Identificador de usuario o correo electrónico
+Web;User name;Nombre de usuario
+Web;Users;Usuarios
+Web;Width;Ancho
+WebJS;# of % selected;# de % seleccionado
+WebJS;Actions;Acciones
+WebJS;All selected;Todo seleccionado
+WebJS;Allow only execution in a new window;Permitir solo ejecución en una nueva ventana
+WebJS;Cancel;Cancelar
+WebJS;Contains;Contiene
+WebJS;Contains all;Contiene todos
+WebJS;Contains any;Contiene alguno
+WebJS;Copy;Copiar
+WebJS;Copy of;Copia de
+WebJS;Copy to;Copiar a
+WebJS;Default;Por defecto
+WebJS;Default culture;Idioma predeterminado
+WebJS;Default mode;Modo predeterminado
+WebJS;Default report connection;Conexión de informe por defecto
+WebJS;Default repository connection;Conexión de repositorio por defecto
+WebJS;Default startup;Inicio predeterminado
+WebJS;Do not execute report;No ejecutar informe
+WebJS;Do you really want to delete the reports or files selected ?;Desea eliminar realmente el informe o los archivos seleccionados?
+WebJS;Does not contain;No Contiene
+WebJS;Does not contain all;No contiene todos
+WebJS;Does not contain any;No contiene ninguno
+WebJS;Download report;Descargar informe
+WebJS;Edit report;Editar informe
+WebJS;Edit reports / Manage files;Editar informes / Administrar archivos
+WebJS;Edit schedules / View files;Editar programaciones / Ver archivos
+WebJS;Ends with;Termina en
+WebJS;Equals;Igual
+WebJS;Error;Error
+WebJS;Execute report in a new window;Ejecutar informe en una nueva ventana
+WebJS;Execute report in the current window;Ejecutar informe en la ventana actual
+WebJS;Execute reports / View files;Ejecutar informes / Ver archivos
+WebJS;Execute reports and outputs / View files;Ejecutar informes y salidas / Ver archivos
+WebJS;Execute the last report;Ejecutar el último informe
+WebJS;Execute the report;Ejecutar el informe
+WebJS;Favorites;Favoritos
+WebJS;Folder;Carpeta
+WebJS;Is between;Es entre
+WebJS;Is different from;Es diferente de
+WebJS;Is empty;Es vacío
+WebJS;Is greater or equal than;Es mayor o igual a
+WebJS;Is greater than;Es mayor a
+WebJS;Is not between;No es entre
+WebJS;Is not empty;No es vacío
+WebJS;Is not Null;No es Null
+WebJS;Is Null;Es Null
+WebJS;Is smaller or equal than;Es menor o igual a
+WebJS;Is smaller than;Es menor a
+WebJS;Last modification;Última modificación
+WebJS;Mark as favorite;Marcar como favorito
+WebJS;Model;Modelo
+WebJS;No;No
+WebJS;No personal folder;Sin carpeta personal
+WebJS;No right;Sin permiso
+WebJS;None;Nínguno
+WebJS;Not sorted;No ordenado
+WebJS;OK;OK
+WebJS;Options;Opciones
+WebJS;Output;Salida
+WebJS;Personal folder for files only;Carpeta personal solo para archivos
+WebJS;Personal folder for reports and files;Carpeta personal para informes y archivos
+WebJS;Please wait;Por favor espere
+WebJS;Processing;Procesando
+WebJS;Profile;Perfil
+WebJS;Recents;Recientes
+WebJS;Report;Informe
+WebJS;report(s) or file(s) cut in the clipboard;informe(s) o archivo(s) cortados en el portapapeles
+WebJS;report(s) or file(s) have been deleted;informe(s) o archivo(s) han sido eliminados
+WebJS;report(s) or file(s) processed;informe(s) o archivo(s) procesados
+WebJS;report(s) or files(s) copied in the clipboard;informe(s) o archivo(s) copiados en el portapapeles
+WebJS;Reports;Informes
+WebJS;Schedule;Calendario
+WebJS;Server Version;Versión del servidor
+WebJS;Show _MENU_ reports;Muestra _MENU_reports
+WebJS;Starts with;Inicia con
+WebJS;The folder has been created;La carpeta ha sido creada
+WebJS;The folder has been deleted;La carpeta ha sido eliminada
+WebJS;The folder has been renamed;La carpeta ha sido renombrada
+WebJS;The folder has been updated;La carpeta ha sido actualizada
+WebJS;The report or file has been renamed;La informe o archivo ha sido renombrado
+WebJS;Toggle Report or Folders view;Alternar vista de informes o carpetas
+WebJS;Unexpected error on server;Error no esperado en el servidor
+WebJS;View;Vista
+WebJS;View Folders;Ver carpetas
+WebJS;View Report;Ver informe
+WebJS;View reports;Vista informe
+WebJS;Views and outputs;Vistas y salidas
+WebJS;Warning;Advertencia
+WebJS;Web Interface Version;Versión de la interfaz web
+WebJS;Yes;Sí
+Web;Select agent;Seleccionar asistente
+Web;Mark as favorite;Marcar como favorito
+Web;Favorites;Favoritos
+Web;No favorites yet;Aún no hay favoritos
+Web;Recent;Reciente
+Web;No recent items;Sin elementos recientes
+Web;New conversation;Nueva conversación
+Web;Sample prompts;Indicaciones de ejemplo
+Web;Sample Prompts;Indicaciones de ejemplo
+Web;No sample prompts defined;No hay indicaciones de ejemplo definidas
+Web;AI Agent;Asistente de IA
+Web;Favorites & Recent;Favoritos y recientes
+Web;Hide panel;Ocultar panel
+Web;Ask the AI agent…;Pregunte al asistente de IA…
+Web;Confirm Deletion;Confirmar eliminación
+Web;This action is irreversible. Are you sure you want to delete this item?;Esta acción es irreversible. ¿Está seguro de que desea eliminar este elemento?
+Web;Data Source;Origen de datos
+Web;Report Agents;Asistentes de informes
+Web;Select Tables or Views;Seleccionar tablas o vistas
+Web;Filter tables...;Filtrar tablas...
+Web;Select All;Seleccionar todo
+Web;Deselect All;Deseleccionar todo
+Web;tables selected;tablas seleccionadas
+Web;Prompt Shortcuts;Atajos de indicaciones
+Web;How can Seal AI help you today ?;¿Cómo puede ayudarle Seal AI hoy?
+Web;No current items available;No hay elementos actuales disponibles
+Web;Current items will appear here when saved;Los elementos actuales aparecerán aquí cuando se guarden
+Web;Drafts;Borradores
+Web;No draft items available;No hay borradores disponibles
+Web;Upload files or create new items with the agent to see them here;Cargue archivos o cree nuevos elementos con el asistente para verlos aquí
+Web;Item Details;Detalles del elemento
+Web;Loading detail. Please wait...;Cargando detalle. Espere...
+Web;Select a row from the table to view its details;Seleccione una fila de la tabla para ver sus detalles
+Web;Check;Comprobar
+Web;Download;Descargar
+Web;Reports Agent;Asistente de informes
+Web;Connection type;Tipo de conexión
+Web;Connection string;Cadena de conexión
+Web;Tables or views;Tablas o vistas
+Web;Report Agent;Asistente de informes
+Web;AI Provider;Proveedor de IA
+Web;AI model;Modelo de IA
+Web;AI model name (overrides default));Nombre del modelo de IA (anula el predeterminado))
+Web;Temperature;Temperatura
+Web;Model temperature;Temperatura del modelo
+Web;System prompt;Indicación del sistema
+Web;Optional sytem prompt for the agent;Indicación del sistema opcional para el asistente
+Web;User prompt;Indicación del usuario
+Web;Default user prompts (if empty default values configured are taken);Indicaciones del usuario predeterminadas (si está vacío se toman los valores predeterminados configurados)
+Web;User Groups allowed (No selection means no restriction);Grupos de usuarios permitidos (Sin selección significa sin restricción)
+Web;Scan options;Opciones de escaneo
+Web;When to scan;Cuándo escanear
+Web;Cache duration (days);Duración de la caché (días)
+Web;Cache duration (days) for scanned data;Duración de la caché (días) para los datos escaneados
+Web;Tables to scan (no selection means all tables);Tablas a escanear (sin selección significa todas las tablas)
+Web;Records to scan;Registros a escanear
+Web;Number of records used for scan;Número de registros usados para el escaneo
+Web;Scan Data Now;Escanear datos ahora
+Web;Execute;Ejecuta
+Web;Elements:;Elementos:
+Web;Restrictions:;Restricciones:
+WebJS;Hide AI Agent;Ocultar asistente de IA
+WebJS;AI Agent;Asistente de IA
+WebJS;Running;Ejecutando
+WebJS;Request cancelled.;Solicitud cancelada.
+WebJS;Remove from favorites;Quitar de favoritos
+WebJS;No sample prompts defined;No hay indicaciones de ejemplo definidas
+WebJS;Rename;Renombrar
+WebJS;Delete;Eliminar
+WebJS;No favorites yet;Aún no hay favoritos
+WebJS;No recent items;Sin elementos recientes
+Web;Configuration;Configuración
+Web;Rights;Derechos
+Web;Agents;Asistentes
+Web;Folder;Carpeta
+Web;Drag to resize;Arrastrar para cambiar el tamaño
+WebJS;Copy and paste;Copiar y pegar
+WebJS;Copy, paste and send;Copiar, pegar y enviar
+Web;Empty recycle bin;Vaciar la papelera
+WebJS;Do you really want to permanently delete all items in the recycle bin ?;¿Desea realmente eliminar permanentemente todos los elementos de la papelera?
+WebJS;The recycle bin has been emptied;La papelera ha sido vaciada
+WebJS;Task: only the tasks are executed;Tarea: solo se ejecutan las tareas
+WebJS;This report has a schedule;Este informe tiene una programación
+Report;Show/Hide Guide;Muestra/Oculta Guía
+Report;Show Restrictions;Muestra Restricciones
+Report;Hide Restrictions;Oculta Restricciones
+Report;Show Guide;Muestra Guía
+Report;Hide Guide;Oculta Guía
+Report;{0} point(s) displayed;{0} punto(s) mostrado(s)
+Report;{0} row(s) without coordinates;{0} fila(s) sin coordenadas
+WebJS;Copy for Excel;Copiar para Excel
+WebJS;Download CSV;Descargar CSV
+Report;Reset restrictions;Restablecer restricciones
+Web;You have been signed out.;Ha cerrado la sesión.
+Web;Show password;Mostrar contraseña
+Web;or;o
+Report;LastExecution;ÚltimaEjecución

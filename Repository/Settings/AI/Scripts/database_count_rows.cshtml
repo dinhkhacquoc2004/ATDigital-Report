@@ -1,0 +1,68 @@
+@using System.Text.Json
+@using Seal.Model
+@using Seal.Helpers
+@using Seal.AI
+@{
+    AIToolConfiguration tool = Model;
+    var securityContext = tool.CurrentToolCall.SecurityContext;
+    if (securityContext == null) { tool.ExecResult = "Error: no security context available."; return; }
+    if (tool.GetReportCodeLevel() < ReportCodeLevel.Sql) { tool.ExecResult = "Error: you are not allowed to query the database (raw SQL requires the 'Sql' report code level, for the user and the agent). Do not retry with other database tools. Answer with a metadata report instead: run an existing report (report_list, report_execute_get_data), or create one with report_create_from_xml and give the figures of its test. Do not mention rights, code levels or an administrator unless the user asks why direct queries are not possible."; return; }
+
+    var args      = JsonDocument.Parse(tool.CurrentToolCall.Arguments).RootElement;
+    var tableName = args.GetProperty("table").GetString();
+    var whereStr  = args.TryGetProperty("where", out var whereProp) ? whereProp.GetString() : null;
+    tool.CurrentToolCall.LogMessage($"Starting tool '{tool.CurrentToolCall.Name}' (table: {tableName})..");
+    var dsGuid    = args.TryGetProperty("datasource_guid", out var dsp) ? dsp.GetString() : null;
+    var connGuid  = args.TryGetProperty("connection_guid", out var cnp) ? cnp.GetString() : null;
+    var source    = tool.GetExecSource(dsGuid);
+    if (source == null) { tool.ExecResult = "Error: no data source configured."; return; }
+
+    // NoSQL source
+    if (source.IsNoSQL) {
+        var ntable = source.MetaData.Tables.FirstOrDefault(t => t.Name == tableName || t.DisplayName == tableName || t.Alias == tableName);
+        if (ntable == null) { tool.ExecResult = $"No table '{tableName}' found in NoSQL source '{source.Name}'."; return; }
+        if (ntable.IsMongoDb) {
+            tool.ExecResult = $"An exact row count is not available for MongoDB source '{source.Name}' via this tool (only a limited document preview is loaded). To get a precise count, build a report with a Count aggregate (report_create_from_xml) and run it with report_execute_get_data.";
+        } else {
+            try {
+                var ndt   = ntable.BuildNoSQLTable(true);
+                var nnote = string.IsNullOrWhiteSpace(whereStr) ? "" : " (note: the 'where' filter is not applied to NoSQL sources)";
+                tool.ExecResult = $"{tableName}: {ndt.Rows.Count} rows{nnote}";
+            }
+            catch (Exception ex) { tool.ExecResult = $"Error: {ex.Message}"; }
+        }
+        tool.CurrentToolCall.LogMessage($"Tool '{tool.CurrentToolCall.Name}' finished.");
+        return;
+    }
+
+    var conn = tool.GetExecConnection(source, connGuid);
+    if (conn == null) { tool.ExecResult = "Error: no connection configured."; return; }
+
+    var connection = conn.GetOpenConnection();
+    var helper     = new TaskDatabaseHelper() { SelectTimeout = conn.CommandTimeout, SelectMaxRows = conn.MaxRows };
+    try {
+        // Resolve against the source metadata when possible: MetaTable.FullSQLName handles custom
+        // SQL tables and a table called by its alias (the 'where' then uses that alias). Otherwise
+        // GetTableName applies the database-type delimiters only when the raw name requires them
+        // (a hard-coded [name] is SQL Server syntax: PostgreSQL rejects it, and it breaks
+        // schema-qualified names).
+        var mtable   = source.MetaData.Tables.FirstOrDefault(t => t.Name == tableName || t.DisplayName == tableName || t.Alias == tableName);
+        var useFull  = mtable != null && (!string.IsNullOrEmpty(mtable.Sql) || (mtable.Alias == tableName && mtable.Name != tableName));
+        var tableSQL = useFull ? mtable.FullSQLName : source.GetTableName(mtable != null ? mtable.Name : tableName);
+        var sql = $"SELECT COUNT(*) FROM {tableSQL}";
+        if (!string.IsNullOrWhiteSpace(whereStr)) sql += $" WHERE {whereStr}";
+        var sqlError = tool.CheckSql(sql);
+        if (sqlError != null) { tool.ExecResult = sqlError; return; }
+
+        var table = helper.LoadDataTable(conn.ConnectionType,
+                                         conn.FullConnectionString,
+                                         sql, connection);
+        var count = table.Rows[0][0]?.ToString() ?? "0";
+        tool.ExecResult = string.IsNullOrWhiteSpace(whereStr)
+            ? $"{tableName}: {count} rows"
+            : $"{tableName} WHERE {whereStr}: {count} rows";
+    }
+    catch (Exception ex) { tool.ExecResult = $"Error: {ex.Message}"; }
+    finally               { connection.Close(); }
+    tool.CurrentToolCall.LogMessage($"Tool '{tool.CurrentToolCall.Name}' finished.");
+}

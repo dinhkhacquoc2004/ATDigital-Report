@@ -1,0 +1,6 @@
+{
+  "Host": "localhost",
+  "Port": 55432,
+  "Database": "MEAS",
+  "Username": "vpl_reader"
+}

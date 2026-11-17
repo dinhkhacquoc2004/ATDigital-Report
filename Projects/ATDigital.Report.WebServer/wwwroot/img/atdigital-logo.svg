@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Placeholder. Replace both copies when the official ATDigital logo is available. -->
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#0c376b" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+  <path fill="#fff" fill-rule="evenodd" d="M8 44l9-24h7l9 24h-6l-2-6h-9l-2 6zm10-11h5l-2.5-7zM31 20h25v6h-9v18h-7V26h-9z"/>
+</svg>

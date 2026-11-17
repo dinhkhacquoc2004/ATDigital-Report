@@ -1,0 +1,131 @@
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file 
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# User-specific files (MonoDevelop/Xamarin Studio)
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+TestFiles/
+
+#specific for Seal Report
+Repository/Databases/Audit.sqlite
+work/
+Repository/Sources/_*.scfx
+Repository/Sources/_*.xml
+Repository/Devices/Email/_*.scfx
+Repository/Devices/FileServer/_*.scfx
+#Seal Data Entry module (closed, tracked in SealAriacom\Modules\SealDataEntry, deployed here by its deploy.ps1)
+Repository/Views/DataTableEditor*.cshtml
+Repository/Views/Renderers/*/DataTableEditor*.cshtml
+[Pp]ackages/
+temp/
+Assemblies/
+Logs/
+Loaded/
+SpecialFolders/
+Projects/SealDocumentation/Help/
+*.pubxml
+Repository/SubReports/_*.srex
+#Personal access tokens of the MCP server (hashes of the user tokens)
+Repository/Security/McpTokens/
+*.srl
+
+# =========================
+# Operating System Files
+# =========================
+
+# OSX
+# =========================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear on external disk
+.Spotlight-V100
+.Trashes
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+TEST_*.scfx
+Repository/Databases/Audit.ldb
+*.ldb
+Projects/SealDocumentation/Help.zip
+*.nupkg
+CLAUDE.md
+/Repository/Sources/_work
+Repository/Settings/AI/AIConfiguration_AIProviders.xml
+/Repository/Reports/Tests/Output
+/Repository/Reports/System/Tests/Output
+/.claude
+/Repository/Sources/Private
+/Repository/Settings/ATDigital.pgpass
+
+# Local configuration, credentials and generated output
+.idea/
+.codex/
+artifacts/
+*.secret
+*pgpass*
+
+# User request: publish source without Markdown instructions, prompts or plans.
+*.[mM][dD]
+!THIRD-PARTY-NOTICES.md
+!**/LICENSE.md
+!**/LICENSE-MIT.md
+!**/LICENSE-APACHE.md
+!**/COPYING.md
+!**/NOTICE.md
+
+# Root build helpers are source code; generated build trees stay ignored.
+!/build/
+/build/*
+!/build/*.ps1
+!/build/*.py
+!/build/*.sql
+
+# AI prompt documents are intentionally excluded from this distribution.
+/Repository/Settings/AI/Prompts/
+/Repository/Settings/AI/Samples/
+/Repository/Settings/AI/Skills/

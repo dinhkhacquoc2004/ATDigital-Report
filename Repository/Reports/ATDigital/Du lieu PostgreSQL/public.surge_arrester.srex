@@ -1,0 +1,437 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>c54f6ef6-67da-45d3-525e-059961a67941</GUID>
+  <DisplayName>public.surge_arrester</DisplayName>
+  <ViewGUID>b117895f-97c9-6fed-5e22-d2229361ae00</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</GUID>
+      <Name>ATDigital Report (Repository)</Name>
+      <ConnectionGUID>e7256713-105a-4b06-8f80-6f970ab0c864</ConnectionGUID>
+      <MetaSourceGUID>ae6ac969-9b32-4c32-9d84-a48c90a5b471</MetaSourceGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>68bbd2c7-dd43-ee97-aae0-5e92df5d9805</GUID>
+      <Name>Tong so ban ghi</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>d13994e8-9690-5678-a503-efe79f61b224</GUID>
+          <Name>total_records</Name>
+          <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>8a439d44-af8e-f2cd-9d5d-0b9aba508294</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>5a451f65-0e9b-9501-7bcf-26a4774b0ad1</GUID>
+          <Name>queried_at</Name>
+          <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>9fd85c03-e68e-900b-8c34-a35833129c69</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>4491d01e-46eb-7e55-c551-cf9314aaa58a</GUID>
+        <Sql>SELECT COUNT(*)::text AS total_records, CURRENT_TIMESTAMP::text AS queried_at FROM "public"."surge_arrester"</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>8a439d44-af8e-f2cd-9d5d-0b9aba508294</GUID>
+            <Name>total_records</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Tổng số bản ghi của bảng</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>9fd85c03-e68e-900b-8c34-a35833129c69</GUID>
+            <Name>queried_at</Name>
+            <Type>Text</Type>
+            <Category>Tong so ban ghi</Category>
+            <DisplayName>Thời điểm truy vấn (theo DB)</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+    </ReportModel>
+    <ReportModel>
+      <GUID>9cbe93e6-94db-1179-df71-f2ee88756c33</GUID>
+      <Name>surge_arrester</Name>
+      <SourceGUID>3013e6c5-28ef-9a07-d0e7-84108f3b2678</SourceGUID>
+      <Alias>Master</Alias>
+      <KeepColNames>true</KeepColNames>
+      <UseRawSQL>true</UseRawSQL>
+      <UseSelectDistinct>false</UseSelectDistinct>
+      <CommandTimeout>60</CommandTimeout>
+      <Elements>
+        <ReportElement>
+          <GUID>e4783430-ae8e-070f-ad90-3b860245d3d9</GUID>
+          <Name>_atdigital_row_number</Name>
+          <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>aea455af-a470-7de4-ac57-fd02868adae0</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>55084c0b-5ea0-03c3-94f4-b1a726aec665</GUID>
+          <Name>id</Name>
+          <DisplayName>id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>a6ec4ae8-314d-63b3-9d1f-2bfc38db4f16</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a9f05a74-95e7-5700-471f-f05fe244a618</GUID>
+          <Name>asset_type</Name>
+          <DisplayName>asset_type</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>149904f1-3a3a-8c82-fba1-633207ea6f4c</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>196c412b-3d98-fdd3-17e7-398afc299231</GUID>
+          <Name>asset_info_id</Name>
+          <DisplayName>asset_info_id</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>d7365226-118c-755f-9f51-4c2b4e04e3d1</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>1fd6dddd-1e2c-8190-db6f-0b43973efd5e</GUID>
+          <Name>created_datetime</Name>
+          <DisplayName>created_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>dffac995-a258-909c-15eb-0aaeb9ddb1cf</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a5746cae-0263-bbca-8167-956b5efc4af1</GUID>
+          <Name>updated_datetime</Name>
+          <DisplayName>updated_datetime</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>17b588de-dda6-aa19-dd33-440d987d5edf</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>638dfa67-3f59-d977-bbf5-18eacb6b8238</GUID>
+          <Name>created_user</Name>
+          <DisplayName>created_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>3ba470b1-ccf1-86cf-b4bb-c0af6d6d22b5</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>e8536074-9d99-3b9d-e2f4-0104b36e89b5</GUID>
+          <Name>updated_user</Name>
+          <DisplayName>updated_user</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>48290bec-3658-d9a9-1811-9035e62314eb</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>a1b5ed2e-ae4d-5589-5c18-3b5ddba4a4f0</GUID>
+          <Name>status</Name>
+          <DisplayName>status</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>45d8154a-78c9-0432-db41-bbc9146fe0ac</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>f253113d-2159-9b9a-646f-96c29b6413ac</GUID>
+          <Name>asset_system_code</Name>
+          <DisplayName>asset_system_code</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>ce2ec588-1ac9-a1c4-eeed-0336aed3797e</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4cf0ffc7-4db5-68e1-bee7-a7846cb904b5</GUID>
+          <Name>position</Name>
+          <DisplayName>position</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>a4b8da9e-13bf-050a-066c-eb2ae19a4ffb</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>4929973d-d268-e95f-043d-33d0c4820e1b</GUID>
+          <Name>unit_count</Name>
+          <DisplayName>unit_count</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>5b0791ae-3a04-9b19-7a97-8862505db15d</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>c75df453-e740-e6a7-66a5-b3e5eb0058ec</GUID>
+          <Name>winding</Name>
+          <DisplayName>winding</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <ContainsHtml>false</ContainsHtml>
+          <MetaColumnGUID>438154f6-183b-8991-c015-0df2524a4af8</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+      <Table>
+        <GUID>95d41c4e-9923-35e2-ca7d-d277fa0ab30f</GUID>
+        <Sql>SELECT
+  row_number() OVER (ORDER BY t.ctid) AS "_atdigital_row_number",
+  t."id"::text AS "id",
+  t."asset_type"::text AS "asset_type",
+  t."asset_info_id"::text AS "asset_info_id",
+  t."created_datetime"::text AS "created_datetime",
+  t."updated_datetime"::text AS "updated_datetime",
+  t."created_user"::text AS "created_user",
+  t."updated_user"::text AS "updated_user",
+  t."status"::text AS "status",
+  t."asset_system_code"::text AS "asset_system_code",
+  t."position"::text AS "position",
+  t."unit_count"::text AS "unit_count",
+  t."winding"::text AS "winding"
+FROM "public"."surge_arrester" t
+WHERE ({CommonValue_Search} = '' OR concat_ws(' ', t."id"::text, t."asset_type"::text, t."asset_info_id"::text, t."created_datetime"::text, t."updated_datetime"::text, t."created_user"::text, t."updated_user"::text, t."status"::text, t."asset_system_code"::text, t."position"::text, t."unit_count"::text, t."winding"::text) ILIKE '%' || {CommonValue_Search} || '%')
+ORDER BY t.ctid
+LIMIT LEAST(500, GREATEST(1, {CommonValue_PageSize}))
+OFFSET (GREATEST(1, {CommonValue_Page}) - 1) * LEAST(500, GREATEST(1, {CommonValue_PageSize}))</Sql>
+        <Alias>Master</Alias>
+        <KeepColumnNames>true</KeepColumnNames>
+        <DynamicColumns>true</DynamicColumns>
+        <Columns>
+          <MetaColumn>
+            <GUID>aea455af-a470-7de4-ac57-fd02868adae0</GUID>
+            <Name>_atdigital_row_number</Name>
+            <Type>Numeric</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>STT (sau khi tìm kiếm)</DisplayName>
+            <DisplayOrder>1</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a6ec4ae8-314d-63b3-9d1f-2bfc38db4f16</GUID>
+            <Name>id</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>id</DisplayName>
+            <DisplayOrder>2</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>149904f1-3a3a-8c82-fba1-633207ea6f4c</GUID>
+            <Name>asset_type</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>asset_type</DisplayName>
+            <DisplayOrder>3</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>d7365226-118c-755f-9f51-4c2b4e04e3d1</GUID>
+            <Name>asset_info_id</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>asset_info_id</DisplayName>
+            <DisplayOrder>4</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>dffac995-a258-909c-15eb-0aaeb9ddb1cf</GUID>
+            <Name>created_datetime</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>created_datetime</DisplayName>
+            <DisplayOrder>5</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>17b588de-dda6-aa19-dd33-440d987d5edf</GUID>
+            <Name>updated_datetime</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>updated_datetime</DisplayName>
+            <DisplayOrder>6</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>3ba470b1-ccf1-86cf-b4bb-c0af6d6d22b5</GUID>
+            <Name>created_user</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>created_user</DisplayName>
+            <DisplayOrder>7</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>48290bec-3658-d9a9-1811-9035e62314eb</GUID>
+            <Name>updated_user</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>updated_user</DisplayName>
+            <DisplayOrder>8</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>45d8154a-78c9-0432-db41-bbc9146fe0ac</GUID>
+            <Name>status</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>status</DisplayName>
+            <DisplayOrder>9</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>ce2ec588-1ac9-a1c4-eeed-0336aed3797e</GUID>
+            <Name>asset_system_code</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>asset_system_code</DisplayName>
+            <DisplayOrder>10</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>a4b8da9e-13bf-050a-066c-eb2ae19a4ffb</GUID>
+            <Name>position</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>position</DisplayName>
+            <DisplayOrder>11</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>5b0791ae-3a04-9b19-7a97-8862505db15d</GUID>
+            <Name>unit_count</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>unit_count</DisplayName>
+            <DisplayOrder>12</DisplayOrder>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>438154f6-183b-8991-c015-0df2524a4af8</GUID>
+            <Name>winding</Name>
+            <Type>Text</Type>
+            <Category>surge_arrester</Category>
+            <DisplayName>winding</DisplayName>
+            <DisplayOrder>13</DisplayOrder>
+          </MetaColumn>
+        </Columns>
+      </Table>
+      <CommonRestrictions>
+        <ReportRestriction>
+          <GUID>6bde19bc-fc17-4c93-36bc-f42fa9e55978</GUID>
+          <Name>Search</Name>
+          <DisplayName>Tìm trong dữ liệu</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>0bedce0f-e672-e47e-9fc5-8aa364a38da4</GUID>
+          <Name>Page</Name>
+          <DisplayName>Trang dữ liệu (từ 1)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>1</Value1>
+        </ReportRestriction>
+        <ReportRestriction>
+          <GUID>bbc1b008-b5db-69fa-88be-0dde41bf5cb1</GUID>
+          <Name>PageSize</Name>
+          <DisplayName>Số dòng mỗi lần tải (1–500)</DisplayName>
+          <Type>Numeric</Type>
+          <TypeEd>Numeric</TypeEd>
+          <TypeRe>Numeric</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1>100</Value1>
+        </ReportRestriction>
+      </CommonRestrictions>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>b117895f-97c9-6fed-5e22-d2229361ae00</GUID>
+      <Name>public.surge_arrester</Name>
+      <Views>
+        <ReportView>
+          <GUID>53602fd9-0c42-3347-b011-1de2d2cf81ba</GUID>
+          <Name>Tong so ban ghi</Name>
+          <Views>
+            <ReportView>
+              <GUID>d7652146-aee7-132c-a8b5-6b89b7ae6a1d</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>68bbd2c7-dd43-ee97-aae0-5e92df5d9805</ModelGUID>
+          <SortOrder>1</SortOrder>
+        </ReportView>
+        <ReportView>
+          <GUID>1c6a8970-7afb-3276-3d02-89efaa8ca8c3</GUID>
+          <Name>surge_arrester</Name>
+          <Views>
+            <ReportView>
+              <GUID>3c058e6e-08af-86c0-82e3-d0a80a77c375</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+              <Parameters>
+                <Parameter>
+                  <Name>data_tables_pagination_size</Name>
+                  <Value>25</Value>
+                </Parameter>
+              </Parameters>
+              <SortOrder>1</SortOrder>
+            </ReportView>
+          </Views>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>9cbe93e6-94db-1179-df71-f2ee88756c33</ModelGUID>
+          <SortOrder>2</SortOrder>
+        </ReportView>
+      </Views>
+      <TemplateName>Report</TemplateName>
+      <Parameters>
+        <Parameter>
+          <Name>report_description</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>report_summary</Name>
+          <Value>Đọc trực tiếp từ PostgreSQL. Tổng số bản ghi tính trước khi tìm kiếm. Để xem tiếp: đổi Trang dữ liệu rồi bấm Execute. Số dòng tối đa mỗi lần tải là 500. Các giá trị được giữ ở dạng văn bản để xem đầy đủ độ chính xác và kiểu dữ liệu gốc; mọi giá trị status đều được giữ nguyên. Cột mật khẩu/token được che bằng [DA AN].</Value>
+        </Parameter>
+        <Parameter>
+          <Name>force_execution</Name>
+          <Value>True</Value>
+        </Parameter>
+      </Parameters>
+      <SortOrder>0</SortOrder>
+    </ReportView>
+  </Views>
+  <Cancel>false</Cancel>
+</Report>

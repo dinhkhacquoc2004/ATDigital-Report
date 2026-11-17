@@ -1,0 +1,151 @@
+@using System.IO
+@using System.Linq
+@using System.Text
+@using System.Text.Json
+@using Seal.Model
+@using Seal.AI
+@{
+    AIToolConfiguration tool = Model;
+    var repo            = tool.GetRepository(); // includes the Data Sources built for the user
+    var securityContext = tool.CurrentToolCall.SecurityContext;
+    if (securityContext == null) { tool.ExecResult = "Error: no security context available."; return; }
+
+    var args         = JsonDocument.Parse(tool.CurrentToolCall.Arguments).RootElement;
+    var relativePath = Seal.Helpers.FileHelper.ConvertOSFilePath(args.GetProperty("path").GetString());
+    tool.CurrentToolCall.LogMessage($"Starting tool '{tool.CurrentToolCall.Name}' (path: {relativePath})..");
+
+    // Resolve full path across all three repository roots
+    var roots = new System.Collections.Generic.Dictionary<string, string>
+    {
+        ["Reports"]  = repo.ReportsFolder,
+        ["Personal"] = repo.GetPersonalFolder(securityContext),
+    };
+
+    string fullPath = null;
+    foreach (var kv in roots)
+    {
+        var candidate = relativePath.StartsWith(kv.Key + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+            ? Path.Combine(kv.Value, relativePath.Substring(kv.Key.Length + 1))
+            : Path.Combine(kv.Value, relativePath);
+        if (File.Exists(candidate)) { fullPath = candidate; break; }
+    }
+
+    if (fullPath == null) { tool.ExecResult = $"Error: report '{relativePath}' not found."; return; }
+
+
+    if (!securityContext.HasFolderRight(Path.GetDirectoryName(fullPath), 1))
+        { tool.ExecResult = $"Error: access denied to '{relativePath}'."; return; }
+
+    Report report;
+    try { report = Report.LoadFromFile(fullPath, repo, refreshEnums: false); }
+    catch (Exception ex) { tool.ExecResult = $"Error loading report: {ex.Message}"; return; }
+
+    var sb = new StringBuilder();
+
+    // Header
+    var displayName = !string.IsNullOrEmpty(report.DisplayName) && !report.DisplayName.StartsWith("@")
+                      ? report.DisplayName : Path.GetFileNameWithoutExtension(fullPath);
+    var description = report.GetMetaInfo("Description") ?? "";
+    sb.AppendLine($"# {displayName}");
+    sb.AppendLine($"Path: {relativePath}");
+    if (!string.IsNullOrEmpty(description)) sb.AppendLine($"Description: {description}");
+    sb.AppendLine();
+
+    // Input values (prompted restrictions at report level)
+    if (report.InputValues.Count > 0)
+    {
+        sb.AppendLine("## Input values");
+        foreach (var iv in report.InputValues)
+            sb.AppendLine($"  {iv.DisplayNameEl} [prompt={iv.Prompt}, required={iv.Required}]");
+        sb.AppendLine();
+    }
+
+    // Models
+    foreach (var model in report.Models)
+    {
+        var sourceName = model.Source?.Name ?? "?";
+        sb.AppendLine($"## Model '{model.Name}' (source: {sourceName})");
+
+        // Elements
+        if (model.Elements.Count > 0)
+        {
+            sb.AppendLine("  Elements:");
+            foreach (var el in model.Elements)
+            {
+                var agg = el.PivotPosition == PivotPosition.Data ? $", {el.AggregateFunction}" : "";
+                sb.AppendLine($"    {el.DisplayNameEl} [{el.PivotPosition}{agg}]");
+            }
+        }
+
+        // Restrictions
+        var allRestrictions = model.Restrictions.Concat(model.AggregateRestrictions).ToList();
+        if (allRestrictions.Count > 0)
+        {
+            sb.AppendLine("  Restrictions:");
+            foreach (var r in allRestrictions)
+            {
+                var flags = new System.Collections.Generic.List<string>();
+                if (r.Prompt != PromptType.None) flags.Add($"prompt={r.Prompt}");
+                if (r.Required) flags.Add("required");
+                var flagStr = flags.Count > 0 ? $" [{string.Join(", ", flags)}]" : "";
+                sb.AppendLine($"    {r.DisplayNameEl}{flagStr}");
+            }
+        }
+
+        // Joins changed for the model
+        if (model.JoinOverrides.Count > 0 && model.Source != null)
+        {
+            sb.AppendLine("  Join overrides:");
+            foreach (var jo in model.JoinOverrides)
+            {
+                var join = model.Source.MetaData.Joins.FirstOrDefault(j => j.GUID == jo.JoinGUID);
+                sb.AppendLine($"    {(join != null ? join.Name : jo.JoinGUID)}: {jo.GetDescription()}{(string.IsNullOrWhiteSpace(jo.AdditionalClause) ? "" : $" ({jo.AdditionalClause.Trim()})")}");
+            }
+        }
+
+        sb.AppendLine();
+    }
+
+    // Outputs
+    if (report.Outputs.Count > 0)
+    {
+        sb.AppendLine("## Outputs");
+        foreach (var output in report.Outputs)
+        {
+            var formatParam = output.ViewParameters.FirstOrDefault(p => p.Name == "report_format");
+            var fmt = formatParam != null ? formatParam.Value : "html";
+            string deviceType =
+                output.Device is OutputFolderDevice     ? "folder" :
+                output.Device is OutputEmailDevice      ? "email"  :
+                output.Device is OutputFileServerDevice ? "ftp"    : "other";
+            sb.AppendLine($"  Output '{output.Name}' [{deviceType}] (outputGUID='{output.GUID}', device='{output.Device?.Name}'): folder='{output.FolderPath}', file='{output.FileName}', format='{fmt}'");
+        }
+        sb.AppendLine();
+    }
+
+    // Schedules
+    if (report.Schedules.Count > 0)
+    {
+        sb.AppendLine("## Schedules");
+        foreach (var schedule in report.Schedules)
+        {
+            var schedInfo = Repository.Instance.UseSealScheduler
+                ? $"type={schedule.SealType}, start={schedule.SealStart:yyyy-MM-dd HH:mm}, enabled={schedule.SealEnabled}"
+                : $"Windows Task Scheduler (task: {schedule.TaskName})";
+            sb.AppendLine($"  Schedule '{schedule.Name}' (scheduleGUID='{schedule.GUID}', outputGUID='{schedule.OutputGUID}'): {schedInfo}");
+        }
+        sb.AppendLine();
+    }
+
+    // Schedules of the user (My schedules): they are not defined in the report
+    var webSchedules = securityContext.CanUseWebSchedules ? SealSchedule.LoadWebSchedules(securityContext).Where(s => s.ReportGUID == report.GUID).ToList() : new System.Collections.Generic.List<SealSchedule>();
+    if (webSchedules.Count > 0)
+    {
+        sb.AppendLine("## My schedules");
+        foreach (var schedule in webSchedules) sb.AppendLine("  " + AIReportWriter.DescribeWebSchedule(schedule));
+        sb.AppendLine();
+    }
+
+    tool.ExecResult = sb.ToString();
+    tool.CurrentToolCall.LogMessage($"Tool '{tool.CurrentToolCall.Name}' finished.");
+}
