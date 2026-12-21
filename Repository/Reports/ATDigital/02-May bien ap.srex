@@ -788,7 +788,7 @@ UNION ALL SELECT 'Tần số định mức',COUNT(rated_frequency)::bigint,COUNT
     </ReportModel>
     <ReportModel>
       <GUID>a711e7eb-c511-78d9-f402-1388a2d776fd</GUID>
-      <Name>Máy biến áp cập nhật gần nhất</Name>
+      <Name>Danh sách máy biến áp</Name>
       <SourceGUID>d8560e2d-8a39-0432-19cf-489594a65b1e</SourceGUID>
       <Alias>Master</Alias>
       <KeepColNames>true</KeepColNames>
@@ -875,6 +875,19 @@ UNION ALL SELECT 'Tần số định mức',COUNT(rated_frequency)::bigint,COUNT
           <MetaColumnGUID>528a4c6e-bb32-990c-21d6-d3771ca726cb</MetaColumnGUID>
         </ReportElement>
         <ReportElement>
+          <GUID>f2aa211c-f535-bd4a-c477-dc8c34539b59</GUID>
+          <Name>ratio</Name>
+          <DisplayName>Ratio</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>0dee2845-662d-49cb-5e1c-55fe71b7a1fa</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
           <GUID>2b55b0c3-02e2-048b-226e-bf2bc7ce2a10</GUID>
           <Name>vector_group</Name>
           <DisplayName>Tổ đấu dây</DisplayName>
@@ -886,6 +899,32 @@ UNION ALL SELECT 'Tần số định mức',COUNT(rated_frequency)::bigint,COUNT
           <SerieDefinition>None</SerieDefinition>
           <ShowTotal>No</ShowTotal>
           <MetaColumnGUID>95b488ff-c9e7-1a20-5721-d039dd702805</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>8543faf8-5252-5ac4-96ac-878d26fbcd69</GUID>
+          <Name>tap_configuration</Name>
+          <DisplayName>Tap Configuration</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>19344103-d961-f6d4-e36f-fcc71715f5fd</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>386723f3-10ff-9e47-ec0b-b8e55567bdec</GUID>
+          <Name>uk</Name>
+          <DisplayName>Uk%</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <AggregateFunction>Sum</AggregateFunction>
+          <NumericStandardFormat>Numeric0</NumericStandardFormat>
+          <EChartsSerie>None</EChartsSerie>
+          <SerieDefinition>None</SerieDefinition>
+          <ShowTotal>No</ShowTotal>
+          <MetaColumnGUID>df57acb6-0a2a-9433-1eea-2208686313ae</MetaColumnGUID>
         </ReportElement>
         <ReportElement>
           <GUID>0a663a90-85cf-185e-2747-9615e6a3cdb9</GUID>
@@ -927,11 +966,56 @@ UNION ALL SELECT 'Tần số định mức',COUNT(rated_frequency)::bigint,COUNT
          COALESCE(NULLIF(BTRIM(m.name), ''), 'Chưa khai báo') ILIKE '%' || {CommonValue_Manufacturer} || '%')
     AND ({CommonValue_Year} = '' OR ai.manufacturing_year::text = {CommonValue_Year})
     AND ({CommonValue_Status} = '' OR COALESCE(t.status::text, 'NULL') = {CommonValue_Status})
-)SELECT id::text AS transformer_id, asset_name, manufacturer_name, serial_no,
-  manufacturing_year::text AS manufacturing_year, phases, vector_group,
-  CONCAT_WS(' ',rated_frequency::text,rated_frequency_unit) AS frequency,
-  status::text AS db_status FROM filtered_transformers
-ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
+), rated_voltages AS (
+  SELECT DISTINCT ON (vr.transformer_id, UPPER(vr.winding))
+    vr.transformer_id, UPPER(vr.winding) AS winding,
+    CASE WHEN UPPER(vr.voltage_l_l_unit) = 'V' THEN vr.voltage_l_l / 1000.0 ELSE vr.voltage_l_l END AS kv
+  FROM public.voltage_rating vr
+  JOIN filtered_transformers t ON t.id = vr.transformer_id
+  WHERE UPPER(vr.winding) IN ('PRIM', 'SEC', 'TERT')
+    AND vr.voltage_l_l::text NOT IN ('NaN', 'Infinity', '-Infinity')
+  ORDER BY vr.transformer_id, UPPER(vr.winding), vr.id DESC
+), voltage_ratios AS (
+  SELECT transformer_id, STRING_AGG(TRIM_SCALE(kv::text::numeric)::text, ' / ' ORDER BY
+    CASE winding WHEN 'PRIM' THEN 1 WHEN 'SEC' THEN 2 ELSE 3 END) || ' kV' AS ratio,
+    BOOL_OR(winding = 'TERT') AS has_tertiary
+  FROM rated_voltages GROUP BY transformer_id
+), impedances AS (
+  SELECT sci.transformer_id, ARRAY_AGG(DISTINCT sci.impedance::text) AS uk_values
+  FROM public.short_circuit_impedance sci
+  JOIN filtered_transformers t ON t.id = sci.transformer_id
+  WHERE sci.impedance::text NOT IN ('NaN', 'Infinity', '-Infinity')
+  GROUP BY sci.transformer_id
+), tap_types AS (
+  SELECT tc.transformer_id,
+    STRING_AGG(NULLIF(BTRIM(tc.type), ''), ', ' ORDER BY LOWER(BTRIM(tc.type)), tc.id) AS types
+  FROM public.tap_changer tc
+  JOIN filtered_transformers t ON t.id = tc.transformer_id
+  GROUP BY tc.transformer_id
+), tap_counts AS (
+  SELECT tc.transformer_id, COUNT(DISTINCT tv.voltage) AS voltage_count
+  FROM public.tap_changer tc
+  JOIN filtered_transformers t ON t.id = tc.transformer_id
+  JOIN public.tap_changer_voltage tv ON tv.tap_changer_id = tc.id AND tv.voltage IS NOT NULL
+  GROUP BY tc.transformer_id
+)
+SELECT t.id::text AS transformer_id, t.asset_name, t.manufacturer_name, t.serial_no,
+  t.manufacturing_year::text AS manufacturing_year, t.phases, t.vector_group,
+  t.vector_group_prim, t.vector_group_sec, t.vector_group_sec_val,
+  t.vector_group_tertiary, t.vector_group_tertiary_val,
+  COALESCE(v.has_tertiary, FALSE)
+    OR UPPER(COALESCE(t.asset_type, '')) IN ('THREE_WINDING', 'AUTO_WITH_TERT') AS has_tertiary,
+  v.ratio, CASE WHEN p.types IS NOT NULL OR c.voltage_count IS NOT NULL
+    THEN CONCAT_WS(' ', p.types, COALESCE(c.voltage_count, 0), 'taps') END AS tap_configuration,
+  i.uk_values, NULL::text AS uk, CONCAT_WS(' ',t.rated_frequency::text,t.rated_frequency_unit) AS frequency,
+  t.status::text AS db_status
+FROM filtered_transformers t
+LEFT JOIN voltage_ratios v ON v.transformer_id = t.id
+LEFT JOIN impedances i ON i.transformer_id = t.id
+LEFT JOIN tap_types p ON p.transformer_id = t.id
+LEFT JOIN tap_counts c ON c.transformer_id = t.id
+ORDER BY CASE WHEN BTRIM(t.serial_no) NOT ILIKE '%unknown%' THEN LOWER(NULLIF(BTRIM(t.serial_no), '')) END
+  NULLS LAST, t.id</Sql>
         <Alias>Master</Alias>
         <DynamicColumns>true</DynamicColumns>
         <KeepColumnNames>true</KeepColumnNames>
@@ -941,63 +1025,84 @@ ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
             <Name>transformer_id</Name>
             <Type>Text</Type>
             <DisplayName>Mã máy</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>5db57bee-574e-fcb2-6ec3-dcec5ac68c2c</GUID>
             <Name>asset_name</Name>
             <Type>Text</Type>
             <DisplayName>Tên tài sản</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>4b6241f1-d236-bc7a-4587-6b6217de998e</GUID>
             <Name>manufacturer_name</Name>
             <Type>Text</Type>
             <DisplayName>Nhà sản xuất</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>821ef113-2e32-04d1-9396-a542e7224707</GUID>
             <Name>serial_no</Name>
             <Type>Text</Type>
             <DisplayName>Số serial</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>c41a8e20-98f7-e49a-905e-b6003b18de5b</GUID>
             <Name>manufacturing_year</Name>
             <Type>Text</Type>
             <DisplayName>Năm sản xuất</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>528a4c6e-bb32-990c-21d6-d3771ca726cb</GUID>
             <Name>phases</Name>
             <Type>Text</Type>
             <DisplayName>Số pha</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>0dee2845-662d-49cb-5e1c-55fe71b7a1fa</GUID>
+            <Name>ratio</Name>
+            <Type>Text</Type>
+            <DisplayName>Ratio</DisplayName>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>95b488ff-c9e7-1a20-5721-d039dd702805</GUID>
             <Name>vector_group</Name>
             <Type>Text</Type>
             <DisplayName>Tổ đấu dây</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>19344103-d961-f6d4-e36f-fcc71715f5fd</GUID>
+            <Name>tap_configuration</Name>
+            <Type>Text</Type>
+            <DisplayName>Tap Configuration</DisplayName>
+            <Category>Danh sách máy biến áp</Category>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>df57acb6-0a2a-9433-1eea-2208686313ae</GUID>
+            <Name>uk</Name>
+            <Type>Text</Type>
+            <DisplayName>Uk%</DisplayName>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>0a846c5a-a9a3-9826-80ba-a09c6c49809a</GUID>
             <Name>frequency</Name>
             <Type>Text</Type>
             <DisplayName>Tần số</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
           <MetaColumn>
             <GUID>10a4902c-6dac-e3cf-b31a-f41aceed57bb</GUID>
             <Name>db_status</Name>
             <Type>Text</Type>
             <DisplayName>Status DB</DisplayName>
-            <Category>Máy biến áp cập nhật gần nhất</Category>
+            <Category>Danh sách máy biến áp</Category>
           </MetaColumn>
         </Columns>
       </Table>
@@ -1039,6 +1144,23 @@ ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
           <Value1></Value1>
         </ReportRestriction>
       </CommonRestrictions>
+      <Restriction>[6d4d5732-bc33-5cc4-d24c-65e4bc354bbf]</Restriction>
+      <Restrictions>
+        <ReportRestriction>
+          <GUID>6d4d5732-bc33-5cc4-d24c-65e4bc354bbf</GUID>
+          <Name>TransformerTechnicalFilters</Name>
+          <DisplayName>Bộ lọc kỹ thuật</DisplayName>
+          <Type>Text</Type>
+          <TypeEd>Text</TypeEd>
+          <TypeRe>Text</TypeRe>
+          <Prompt>PromptOneValue</Prompt>
+          <Operator>ValueOnly</Operator>
+          <OperatorStyle>NotModifiable</OperatorStyle>
+          <Value1></Value1>
+          <MetaColumnGUID>83f73cc7-dcaa-1a5f-de13-69af437582fc</MetaColumnGUID>
+        </ReportRestriction>
+      </Restrictions>
+      <LoadScript>@{ Seal.Helpers.ATDigitalTransformerFilters.Apply((Seal.Model.ReportModel)Model); }</LoadScript>
     </ReportModel>
   </Models>
   <Views>
@@ -1100,7 +1222,7 @@ ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
           <Value>&lt;p class="atd-note"&gt;Để trống để xem tất cả. Status DB giữ nguyên giá trị gốc; bấm Execute để áp dụng bộ lọc.&lt;/p&gt;</Value>
         </Parameter>
       </Parameters>
-      <SortOrder>5</SortOrder>
+      <SortOrder>6</SortOrder>
       <Views>
         <ReportView>
           <GUID>3da1b665-fc9b-175c-7bb4-bc12e7895abc</GUID>
@@ -1475,8 +1597,21 @@ ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
           <SortOrder>3</SortOrder>
         </ReportView>
         <ReportView>
+          <GUID>cfff7df1-8896-fc77-6f6e-ca5d6c5f26f7</GUID>
+          <Name>Bộ lọc kỹ thuật</Name>
+          <TemplateName>Restrictions</TemplateName>
+          <RestrictionsGUID>
+            <string>6d4d5732-bc33-5cc4-d24c-65e4bc354bbf</string>
+          </RestrictionsGUID>
+          <UseCustomTemplate>true</UseCustomTemplate>
+          <CustomTemplate>@using Seal.Model
+@{ ReportView view = ((Report)Model).CurrentView; }
+@Include(view.GetPartialTemplateKey("Restrictions.iTransformerFilters", view), view)</CustomTemplate>
+          <SortOrder>4</SortOrder>
+        </ReportView>
+        <ReportView>
           <GUID>0f35e27e-7e12-7235-fa09-80c94cda97cc</GUID>
-          <Name>Máy biến áp cập nhật gần nhất</Name>
+          <Name>Danh sách máy biến áp</Name>
           <TemplateName>Model</TemplateName>
           <Parameters>
             <Parameter>
@@ -1497,25 +1632,41 @@ ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100</Sql>
             </Parameter>
             <Parameter>
               <Name>model_summary</Name>
-              <Value>&lt;h3 class="atd-section-title"&gt;100 máy biến áp cập nhật gần nhất&lt;/h3&gt;&lt;p class="atd-note"&gt;Danh sách chi tiết của bộ lọc đang chọn.&lt;/p&gt;</Value>
+              <Value>&lt;h3 class="atd-section-title"&gt;Danh sách máy biến áp&lt;/h3&gt;</Value>
+            </Parameter>
+            <Parameter>
+              <Name>force_execution</Name>
+              <Value>True</Value>
             </Parameter>
           </Parameters>
           <Views>
             <ReportView>
               <GUID>2c17f786-87bd-0d32-e76e-b49db3a332c1</GUID>
-              <Name>100 máy biến áp cập nhật gần nhất</Name>
+              <Name>Danh sách máy biến áp</Name>
               <TemplateName>Data Table</TemplateName>
               <Parameters>
                 <Parameter>
                   <Name>data_tables_pagination_size</Name>
                   <Value>10</Value>
                 </Parameter>
+                <Parameter>
+                  <Name>data_tables_sort_configuration</Name>
+                  <Value></Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_responsive</Name>
+                  <Value>False</Value>
+                </Parameter>
+                <Parameter>
+                  <Name>data_tables_scrollx</Name>
+                  <Value>True</Value>
+                </Parameter>
               </Parameters>
-              <SortOrder>4</SortOrder>
+              <SortOrder>5</SortOrder>
             </ReportView>
           </Views>
           <ModelGUID>a711e7eb-c511-78d9-f402-1388a2d776fd</ModelGUID>
-          <SortOrder>4</SortOrder>
+          <SortOrder>5</SortOrder>
         </ReportView>
       </Views>
     </ReportView>

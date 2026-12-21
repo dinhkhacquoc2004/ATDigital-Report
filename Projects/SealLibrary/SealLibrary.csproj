@@ -71,6 +71,7 @@
 		<Compile Include="..\SealLibraryWin\Helpers\CryptoHelper.cs" Link="Helpers\CryptoHelper.cs" />
 		<Compile Include="..\SealLibraryWin\Helpers\DataTableLoader.cs" Link="Helpers\DataTableLoader.cs" />
 		<Compile Include="..\SealLibraryWin\Helpers\ATDigitalDataQualityHelper.cs" Link="Helpers\ATDigitalDataQualityHelper.cs" />
+		<Compile Include="..\SealLibraryWin\Helpers\ATDigitalTransformerFilters.cs" Link="Helpers\ATDigitalTransformerFilters.cs" />
 		<Compile Include="..\SealLibraryWin\Helpers\AzureHelper.cs" Link="Helpers\AzureHelper.cs" />
 		<Compile Include="..\SealLibraryWin\Helpers\ExcelHelper.cs" Link="Helpers\ExcelHelper.cs" />
 		<Compile Include="..\SealLibraryWin\Helpers\FileHelper.cs" Link="Helpers\FileHelper.cs" />

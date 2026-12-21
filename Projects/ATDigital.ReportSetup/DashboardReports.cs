@@ -166,18 +166,69 @@ internal static class DashboardReports
             Dim("manufacturer_name", "Nhà sản xuất"), new Column("phase_group", "Số pha", "Text", "Column"),
             Measure("quantity", "Số máy", total: true));
         d.Table(matrix, "Bảng chéo: Nhà sản xuất × số pha", "Tổng hợp trên toàn bộ máy biến áp khớp bộ lọc.");
-        var details = d.Model("details", "Máy biến áp cập nhật gần nhất", TransformersCte + """
-            SELECT id::text AS transformer_id, asset_name, manufacturer_name, serial_no,
-              manufacturing_year::text AS manufacturing_year, phases, vector_group,
-              CONCAT_WS(' ',rated_frequency::text,rated_frequency_unit) AS frequency,
-              status::text AS db_status FROM filtered_transformers
-            ORDER BY updated_datetime DESC NULLS LAST,id DESC LIMIT 100
-            """, Dim("transformer_id", "Mã máy"), Dim("asset_name", "Tên tài sản"), Dim("manufacturer_name", "Nhà sản xuất"),
+        const string listTitle = "Danh sách máy biến áp";
+        var details = d.Model("details", listTitle, TransformersCte + TransformerDetailsSql,
+            Dim("transformer_id", "Mã máy"), Dim("asset_name", "Tên tài sản"), Dim("manufacturer_name", "Nhà sản xuất"),
             Dim("serial_no", "Số serial"), Dim("manufacturing_year", "Năm sản xuất"), Dim("phases", "Số pha"),
-            Dim("vector_group", "Tổ đấu dây"), Dim("frequency", "Tần số"), Dim("db_status", "Status DB"));
-        d.Table(details, "100 máy biến áp cập nhật gần nhất", "Danh sách chi tiết của bộ lọc đang chọn.");
+            Dim("ratio", "Ratio"), Dim("vector_group", "Tổ đấu dây"), Dim("tap_configuration", "Tap Configuration"),
+            Dim("uk", "Uk%"), Dim("frequency", "Tần số"), Dim("db_status", "Status DB"));
+        d.TransformerFilters(details);
+        d.Table(details, listTitle, "", transformerList: true);
         return d;
     }
+
+    private const string TransformerDetailsSql = """
+        , rated_voltages AS (
+          SELECT DISTINCT ON (vr.transformer_id, UPPER(vr.winding))
+            vr.transformer_id, UPPER(vr.winding) AS winding,
+            CASE WHEN UPPER(vr.voltage_l_l_unit) = 'V' THEN vr.voltage_l_l / 1000.0 ELSE vr.voltage_l_l END AS kv
+          FROM public.voltage_rating vr
+          JOIN filtered_transformers t ON t.id = vr.transformer_id
+          WHERE UPPER(vr.winding) IN ('PRIM', 'SEC', 'TERT')
+            AND vr.voltage_l_l::text NOT IN ('NaN', 'Infinity', '-Infinity')
+          ORDER BY vr.transformer_id, UPPER(vr.winding), vr.id DESC
+        ), voltage_ratios AS (
+          SELECT transformer_id, STRING_AGG(TRIM_SCALE(kv::text::numeric)::text, ' / ' ORDER BY
+            CASE winding WHEN 'PRIM' THEN 1 WHEN 'SEC' THEN 2 ELSE 3 END) || ' kV' AS ratio,
+            BOOL_OR(winding = 'TERT') AS has_tertiary
+          FROM rated_voltages GROUP BY transformer_id
+        ), impedances AS (
+          SELECT sci.transformer_id, ARRAY_AGG(DISTINCT sci.impedance::text) AS uk_values
+          FROM public.short_circuit_impedance sci
+          JOIN filtered_transformers t ON t.id = sci.transformer_id
+          WHERE sci.impedance::text NOT IN ('NaN', 'Infinity', '-Infinity')
+          GROUP BY sci.transformer_id
+        ), tap_types AS (
+          SELECT tc.transformer_id,
+            STRING_AGG(NULLIF(BTRIM(tc.type), ''), ', ' ORDER BY LOWER(BTRIM(tc.type)), tc.id) AS types
+          FROM public.tap_changer tc
+          JOIN filtered_transformers t ON t.id = tc.transformer_id
+          GROUP BY tc.transformer_id
+        ), tap_counts AS (
+          SELECT tc.transformer_id, COUNT(DISTINCT tv.voltage) AS voltage_count
+          FROM public.tap_changer tc
+          JOIN filtered_transformers t ON t.id = tc.transformer_id
+          JOIN public.tap_changer_voltage tv ON tv.tap_changer_id = tc.id AND tv.voltage IS NOT NULL
+          GROUP BY tc.transformer_id
+        )
+        SELECT t.id::text AS transformer_id, t.asset_name, t.manufacturer_name, t.serial_no,
+          t.manufacturing_year::text AS manufacturing_year, t.phases, t.vector_group,
+          t.vector_group_prim, t.vector_group_sec, t.vector_group_sec_val,
+          t.vector_group_tertiary, t.vector_group_tertiary_val,
+          COALESCE(v.has_tertiary, FALSE)
+            OR UPPER(COALESCE(t.asset_type, '')) IN ('THREE_WINDING', 'AUTO_WITH_TERT') AS has_tertiary,
+          v.ratio, CASE WHEN p.types IS NOT NULL OR c.voltage_count IS NOT NULL
+            THEN CONCAT_WS(' ', p.types, COALESCE(c.voltage_count, 0), 'taps') END AS tap_configuration,
+          i.uk_values, NULL::text AS uk, CONCAT_WS(' ',t.rated_frequency::text,t.rated_frequency_unit) AS frequency,
+          t.status::text AS db_status
+        FROM filtered_transformers t
+        LEFT JOIN voltage_ratios v ON v.transformer_id = t.id
+        LEFT JOIN impedances i ON i.transformer_id = t.id
+        LEFT JOIN tap_types p ON p.transformer_id = t.id
+        LEFT JOIN tap_counts c ON c.transformer_id = t.id
+        ORDER BY CASE WHEN BTRIM(t.serial_no) NOT ILIKE '%unknown%' THEN LOWER(NULLIF(BTRIM(t.serial_no), '')) END
+          NULLS LAST, t.id
+        """;
 
     private static Column Dim(string name, string label) => new(name, label, "Text", "Row");
     private static Column Axis(string name, string label) => new(name, label, "Text", "Row", Axis: true);
@@ -249,13 +300,38 @@ internal static class DashboardReports
             _views.Add(grid);
         }
 
-        public void Table(XElement model, string heading, string description)
+        public void TransformerFilters(XElement model)
+        {
+            var restriction = Filter("TransformerTechnicalFilters", "Bộ lọc kỹ thuật");
+            string restrictionId = restriction.Element("GUID")!.Value;
+            restriction.Add(E("MetaColumnGUID", model.Element("Elements")!.Elements()
+                .Single(e => e.Element("Name")!.Value == "transformer_id").Element("MetaColumnGUID")!.Value));
+            // Keep this restriction in the Seal model. In raw SQL mode the load script applies its values.
+            model.Add(E("Restriction", "[" + restrictionId + "]"), new XElement("Restrictions", restriction),
+                E("LoadScript", "@{ Seal.Helpers.ATDigitalTransformerFilters.Apply((Seal.Model.ReportModel)Model); }"));
+
+            _views.Add(View("technical-filters", "Restrictions", "Bộ lọc kỹ thuật",
+                new XElement("RestrictionsGUID", E("string", restrictionId)),
+                E("UseCustomTemplate", "true"),
+                E("CustomTemplate", """
+                    @using Seal.Model
+                    @{ ReportView view = ((Report)Model).CurrentView; }
+                    @Include(view.GetPartialTemplateKey("Restrictions.iTransformerFilters", view), view)
+                    """)));
+        }
+
+        public void Table(XElement model, string heading, string description, bool transformerList = false)
         {
             var table = View(model.Element("GUID")!.Value + ":table-view", "Data Table", heading,
-                P(("data_tables_pagination_size", "10")));
+                transformerList
+                    ? P(("data_tables_pagination_size", "10"), ("data_tables_sort_configuration", ""),
+                        ("data_tables_responsive", "False"), ("data_tables_scrollx", "True"))
+                    : P(("data_tables_pagination_size", "10")));
             var mv = ModelView(model, table, PanelStyle + "margin-bottom:18px;");
             mv.Element("Parameters")!.Add(new XElement("Parameter", E("Name", "model_summary"),
-                E("Value", "<h3 class=\"atd-section-title\">" + heading + "</h3><p class=\"atd-note\">" + description + "</p>")));
+                E("Value", "<h3 class=\"atd-section-title\">" + heading + "</h3>" +
+                    (description.Length == 0 ? "" : "<p class=\"atd-note\">" + description + "</p>"))));
+            if (transformerList) mv.Element("Parameters")!.Add(P(("force_execution", "True")).Elements());
             _views.Add(mv);
         }
 
