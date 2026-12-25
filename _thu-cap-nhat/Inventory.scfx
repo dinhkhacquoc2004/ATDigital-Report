@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<MetaSource>
+  <GUID>bcd16cb6-e6a8-5277-a0f6-3cc9e6b28daf</GUID>
+  <Name>Kiểm kê SQLite</Name>
+  <Connections>
+    <MetaConnection>
+      <GUID>002da90d-c8a9-578a-b3aa-eb1e66b5872d</GUID>
+      <Name>SQLite</Name>
+      <ConnectionType>SQLite</ConnectionType>
+      <DatabaseType>SQLite</DatabaseType>
+      
+    </MetaConnection>
+  </Connections>
+  <ConnectionGUID>002da90d-c8a9-578a-b3aa-eb1e66b5872d</ConnectionGUID>
+  <MetaData>
+    <Tables>
+      <MetaTable>
+        <GUID>69f8fa85-91c4-5b7b-a2c4-294ae47e0349</GUID>
+        <Name>inventory_items</Name>
+        <Alias>data</Alias>
+        <Columns>
+          <MetaColumn>
+            <GUID>811e78e3-b641-59d4-8b80-f9ea918fbfa3</GUID>
+            <Name>data.sku</Name>
+            <DisplayName>Mã hàng</DisplayName>
+            <Type>Text</Type>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>c9c564c3-cd6a-5fc7-b051-24bb9d939ef1</GUID>
+            <Name>data.shelf</Name>
+            <DisplayName>Vị trí kệ</DisplayName>
+            <Type>Text</Type>
+          </MetaColumn>
+          <MetaColumn>
+            <GUID>f131a9bf-6326-5c4e-8de8-11a54c6816e0</GUID>
+            <Name>data.quantity</Name>
+            <DisplayName>Tồn kho</DisplayName>
+            <Type>Numeric</Type>
+          </MetaColumn>
+        </Columns>
+      </MetaTable>
+    </Tables>
+  </MetaData>
+</MetaSource>

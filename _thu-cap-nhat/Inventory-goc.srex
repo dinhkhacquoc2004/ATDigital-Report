@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report>
+  <GUID>cf5eb16a-2919-547b-9983-88f301c0e209</GUID>
+  <DisplayName>Kiểm kê hàng tồn SQLite</DisplayName>
+  <ViewGUID>752d1cbe-7df0-579e-99f8-34b985de6e15</ViewGUID>
+  <Sources>
+    <ReportSource>
+      <GUID>ea059640-2753-5542-9b25-42da92f46e91</GUID>
+      <Name>SQLite (Repository)</Name>
+      <MetaSourceGUID>bcd16cb6-e6a8-5277-a0f6-3cc9e6b28daf</MetaSourceGUID>
+      <ConnectionGUID>1</ConnectionGUID>
+    </ReportSource>
+  </Sources>
+  <Models>
+    <ReportModel>
+      <GUID>8702ab6d-2817-50e2-9e9b-42536a152be1</GUID>
+      <Name>Kiểm kê hàng tồn SQLite</Name>
+      <SourceGUID>ea059640-2753-5542-9b25-42da92f46e91</SourceGUID>
+      <Elements>
+        <ReportElement>
+          <GUID>67896f40-7055-5e96-8aef-2c23093b9114</GUID>
+          <Name>sku</Name>
+          <DisplayName>Mã hàng</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>811e78e3-b641-59d4-8b80-f9ea918fbfa3</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>33c7984e-1427-57cc-9298-6565806ed650</GUID>
+          <Name>shelf</Name>
+          <DisplayName>Vị trí kệ</DisplayName>
+          <Type>Text</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>c9c564c3-cd6a-5fc7-b051-24bb9d939ef1</MetaColumnGUID>
+        </ReportElement>
+        <ReportElement>
+          <GUID>248553ce-01a5-55f0-b5d9-b2fbb6ce89ec</GUID>
+          <Name>quantity</Name>
+          <DisplayName>Tồn kho</DisplayName>
+          <Type>Numeric</Type>
+          <PivotPosition>Row</PivotPosition>
+          <MetaColumnGUID>f131a9bf-6326-5c4e-8de8-11a54c6816e0</MetaColumnGUID>
+        </ReportElement>
+      </Elements>
+    </ReportModel>
+  </Models>
+  <Views>
+    <ReportView>
+      <GUID>752d1cbe-7df0-579e-99f8-34b985de6e15</GUID>
+      <Name>Report</Name>
+      <TemplateName>Report</TemplateName>
+      <Views>
+        <ReportView>
+          <GUID>3f8dc2ee-03f1-552c-be7f-f0cf7a48f12e</GUID>
+          <Name>Model</Name>
+          <TemplateName>Model</TemplateName>
+          <ModelGUID>8702ab6d-2817-50e2-9e9b-42536a152be1</ModelGUID>
+          <Parameters>
+            <Parameter>
+              <Name>show_charts</Name>
+              <Value>False</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_data_tables</Name>
+              <Value>True</Value>
+            </Parameter>
+            <Parameter>
+              <Name>show_summary_table</Name>
+              <Value>False</Value>
+            </Parameter>
+          </Parameters>
+          <Views>
+            <ReportView>
+              <GUID>77a670ae-dfeb-574d-a49b-c2fa9ff541c8</GUID>
+              <Name>Ghi chú</Name>
+              <TemplateName>Free</TemplateName>
+              <UseCustomTemplate>true</UseCustomTemplate>
+              <CustomTemplate>&lt;p class="alert alert-info"&gt;Số lượng hàng theo vị trí kệ trong file SQLite.&lt;/p&gt;</CustomTemplate>
+            </ReportView>
+            <ReportView>
+              <GUID>e7e369b0-2515-5f3b-9623-e14d50afe311</GUID>
+              <Name>Data Table</Name>
+              <TemplateName>Data Table</TemplateName>
+            </ReportView>
+          </Views>
+        </ReportView>
+      </Views>
+    </ReportView>
+  </Views>
+</Report>

@@ -1,0 +1,250 @@
+@using Seal.Model
+@using Seal.Helpers
+@{
+    ReportView view = Model;
+    var report = view.Report;
+    var result = ATDigitalTransformerFilters.GetResult(report);
+    if (!report.GenerateHTMLDisplay || result == null) { return; }
+
+    var restriction = view.ExecutionPromptedRestrictions.Single();
+    var formId = "form_" + view.IdSuffix;
+    var errorId = formId + "_error";
+    var fields = new[] {
+        (Key: "ratio", Group: "Ratio", Label: "Ratio"),
+        (Key: "primVector", Group: "Vector Group", Label: "Prim"),
+        (Key: "secVector", Group: "Vector Group", Label: "Sec"),
+        (Key: "tertVector", Group: "Vector Group", Label: "Tert"),
+        (Key: "tapConfiguration", Group: "Tap Configuration", Label: "Tap Configuration"),
+        (Key: "ukValue", Group: "Uk%", Label: "Uk%")
+    };
+    var groups = fields.Where(field => field.Key != "tertVector" || result.HasTertiary).GroupBy(field => field.Group);
+    bool hasSelection = result.Options.Values.Any(options => options.Any(option => option.Selected));
+    bool hasUkSelection = result.Options["ukValue"].Any(option => option.Selected);
+}
+
+<form id="@formId" class="atd-transformer-filters" execguid="@report.ExecutionGUID" method="post" target_window="">
+    <style>
+        .atd-transformer-filters { margin: 0 0 14px; color: var(--bs-body-color); }
+        .atd-transformer-filters fieldset { min-width: 0; }
+        .atd-transformer-filters .atd-filter-groups {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 10px;
+        }
+        .atd-transformer-filters .atd-filter-group {
+            min-width: 0; padding: 10px; border: 1px solid var(--bs-border-color);
+            border-top: 3px solid #235da5; border-radius: 9px; background: var(--bs-body-bg);
+        }
+        .atd-transformer-filters h3 { font-size: .95rem; font-weight: 650; margin-bottom: 8px; }
+        .atd-transformer-filters details { position: relative; min-width: 0; margin-bottom: 4px; }
+        .atd-transformer-filters summary {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            overflow-wrap: anywhere; cursor: pointer;
+        }
+        .atd-transformer-filters summary::after {
+            content: ""; flex: 0 0 6px; height: 6px; margin: -3px 2px 0 0;
+            border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg);
+        }
+        .atd-transformer-filters details[open] summary { border-color: #719bd0; }
+        .atd-transformer-filters .atd-filter-options {
+            position: absolute; inset: 100% 0 auto; z-index: 5; max-height: 245px; overflow: auto;
+            padding: 6px; border: 1px solid var(--bs-border-color); border-radius: 6px;
+            background: var(--bs-body-bg); box-shadow: 0 4px 14px #0f172a26;
+        }
+        .atd-transformer-filters .atd-filter-options label {
+            display: flex; align-items: baseline; gap: 6px; padding: 4px; cursor: pointer; overflow-wrap: anywhere;
+        }
+        .atd-transformer-filters .atd-filter-options label:hover { background: var(--bs-tertiary-bg); }
+        .atd-transformer-filters .atd-vector-group { position: relative; }
+        .atd-transformer-filters .atd-vector-group details { position: static; }
+        .atd-transformer-filters .atd-vector-group .atd-filter-options { inset: calc(100% - 6px) 10px auto; }
+        .atd-transformer-filters .atd-filter-tolerance {
+            display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .85rem;
+        }
+        .atd-transformer-filters .atd-filter-tolerance input { min-width: 4.5rem; width: 5.5rem; }
+    </style>
+    <input type="hidden" name="@restriction.OperatorHtmlId" value="ValueOnly" />
+    <input type="hidden" name="@(restriction.ValueHtmlId + "_1")" data-filter-input />
+    <fieldset>
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <legend class="atd-section-title mb-0">Bộ lọc kỹ thuật</legend>
+            <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" data-clear @(hasSelection ? "" : "disabled")>Xóa bộ lọc</button>
+        </div>
+        <div class="atd-filter-groups">
+            @foreach (var group in groups)
+            {
+                <section class="atd-filter-group @(group.Key == "Vector Group" ? "atd-vector-group" : "")">
+                    <h3>@group.Key</h3>
+                    @foreach (var field in group)
+                    {
+                        var options = result.Options[field.Key];
+                        var selected = options.Where(option => option.Selected).ToArray();
+                        var summary = selected.Length == 0 ? "Tất cả" : selected.Length == 1 ? selected[0].Value : $"Đã chọn {selected.Length}";
+                        <details name="@formId" data-field="@field.Key">
+                            <summary class="form-control form-control-sm" aria-label="@(field.Label + ", " + summary)">
+                                @(field.Group == "Vector Group" ? field.Label + " · " + summary : summary)
+                            </summary>
+                            <div class="atd-filter-options">
+                                @if (selected.Length > 0)
+                                {
+                                    <button type="button" class="btn btn-sm btn-link px-1" data-clear-field>Xóa lựa chọn</button>
+                                }
+                                @foreach (var option in options)
+                                {
+                                    <label>
+                                        <input type="checkbox" class="form-check-input" data-filter="@field.Key"
+                                               value="@option.Value" @(option.Selected ? "checked" : "") />
+                                        <span>@option.Value <span class="text-body-secondary">(@option.Count.ToString("N0", report.CultureInfo))</span></span>
+                                    </label>
+                                }
+                                @if (options.Length == 0)
+                                {
+                                    <span class="text-body-secondary small">Không có lựa chọn</span>
+                                }
+                            </div>
+                        </details>
+                    }
+                    @if (group.Key == "Uk%")
+                    {
+                        <label class="atd-filter-tolerance">
+                            <span>Sai số ±</span>
+                            <input type="number" min="0" step="any" inputmode="decimal" placeholder="0" class="form-control form-control-sm"
+                                   aria-label="Sai số Uk% (điểm phần trăm)" aria-describedby="@errorId"
+                                   value="@result.Tolerance" data-tolerance @(hasUkSelection ? "" : "disabled") />
+                        </label>
+                    }
+                </section>
+            }
+        </div>
+    </fieldset>
+    <p class="small mt-2 mb-0" role="status" data-count>@result.Total.ToString("N0", report.CultureInfo) máy biến áp phù hợp</p>
+    <p id="@errorId" class="text-danger small mt-1 mb-0" role="alert" data-error>@result.Error</p>
+    <button type="button" class="btn btn-sm btn-outline-secondary mt-2" data-retry hidden>Thử lại</button>
+    <script>
+        (() => {
+            const form = document.getElementById('@formId');
+            const controls = form.querySelector('fieldset');
+            const tolerance = form.querySelector('[data-tolerance]');
+            const error = form.querySelector('[data-error]');
+            const retry = form.querySelector('[data-retry]');
+            const clear = form.querySelector('[data-clear]');
+            const count = form.querySelector('[data-count]');
+            let timer;
+
+            function selection() {
+                const filters = {};
+                for (const option of form.querySelectorAll('[data-filter]:checked')) {
+                    (filters[option.dataset.filter] ??= []).push(option.value);
+                }
+                return filters;
+            }
+
+            function queueUpdate() {
+                clearTimeout(timer);
+                const filters = selection();
+                tolerance.disabled = !filters.ukValue;
+                if (tolerance.disabled) tolerance.value = '';
+                clear.disabled = !Object.keys(filters).length;
+                tolerance.setAttribute('aria-invalid', String(!tolerance.validity.valid));
+                count.hidden = !tolerance.validity.valid;
+                if (!tolerance.validity.valid) {
+                    error.textContent = 'Nhập sai số Uk% lớn hơn hoặc bằng 0.';
+                    return;
+                }
+
+                error.textContent = '';
+                retry.hidden = true;
+                timer = setTimeout(apply, 250);
+            }
+
+            async function apply() {
+                if (!form.isConnected || !controls.isConnected || _inExecution) return;
+                const filters = selection();
+                if (filters.ukValue && tolerance.value !== '') filters.ukTolerance = [tolerance.value];
+                form.querySelector('[data-filter-input]').value = JSON.stringify(filters);
+                if (!_urlPrefix) {
+                    executeFromTrigger(null, $(form), null);
+                    return;
+                }
+
+                const request = new URLSearchParams(new FormData(form));
+                request.append('execution_guid', form.getAttribute('execguid'));
+                request.append('form_id', form.id);
+                const execute = document.getElementById('execute_button');
+                const resultsMenu = document.getElementById('results_menu');
+                const focus = form.contains(document.activeElement) ? document.activeElement : null;
+                const openField = form.querySelector('details[open]')?.dataset.field;
+                const previousCount = count.textContent;
+                controls.disabled = true;
+                if (execute) execute.disabled = true;
+                if (resultsMenu) resultsMenu.inert = true;
+                _inExecution = true;
+                count.textContent = 'Đang cập nhật…';
+                try {
+                    const response = await fetch(_urlPrefix + 'ActionExecuteFromTrigger', { method: 'POST', body: request });
+                    if (!response.ok) throw new Error();
+                    const updates = (await response.json()).map(html => $(html).filter('[id]').first());
+                    if (!updates.some(update => update.attr('id') === form.id)) throw new Error();
+                    if (!controls.isConnected) return;
+                    for (const update of updates) {
+                        const target = document.getElementById(update.attr('id'));
+                        if (!target) continue;
+                        $(target).find('table.dataTable[id]').each(function () {
+                            if ($.fn.dataTable.isDataTable(this)) $(this).DataTable().destroy();
+                        });
+                        $(target).html(update.html());
+                    }
+                    if (openField) {
+                        const menu = Array.from(form.querySelectorAll('details')).find(item => item.dataset.field === openField);
+                        if (menu) {
+                            menu.open = true;
+                            if (focus) {
+                                const option = Array.from(menu.querySelectorAll('[data-filter]')).find(item => item.value === focus.value);
+                                (option || menu.querySelector('summary')).focus({ preventScroll: true });
+                            }
+                        }
+                    } else if (focus === tolerance) {
+                        form.querySelector('[data-tolerance]')?.focus({ preventScroll: true });
+                    }
+                } catch {
+                    count.textContent = previousCount;
+                    error.textContent = 'Không thể cập nhật bộ lọc.';
+                    retry.hidden = false;
+                } finally {
+                    if (form.isConnected) {
+                        _inExecution = false;
+                        controls.disabled = false;
+                        if (execute) execute.disabled = false;
+                        if (resultsMenu) resultsMenu.inert = false;
+                    }
+                }
+            }
+
+            $(form).off('.atdFilters')
+                .on('submit.atdFilters', event => { event.preventDefault(); queueUpdate(); })
+                .on('change.atdFilters', '[data-filter]', queueUpdate)
+                .on('input.atdFilters', '[data-tolerance]', queueUpdate)
+                .on('click.atdFilters', '[data-retry]', queueUpdate)
+                .on('click.atdFilters', '[data-clear-field]', event => {
+                    for (const option of event.currentTarget.closest('details').querySelectorAll('[data-filter]:checked')) option.checked = false;
+                    queueUpdate();
+                })
+                .on('click.atdFilters', '[data-clear]', () => {
+                    for (const option of form.querySelectorAll('[data-filter]:checked')) option.checked = false;
+                    queueUpdate();
+                })
+                .on('keydown.atdFilters', 'details', function (event) {
+                    if (event.key !== 'Escape' || !this.open) return;
+                    this.open = false;
+                    this.querySelector('summary').focus();
+                })
+                .on('focusout.atdFilters', 'details', function (event) {
+                    if (event.relatedTarget && !this.contains(event.relatedTarget)) this.open = false;
+                });
+
+            $(document).off('pointerdown.atdFilters').on('pointerdown.atdFilters', event => {
+                for (const menu of document.querySelectorAll('.atd-transformer-filters details[open]')) {
+                    if (!menu.contains(event.target)) menu.open = false;
+                }
+            });
+        })();
+    </script>
+</form>
